@@ -1973,6 +1973,37 @@ body[data-route=badges]{--artL:var(--art-spiral);--artR:var(--art-mono);--artO:.
 #doomChip{cursor:pointer;font-family:inherit;appearance:none}#doomChip:hover{background:rgba(125,255,106,.14)}#doomChip:focus-visible{outline:2px solid #7dff6a;outline-offset:2px}
 body[data-route=doomsday]{--artO:0}
 :root[data-skin=doom] .dm{--dma:#7dff6a}
+.dm-arts{display:grid;gap:10px}
+.dm-art{border:1px solid var(--line2);border-radius:var(--r2);background:var(--bg2)}
+.dm-art>summary{list-style:none;cursor:pointer;display:grid;gap:5px;padding:16px 46px 16px 18px;position:relative}
+.dm-art>summary::-webkit-details-marker{display:none}
+.dm-art>summary::after{content:'+';position:absolute;right:18px;top:14px;font:400 26px/1 var(--f-u);color:var(--dma)}
+.dm-art[open]>summary::after{content:'\2212'}
+.dm-art>summary:hover{background:var(--bg3)}.dm-art>summary:focus-visible{outline:2px solid var(--dma);outline-offset:-2px}
+.dm-at{font:700 11px/1 var(--f-u);letter-spacing:.16em;text-transform:uppercase;color:var(--dma)}
+.dm-art summary b{font:700 clamp(21px,3vw,26px)/1.12 var(--f-d)}
+.dm-art summary em{font:400 14px/1.45 var(--f-u);font-style:normal;color:var(--ink2)}
+.dm-am{font:500 12px/1 var(--f-u);color:var(--ink3)}
+.dm-ab{padding:4px 18px 20px;border-top:1px solid var(--line)}.dm-ab>*{max-width:700px}#dmRead{scroll-margin-top:76px}
+.dm-ab p{font:400 17px/1.72 var(--f-p);color:var(--ink);margin:14px 0 0}
+.dm-ab h5{font:700 12px/1 var(--f-u);letter-spacing:.14em;text-transform:uppercase;color:var(--dma);margin:24px 0 0}
+.dm-ab h5+p{margin-top:8px}
+.dm-ab .dm-src{font:400 13px/1.6 var(--f-u);color:var(--ink3);margin-top:22px;padding-top:12px;border-top:1px solid var(--line)}
+.dm-ab .dm-src a{color:var(--ink2);text-decoration:underline;text-underline-offset:3px}.dm-ab .dm-src a:hover{color:var(--dma)}
+.dm-rd{margin-top:16px;height:38px;padding:0 18px;border:1px solid rgba(125,255,106,.5);border-radius:99px;background:rgba(125,255,106,.08);color:#7dff6a;font:700 13px/1 var(--f-u);cursor:pointer}.dm-rd:hover{background:rgba(125,255,106,.18)}
+
+.dm-wait{display:flex;align-items:center;justify-content:center;gap:12px;margin:16px auto 0;max-width:520px;font-size:12px;color:#8fa08a}.dm-wb{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;min-width:70px}.dm-wb i{display:block;height:100%;background:#7dff6a;border-radius:9px}.dm-wait span{text-align:left;max-width:300px;line-height:1.35}
+.dm-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.dm-n{padding:14px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--bg2)}.dm-n b{display:block;font:800 clamp(28px,4vw,38px)/1 var(--f-d);color:var(--dma);font-variant-numeric:tabular-nums}.dm-n span{display:block;margin-top:6px;font:600 13px/1.25 var(--f-u)}.dm-n small{display:block;margin-top:3px;font-size:11.5px;color:var(--ink3);line-height:1.3}
+.dm-lab{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}.dm-box{padding:16px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--bg2);min-width:0}.dm-box h4{font:700 12px/1 var(--f-u);letter-spacing:.16em;text-transform:uppercase;color:var(--dma);margin:0 0 12px}
+.dm-dos{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:0;font-size:13.5px}.dm-dos dt{color:var(--ink3)}.dm-dos dd{margin:0;font-weight:600}
+.dm-fact{margin:0 0 14px;font:400 16px/1.6 var(--f-p);min-height:4.6em}.dm-sm{margin:0 0 12px;font-size:13px;color:var(--ink3);line-height:1.5}
+.dm-b2{height:36px;padding:0 15px;border:1px solid var(--line2);border-radius:99px;background:none;color:var(--ink);font:600 13px/1 var(--f-u);cursor:pointer}.dm-b2:hover{border-color:var(--dma)}.dm-b2:disabled{opacity:.5}
+.dm-in{display:block;width:100%;height:38px;margin:0 0 10px;padding:0 12px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--bg);color:var(--ink);font:inherit}
+.dm-crown{margin:12px 0 0;font:600 17px/1.4 var(--f-p);color:var(--dma);min-height:2.4em}
+.dm-q{margin:0 0 12px;font:600 16px/1.4 var(--f-u)}.dm-opts{display:grid;gap:7px;margin-bottom:10px}.dm-o{text-align:left;padding:10px 12px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--bg);color:var(--ink);font:500 14px/1.3 var(--f-u);cursor:pointer}.dm-o:hover:not(:disabled){border-color:var(--dma)}.dm-o.ok{border-color:#3fbf4f;background:rgba(63,191,79,.16)}.dm-o.no{border-color:#d9534f;background:rgba(217,83,79,.14)}.dm-o:disabled{cursor:default;color:var(--ink)}
+.dm-big{margin:0 0 6px;font:800 44px/1 var(--f-d);color:var(--dma)}.dm-cp2{margin-top:6px}
+@media (max-width:700px){.dm-lab{grid-template-columns:1fr}.dm-wait{flex-direction:column;gap:8px}.dm-wait span{text-align:center}}
 </style></head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -4851,7 +4882,7 @@ function dlSum(id) {
 }
 const dlPicksBtn = () => '<button type="button" class="pkb" data-act="dlcpicks" aria-haspopup="dialog"><span class="pkb-t">' + (dlPicked().length ? dlPicked().length + ' chosen' + (dls().picks.title.trim() ? ', ' + E(dls().picks.title.trim()) : '') : 'Choose your films') + '</span><span class="pkb-c" aria-hidden="true"></span></button>';
 /* ===== Avengers: Doomsday page ===== */
-const DM = { rel: new Date(2026, 11, 18, 0, 0, 0), id: 1003596, tm: null, err: '', busy: false, timer: 0, pics: [], vids: [] };
+const DM = { rel: new Date(2026, 11, 18, 0, 0, 0), id: 1003596, tm: null, err: '', busy: false, timer: 0, tk: 0, pics: [], vids: [] };
 const DM_WATCH = [
   ['The Avengers', 2012, 'Where the team, and the whole idea of a shared universe, begins.'],
   ['Avengers: Endgame', 2019, 'The last time the Avengers stood together. Everything now builds on it.'],
@@ -4896,10 +4927,136 @@ const DM_STORY = [
 ];
 const dmNorm = s => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
 const dmHave = (t, y) => S.films.find(f => !f.sample && dmNorm(f.title) === dmNorm(t) && Math.abs((f.year || 0) - y) <= 1);
+const DM_ART = [
+  { tag: 'Start here', title: 'Before you walk in: Doomsday in plain words', deck: 'The film, the villain, the dates and how much homework you really need.', mins: 5, spoil: 'No spoilers',
+    body: `<p>Avengers: Doomsday opens on 18 December 2026 in the US and two days earlier, on 16 December, in the UK. Anthony and Joe Russo are directing, the same pair behind Infinity War and Endgame. Stephen McFeely and Michael Waldron wrote it, Alan Silvestri is scoring it, and the runtime is reported at about two and a half hours. Avengers: Secret Wars follows a year later, on 17 December 2027.</p>
+<h5>What is it about?</h5><p>Marvel's own framing is that the multiverse is starting to collapse and heroes from three different universes have to stand together. Earth-616, the main MCU world, brings the Avengers, the Wakandans and the New Avengers. Earth-828 brings the Fantastic Four. Earth-10005 brings the X-Men, played by faces you know from the older Fox films: Patrick Stewart, Ian McKellen, James Marsden, Kelsey Grammer and others. Against them stands Victor von Doom, played by Robert Downey Jr.</p>
+<h5>Why Doom, and why now?</h5><p>The MCU had planned to build its next big story around Kang. That plan fell apart, and Marvel turned to the Fantastic Four's great enemy, who has been around since 1962. Doom has barely appeared in the MCU so far. The main moment is a post-credits scene in The Fantastic Four: First Steps. That is why the first job of this film is to make him feel enormous in a very short time.</p>
+<h5>How much do you need to have watched?</h5><p>Less than the internet will tell you. If you only have a weekend: Avengers: Endgame, Thunderbolts* and The Fantastic Four: First Steps. Those three carry the most weight. If you have a week, add Doctor Strange in the Multiverse of Madness, Deadpool & Wolverine and Captain America: Brave New World. If you love the long game, the Loki series is the best preparation for how this universe thinks about branching timelines. The list further down this page tracks all of it against your shelf.</p>
+<h5>One thing to keep in mind</h5><p>The film is set fourteen months after Thunderbolts*. A lot of the cast is large, and not everyone will get a big scene. Marvel has said very little about plot, so anything you read online beyond cast, dates and premise is a theory. Enjoy the guessing, but keep it as guessing.</p>`,
+    src: [['Wikipedia: Avengers: Doomsday', 'https://en.wikipedia.org/wiki/Avengers:_Doomsday'], ['TV Insider: Doom backstory guide', 'https://www.tvinsider.com/1299291/avengers-doomsday-doctor-doom-comics-backstory-explained-mcu/'], ['Marvel.com: Doctor Doom guide', 'https://www.marvel.com/articles/comics/who-is-doctor-doom-the-official-marvel-guide']] },
+  { tag: 'Setup', title: 'Seven quiet clues Thunderbolts* leaves for Doomsday', deck: 'The film Doomsday picks up from, and the loose threads it hands over.', mins: 5, spoil: 'Spoils Thunderbolts*',
+    body: `<p>Doomsday begins fourteen months after Thunderbolts*, so that film is not optional. Here are the threads worth remembering, as pointed out by 9to5Marvel.</p>
+<h5>1. Two teams, one name</h5><p>Valentina de Fontaine presents the group of misfits as the New Avengers, a government-backed rival to Sam Wilson's Avengers. It is the first time since Civil War that two groups have claimed the name. Doomsday cannot ignore that split.</p>
+<h5>2. The Watchtower</h5><p>Val renames Tony Stark's old Avengers Tower the Watchtower, and the new team lives there. It is hard not to notice that Tony's old building now sits in a film where the villain is played by Robert Downey Jr. Whether the film plays with that is speculation, but the echo is there.</p>
+<h5>3. Sam's claim</h5><p>Sam is challenging the New Avengers over the name, and Red Guardian's jumpsuit joke ("Avengerz") dodges the problem. Merchandise reportedly names Avengers Mansion, which might give Sam's side a home. That one is reported, not confirmed.</p>
+<h5>4. Bob and the Void</h5><p>Bob joins the team but cannot fully become the Sentry without risking the Void's return. The darkness is managed, not gone. Doom is a man who finds the weakness in a mind and leans on it, so Bob is an obvious pressure point.</p>
+<h5>5. Yelena's emptiness</h5><p>Yelena pulls Bob out of the Void by sharing her own sense of emptiness. Kevin Feige has reportedly described Yelena as the anchor of Doomsday, so she is probably where the film's emotional centre sits.</p>
+<h5>6. A ship with a familiar logo</h5><p>Thunderbolts* ends with an extra-dimensional craft carrying the Fantastic Four logo entering Earth's atmosphere. That is the arrival from Earth-828, and its first contact is with the New Avengers, not Sam's team or Doctor Strange.</p>
+<h5>7. A team held together by leverage</h5><p>Bucky, now a congressman, joins the team, which exists only because it holds leverage over Val while her impeachment hearing looms. A team built on blackmail is a team that Doom could pull apart.</p>
+<p><i>Everything about how Doomsday uses these is a guess. The clues themselves are on screen in Thunderbolts*.</i></p>`,
+    src: [['9to5Marvel: How Thunderbolts* sets up Doomsday', 'https://www.9to5marvel.com/how-thunderbolts-sets-up-avengers-doomsday/']] },
+  { tag: 'The villain', title: 'Victor von Doom: the full story', deck: 'From a Latverian village to Battleworld, in the order it happened.', mins: 7, spoil: 'Comics history',
+    body: `<p>Stan Lee and Jack Kirby created Doctor Doom in Fantastic Four #5 in 1962, meant from the start to be the team's ultimate enemy. His origin was not told until Fantastic Four Annual #2 in 1964. That is how the character began: you saw the threat first and learned why later.</p>
+<h5>A child in Latveria</h5><p>Victor grew up among the Romani community of Latveria, a small, fictional Eastern European country. His mother Cynthia was a witch who made a bargain with the demon Mephisto for the power to protect her people, and in the comics that bargain ends with her death. His father Werner, a healer, was branded a murderer by the cruel ruler Baron Fortunov. Werner died in the forest while fleeing with his son, and Victor never forgot it.</p>
+<h5>Empire State University and Reed Richards</h5><p>Victor's talent took him to America, where he met one student who could match him: Reed Richards. Reed looked at his equations and saw mistakes. Victor, trying to reach his dead mother with a machine, ran the experiment anyway. It exploded and scarred his face. He was expelled, and he blamed Reed.</p>
+<h5>Tibet, the mask and the throne</h5><p>He travelled to Tibet and studied with a clan of monks. There he built his armour and the iron mask, and he put it on before it had cooled. Then he went home, overthrew Fortunov and took Latveria as his own. He renamed the capital Doomstadt and built Castle Doom. Many Latverians revere him, partly because he did free them from a worse ruler.</p>
+<h5>Decades of fighting everyone</h5><p>He fought the Fantastic Four again and again, always losing to Reed and always leaving a mark. He fought Spider-Man, tried to enslave the Hulk, feuded with the Avengers after they entered Latveria without asking, and rivalled Iron Man, Black Panther and Doctor Strange. He stole the Beyonder's power in the original Secret Wars in 1984 and lost it, because his pride gets in the way.</p>
+<h5>God Emperor Doom</h5><p>In Jonathan Hickman's Secret Wars (2015), the multiverse dies. Doom takes the Beyonders' power and builds Battleworld from the pieces. He declares himself God Emperor, makes Doctor Strange his sheriff, erases memories, and takes Reed's place as Sue Storm's husband. Reed defeats him in the end. For a while afterwards Doom even takes up the Iron Man armour as a hero.</p>
+<p>That arc is the reason people say Doom is not like other villains. He is not a bully. He believes he would run the universe better than anyone else, and in his own stories he is often right.</p>`,
+    src: [['Nerdist: The History of Doctor Doom', 'https://nerdist.com/article/doctor-doom-complete-marvel-comics-history/'], ['Marvel.com: Who is Doctor Doom?', 'https://www.marvel.com/articles/comics/who-is-doctor-doom-the-official-marvel-guide'], ['TV Insider: Doom backstory', 'https://www.tvinsider.com/1299291/avengers-doomsday-doctor-doom-comics-backstory-explained-mcu/']] },
+  { tag: 'The villain', title: 'What Doom can actually do', deck: 'Armour, magic, robots and a very unusual way of cheating death.', mins: 4, spoil: 'Comics powers',
+    body: `<p>Marvel's guide describes Doom's toolkit simply: advanced science, serious sorcery, and the ability to deceive people. Added up, that makes him unusual. Most Marvel villains are strong at one thing. Doom is strong at two things that normally cancel each other out.</p>
+<h5>The armour</h5><p>His suit gives him superhuman strength, energy blasts, force fields and the ability to survive underwater and in space for limited periods. It is half technology, half enchantment, which is why it is so hard to defeat with either.</p>
+<h5>Doombots</h5><p>These are robotic copies of him, good enough to fool almost anyone. In the comics, some of them come to believe they are the real Doom. When a hero beats Doom, there is a fair chance they beat a robot.</p>
+<h5>Sorcery</h5><p>Doom learned magic from his mother, from Tibetan monks, and later from the sorceress Morgan le Fay. He can summon demons, teleport, cross dimensions and control the weather. Doctor Strange has acknowledged that Doom has a claim to the title of Sorcerer Supreme. In Triumph and Torment, Doom even tricks Strange.</p>
+<h5>Mind transfer</h5><p>Alien beings taught him to move his consciousness into another body. This is the part of his powers not found in Marvel's own official guide, but it is in the long history of the character.</p>
+<h5>Diplomatic immunity</h5><p>Doom is the head of a state. That means he can walk into a room where heroes would have to arrest him, and no one can.</p>
+<h5>What brings him down</h5><p>His pride. He cannot stand to be second best. Whenever he steals huge power, including from the Silver Surfer and the Beyonder, his ego is the reason he loses it.</p>
+<p>The MCU's Doom is a Latverian ruler who uses dark magic. Kevin Feige has said Doom is not a version of Tony Stark, and that distinction is probably the one to hold on to when you watch the film.</p>`,
+    src: [['Marvel.com: Who is Doctor Doom?', 'https://www.marvel.com/articles/comics/who-is-doctor-doom-the-official-marvel-guide'], ['Nerdist: The History of Doctor Doom', 'https://nerdist.com/article/doctor-doom-complete-marvel-comics-history/'], ['Wikipedia: Avengers: Doomsday', 'https://en.wikipedia.org/wiki/Avengers:_Doomsday']] },
+  { tag: 'Reading list', title: 'Five Doom comics, in the order to read them', deck: 'Where to start if you only have a few weeks, and where the film may borrow from.', mins: 4, spoil: 'Light comics spoilers',
+    body: `<h5>1. Doctor Doom: Books of Doom (2005)</h5><p>Written by Ed Brubaker, art by Pablo Raimondi. A documentary-style history of Doom's life, told largely from his own point of view, with other characters' views mixed in. It is the easiest place to start.</p>
+<h5>2. Fantastic Four #5 (1962)</h5><p>The debut. Doom captures the team and is foiled when they escape his castle. It is short, old-fashioned and still worth it to see where it began.</p>
+<h5>3. Triumph and Torment (1989)</h5><p>Doom and Doctor Strange go to Hell to try to save Doom's mother. It shows both his tenderness and his cunning.</p>
+<h5>4. Jonathan Hickman's Fantastic Four (2009 to 2012)</h5><p>It frames the Fantastic Four as visionaries and explains why Doom sees Reed's family as a threat. It is dense, with variants, the multiverse and a "next generation" plot around Franklin Richards.</p>
+<h5>5. Avengers: Time Runs Out (2014 to 2015)</h5><p>Also by Hickman. This casts Doom as the mastermind behind the collapse of the multiverse. TV Insider suggests it is the comic Doomsday may follow most closely, and that it leads straight into Secret Wars (2015), where Doom becomes God of Battleworld. That is a guess based on the title and premise, not something Marvel has confirmed.</p>
+<p>No order is perfect, and the film will almost certainly change things. Read them as the history of the character, not as a map of the movie.</p>`,
+    src: [['TV Insider: Doom comics guide', 'https://www.tvinsider.com/1299291/avengers-doomsday-doctor-doom-comics-backstory-explained-mcu/'], ['Marvel.com: Who is Doctor Doom?', 'https://www.marvel.com/articles/comics/who-is-doctor-doom-the-official-marvel-guide'], ['Nerdist: The History of Doctor Doom', 'https://nerdist.com/article/doctor-doom-complete-marvel-comics-history/']] },
+  { tag: 'Behind the film', title: 'Why the Russos and Downey both came back', deck: 'A new beginning, a surprise casting, and the plan that changed along the way.', mins: 4, spoil: 'No spoilers',
+    body: `<p>Marvel brought Robert Downey Jr. back as a villain, and the Russos back as directors. The two choices are connected. According to Wikipedia's account, Marvel approached Downey in May 2024, and he agreed on the condition that the Russos returned. The casting was announced at San Diego Comic-Con in July 2024.</p>
+<h5>The Russos: a new beginning</h5><p>Infinity War and Endgame were endings, the close of a twenty-film arc. The Russos describe Doomsday and Secret Wars as the reverse, a beginning of the next chapter. Joe Russo has said they needed time and perspective to decide where the franchise should go, and that they came back only for "the right story". He even floated a possible five-year gap after Secret Wars, which suggests how large they think the reset is.</p>
+<h5>Downey: a challenge</h5><p>Downey has said that he and the filmmakers like a challenge, and wanted to shake things up so that audiences would follow. He has also said he hopes Doom's story can change what superhero movies look like. Some writers see the casting as a big gamble to bring back the cultural weight Marvel had around Endgame. That is their view, not his.</p>
+<h5>The plan that changed</h5><p>The earlier plan was a Kang-centred storyline. After that fell through, Doom took over, with less build-up than a long-planned villain would have had. This is why Doomsday has so much work to do, and why the marketing has focused on introducing him so strongly.</p>
+<h5>Shooting and release</h5><p>Filming started at Pinewood Studios in England in April 2025 under the working title Apple Pie 1 and wrapped in September 2025, with extra photography after. The release moved from May 2026 to December 2026, to give the team more time.</p>`,
+    src: [['Wikipedia: Avengers: Doomsday', 'https://en.wikipedia.org/wiki/Avengers:_Doomsday'], ['GamesRadar: The Russos on a "new beginning"', 'https://www.gamesradar.com/entertainment/marvel-movies/the-russo-brothers-hope-that-avengers-doomsday-and-avengers-secret-wars-are-a-new-beginning-for-the-mcu/'], ['SyFy: Why Downey returned', 'https://www.syfy.com/syfy-wire/robert-downey-jr-reveals-why-he-returned-for-avengers-doomsday']] },
+  { tag: 'Fan den', title: 'Five theories fans are arguing about (and how much to trust them)', deck: 'Marvel has not confirmed any of these. That is what makes them fun.', mins: 3, spoil: 'Theories, not facts',
+    body: `<p>Marvel is keeping the plot closed, so the internet has filled the gap. Here are the most repeated ideas, rated by how much they rest on something you can see in a film.</p>
+<h5>1. The two Avengers teams fight early</h5><p>Trust level: fairly high. Thunderbolts* leaves Sam's team and the New Avengers disputing the same name. A clash between them is the obvious place for drama to start.</p>
+<h5>2. Doom goes after the Void</h5><p>Trust level: plausible. Bob is the strongest and most fragile person on the New Avengers, and Doom is a master of exploiting minds.</p>
+<h5>3. The Fantastic Four reach the New Avengers first</h5><p>Trust level: high. This one comes straight from the ship at the end of Thunderbolts*.</p>
+<h5>4. The Watchtower is damaged</h5><p>Trust level: low to medium. It is a "wouldn't it be dramatic" idea built on the name change, not on evidence.</p>
+<h5>5. Yelena does not survive</h5><p>Trust level: low. It is a prediction based on her being the emotional centre. Marvel has not suggested it, and plenty of anchors survive.</p>
+<h5>A note on leaks</h5><p>Several sites have posted "full plot" leaks. Treat those with caution: ComicBookMovie ran one under the headline "...but is it real?", and that is a fair question for most of them. If you want to go in clean, stay away.</p>
+<p>The budget talk is the same. A claimed figure of around $400 million, plus $300 million for marketing, comes from one YouTuber and has not been confirmed by Marvel or Disney.</p>`,
+    src: [['9to5Marvel: How Thunderbolts* sets up Doomsday', 'https://www.9to5marvel.com/how-thunderbolts-sets-up-avengers-doomsday/'], ['ComicBookMovie: reported budget', 'https://comicbookmovie.com/avengers/avengers-doomsday/avengers-doomsdays-reported-budget-would-make-it-the-most-expensive-movie-in-marvel-disney-history-a227330'], ['ComicBookMovie: plot leak, but is it real?', 'https://comicbookmovie.com/avengers/avengers-doomsday/avengers-doomsday-full-plot-leaks-and-its-full-of-surprises---but-is-it-real-a229504']] }
+];
+function dmArtHTML() {
+  const n = DM_ART.reduce((a, x) => a + x.mins, 0);
+  return '<section class="dm-s" id="dmRead"><h3>Reading room <small>' + DM_ART.length + ' articles, about ' + n + ' minutes</small></h3><div class="dm-arts">' + DM_ART.map((a, i) =>
+    '<details class="dm-art"><summary><span class="dm-at">' + E(a.tag) + '</span><b>' + E(a.title) + '</b><em>' + E(a.deck) + '</em><span class="dm-am">' + a.mins + ' min read' + (a.spoil ? ' · ' + E(a.spoil) : '') + '</span></summary><div class="dm-ab">' + a.body +
+    '<p class="dm-src">Sources: ' + a.src.map(s => '<a href="' + E(s[1]) + '" target="_blank" rel="noopener noreferrer">' + E(s[0]) + '</a>').join(' · ') + '</p></div></details>').join('') + '</div></section>';
+}
+const DM_RT = { 'The Avengers|2012': 143, 'Avengers: Endgame|2019': 181, 'Doctor Strange|2016': 115, 'Doctor Strange in the Multiverse of Madness|2022': 126, 'Black Panther: Wakanda Forever|2022': 161, 'Ant-Man and the Wasp: Quantumania|2023': 125, 'Deadpool & Wolverine|2024': 128, 'Captain America: Brave New World|2025': 118, 'Thunderbolts*|2025': 127, 'The Fantastic Four: First Steps|2025': 115, 'X-Men: Days of Future Past|2014': 132 };
+const DM_FACTS = [
+  'Doom first appeared in Fantastic Four #5, in 1962. His origin did not arrive until 1964, so readers met the villain two years before they learned why he wore the mask.',
+  'Doombots are robot copies of Doom. In the comics, some of them come to believe they are the real Victor von Doom.',
+  'Doom renamed Latveria’s capital Doomstadt. Subtle, as always.',
+  'For a while in the comics, Doom took up the Iron Man armour as a hero, after his defeat in Secret Wars.',
+  'Filming used the working title “Apple Pie 1”, so nobody could Google it.',
+  'Marvel first approached Robert Downey Jr. about Doom in May 2024, and the casting was announced two months later at San Diego Comic-Con.',
+  'Downey reportedly agreed on the condition that the Russo brothers came back to direct.',
+  'The film was first dated for May 2026 and was moved to December to give the team more time.',
+  'Before this, Doom was played on screen by Julian McMahon (2005) and Toby Kebbell (2015). Neither was Latverian royalty.',
+  'Doom has a claim to the title Sorcerer Supreme, and Doctor Strange himself has acknowledged it.',
+  'The shortest way to describe Doom’s weakness: he cannot stand to be second best. That is why he keeps losing stolen power.',
+  'Doom’s scar came from an experiment Reed Richards warned him about. He has blamed Reed for it ever since.',
+  'Release day is a Friday: 18 December 2026. The UK gets it on Wednesday the 16th.',
+  'In the 2015 Secret Wars comics, Doom made himself God Emperor, took Reed’s place as Sue Storm’s husband, and made Doctor Strange his sheriff.'
+];
+const DM_QZ = [
+  ['In which comic did Doctor Doom first appear?', ['Fantastic Four #5', 'Avengers #1', 'Iron Man #1', 'X-Men #1'], 0, 'Stan Lee and Jack Kirby introduced him in 1962.'],
+  ['What is the name of Doom’s country?', ['Sokovia', 'Latveria', 'Genosha', 'Wakanda'], 1, 'Latveria, with its capital renamed Doomstadt.'],
+  ['Who plays Doctor Doom in Avengers: Doomsday?', ['Pedro Pascal', 'Tom Hiddleston', 'Robert Downey Jr.', 'Jonathan Majors'], 2, 'Announced at San Diego Comic-Con in July 2024.'],
+  ['Which scientist does Doom blame for his scar?', ['Reed Richards', 'Tony Stark', 'Hank Pym', 'Bruce Banner'], 0, 'Reed spotted mistakes in his machine, and Victor ignored him.'],
+  ['What are Doombots?', ['Alien soldiers', 'Robot copies of Doom', 'Armour for the Avengers', 'Latverian police'], 1, 'Some of them even think they are the real Doom.'],
+  ['Which comic saw Doom become God Emperor of Battleworld?', ['Secret Invasion', 'Civil War', 'Secret Wars (2015)', 'Infinity Gauntlet'], 2, 'Jonathan Hickman’s Secret Wars, 2015.'],
+  ['What was the working title used while filming Doomsday?', ['Apple Pie 1', 'Project Latveria', 'Blue Moon', 'Doom Day'], 0, 'It was meant to hide the film’s real name.'],
+  ['Which film ends with a Fantastic Four ship entering Earth’s atmosphere?', ['Captain America: Brave New World', 'Thunderbolts*', 'Deadpool & Wolverine', 'The Marvels'], 1, 'It is the arrival from Earth-828.']
+];
+const DM_DOS = [['Real name', 'Victor von Doom'], ['Home', 'Castle Doom, Doomstadt, Latveria'], ['First seen', 'Fantastic Four #5, 1962'], ['Created by', 'Stan Lee and Jack Kirby'], ['Played by', 'Robert Downey Jr. (MCU)'], ['Rival', 'Reed Richards'], ['Skills', 'Science, sorcery, strategy'], ['Weak spot', 'Pride']];
+function dmNums() {
+  const now = Date.now(), ms = DM.rel - now, days = Math.max(0, Math.ceil(ms / 864e5)), hrs = Math.max(0, ms / 36e5);
+  let sat = 0; for (let i = 0; i < days; i++) { const d = new Date(now + i * 864e5); if (d.getDay() === 6 && d < DM.rel) sat++; }
+  const cut = isoOf(new Date(now - 30 * 864e5)), seen30 = S.entries.filter(e => e.date >= cut).length, pace = Math.round(seen30 / 30 * days);
+  let need = 0, left = 0; DM_WATCH.forEach(([t, y]) => { const f = dmHave(t, y); if (!(f && f.seen)) { need += DM_RT[t + '|' + y] || 120; left++; } });
+  const perDay = days ? Math.ceil(need / days) : need;
+  const c = (a, b, s) => '<div class="dm-n"><b>' + a + '</b><span>' + b + '</span>' + (s ? '<small>' + s + '</small>' : '') + '</div>';
+  return c(days, days === 1 ? 'day left' : 'days left', 'Release is a Friday') + c(sat, sat === 1 ? 'Saturday left' : 'Saturdays left', 'Good days for a rewatch') + c(Math.floor(hrs / 3.02), 'Endgames', 'back to back, 3h 1m each') +
+    c(pace, 'films at your pace', seen30 + ' logged in the last 30 days') + c(left ? Math.floor(need / 60) + 'h ' + String(need % 60).padStart(2, '0') + 'm' : 'Done', left ? 'of prep left' : 'prep complete', left ? 'about ' + perDay + ' min a day' : 'You are ready');
+}
+function dmWaitPct() { const a = new Date(2024, 6, 27).getTime(), p = Math.min(100, Math.max(0, (Date.now() - a) / (DM.rel - a) * 100)); return p; }
+function dmFunHTML() {
+  const f = DM_FACTS[(S.set.doomFact | 0) % DM_FACTS.length], q = S.set.doomQ | 0;
+  return '<section class="dm-s" id="dmFun"><h3>Doom lab</h3>' +
+    '<div class="dm-nums" id="dmNums">' + dmNums() + '</div>' +
+    '<div class="dm-lab"><div class="dm-box"><h4>Dossier</h4><dl class="dm-dos">' + DM_DOS.map(([k, v]) => '<dt>' + k + '</dt><dd>' + E(v) + '</dd>').join('') + '</dl></div>' +
+    '<div class="dm-box"><h4>Did you know</h4><p class="dm-fact" id="dmFact" aria-live="polite">' + E(f) + '</p><button type="button" class="dm-b2" data-act="dmfact">Another one</button></div></div>' +
+    '<div class="dm-lab"><div class="dm-box"><h4>Doom-ify your name</h4><p class="dm-sm">Every ruler needs a proper title.</p><input id="dmNm" class="dm-in" maxlength="24" placeholder="Your name" autocomplete="off" aria-label="Your name"><button type="button" class="dm-b2" data-act="dmname">Crown me</button><p class="dm-crown" id="dmCrown" aria-live="polite"></p></div>' +
+    '<div class="dm-box" id="dmQz"><h4>Doom quiz</h4><p class="dm-sm">' + DM_QZ.length + ' questions. ' + (q ? 'Your best: ' + q + '/' + DM_QZ.length + '.' : 'No score yet.') + '</p><button type="button" class="dm-b2" data-act="dmquiz" data-s="1">Start</button></div></div>' +
+    '<button type="button" class="dm-b2 dm-cp2" data-act="dmcopy">Copy the countdown to share</button></section>';
+}
+function dmQuiz(i, sc) {
+  const box = document.getElementById('dmQz'); if (!box) return;
+  if (i >= DM_QZ.length) { const best = Math.max(S.set.doomQ | 0, sc); S.set.doomQ = best; save(); box.innerHTML = '<h4>Doom quiz</h4><p class="dm-big">' + sc + '/' + DM_QZ.length + '</p><p class="dm-sm">' + (sc === DM_QZ.length ? 'Flawless. Latveria salutes you.' : sc >= 5 ? 'Strong. You will be fine in the cinema.' : 'Keep reading the articles above.') + ' Best: ' + best + '.</p><button type="button" class="dm-b2" data-act="dmquiz" data-s="1">Again</button>'; return; }
+  const [q, o, a] = DM_QZ[i]; box.dataset.i = i; box.dataset.sc = sc;
+  box.innerHTML = '<h4>Question ' + (i + 1) + ' of ' + DM_QZ.length + '</h4><p class="dm-q">' + E(q) + '</p><div class="dm-opts">' + o.map((t, k) => '<button type="button" class="dm-o" data-act="dmans" data-k="' + k + '">' + E(t) + '</button>').join('') + '</div><p class="dm-sm" id="dmEx" aria-live="polite"></p>';
+}
 function dmCD() {
   const el = document.getElementById('dmCD');
   if (!el || route !== 'doomsday') { clearInterval(DM.timer); DM.timer = 0; return; }
   const ms = DM.rel - Date.now();
+  if (!(++DM.tk % 60)) { const w = document.getElementById('dmWb'), p = document.getElementById('dmWp'), n = document.getElementById('dmNums'); if (w) w.style.width = dmWaitPct().toFixed(1) + '%'; if (p) p.textContent = dmWaitPct().toFixed(0) + '% of the wait since the Doom reveal (27 Jul 2024) is over'; if (n) n.innerHTML = dmNums(); }
   if (ms <= 0) { el.innerHTML = '<div class="dm-live">' + (-ms < 46 * 864e5 ? 'In cinemas now' : 'Doomsday has landed') + '</div>'; return; }
   const s = Math.floor(ms / 1000), v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60], L = ['days', 'hours', 'minutes', 'seconds'];
   if (el.children.length !== 4) el.innerHTML = L.map(l => '<div class="dm-c"><b>00</b><span>' + l + '</span></div>').join('');
@@ -4974,8 +5131,8 @@ PAGES.doomsday = {
     const tl = DM_TL.map(([d, t]) => { const k = d.length === 7 ? d + '-28' : d, past = k < today(); return '<li class="' + (past ? 'past' : '') + '"><span>' + E(d.length === 7 ? new Date(d + '-15T00:00:00').toLocaleDateString(undefined, { month: 'short', year: 'numeric' }) : fmtDate(d, 'long')) + '</span>' + E(t) + '</li>'; }).join('');
     $('#view').innerHTML = '<div class="dm">' +
       '<header class="dm-hero" id="dmHero"><div class="dm-hin"><span class="dm-kick">Marvel Studios presents</span><h1>Avengers: Doomsday</h1><p class="dm-tag" id="dmTag">Fourteen months after Thunderbolts*, three universes meet one very old enemy.</p>' +
-      '<div class="dm-cd" id="dmCD" role="timer" aria-label="Time until Avengers: Doomsday opens"></div><p class="dm-when">Opens 18 December 2026 (UK 16 December), counted from midnight your time.</p></div></header>' +
-      '<div id="dmTm"><section class="dm-s"><h3>Pictures and cast</h3><div class="dm-skel"></div></section></div>' +
+      '<div class="dm-cd" id="dmCD" role="timer" aria-label="Time until Avengers: Doomsday opens"></div><p class="dm-when">Opens 18 December 2026 (UK 16 December), counted from midnight your time.</p><div class="dm-wait"><div class="dm-wb"><i id="dmWb" style="width:' + dmWaitPct().toFixed(1) + '%"></i></div><span id="dmWp">' + dmWaitPct().toFixed(0) + '% of the wait since the Doom reveal (27 Jul 2024) is over</span></div><button type="button" class="dm-rd" data-act="doomread">Read the articles</button></div></header>' +
+      '<div id="dmTm"><section class="dm-s"><h3>Pictures and cast</h3><div class="dm-skel"></div></section></div>' + dmFunHTML() + dmArtHTML() +
       '<section class="dm-s"><h3>Before you go in</h3><p class="dm-lead">You do not need to rewatch everything. These are the films that matter most, checked against your shelf.</p>' + dmWatchHTML() + '</section>' +
       '<section class="dm-s"><h3>Who is Doctor Doom?</h3><div class="dm-doom"><p class="dm-lead">Victor von Doom is a genius who ruled a country, mastered magic and has never once admitted he was wrong. Robert Downey Jr. plays him, and Marvel has said this is not a Tony Stark variant.</p>' +
       '<div class="dm-two"><div><h4>The origin</h4><p>Born in Latveria to a mother who traded her soul to Mephisto to protect her people. As a student in America, Victor ran an experiment against the warning of Reed Richards, who had spotted mistakes in his maths. It exploded and scarred his face. He hid it behind a mask, came home in armour and took the throne. Doom has blamed Reed ever since.</p></div>' +
@@ -4987,7 +5144,7 @@ PAGES.doomsday = {
       '<section class="dm-s dm-den"><h3>The den</h3><p class="dm-lead">Pick a side, and leave a theory for future you to check on opening night. Both are saved on this device.</p>' +
       '<div class="dm-side" role="group" aria-label="Pick a side"><button type="button" data-act="dmside" data-v="av" class="' + (side === 'av' ? 'on' : '') + '" aria-pressed="' + (side === 'av') + '">Team Heroes</button><button type="button" data-act="dmside" data-v="doom" class="' + (side === 'doom' ? 'on' : '') + '" aria-pressed="' + (side === 'doom') + '">Team Doom</button></div>' +
       '<label class="dm-lbl" for="dmNote">My theory</label><textarea id="dmNote" class="dm-ta" rows="4" maxlength="800" placeholder="Who survives? Who is the traitor? Write it down.">' + note + '</textarea></section>' +
-      '<section class="dm-s"><h3>Sources</h3><p class="dm-note dm-n0">Release, cast and crew details: Wikipedia and TMDB. Doom’s history: Marvel.com. Budget rumour: ComicBookMovie.com. Pictures, trailers and the live cast list load from TMDB; this product uses the TMDB API but is not endorsed or certified by TMDB.</p></section></div>';
+      '<section class="dm-s"><h3>Sources</h3><p class="dm-note dm-n0">Release, cast and crew details: Wikipedia and TMDB. Doom’s history: Marvel.com. Budget rumour: ComicBookMovie.com. Each article lists its own sources. Pictures, trailers and the live cast list load from TMDB; this product uses the TMDB API but is not endorsed or certified by TMDB.</p></section></div>';
   },
   after() {
     dmCD(); clearInterval(DM.timer); DM.timer = setInterval(dmCD, 1000);
@@ -4996,6 +5153,18 @@ PAGES.doomsday = {
   }
 };
 ACT.doomgo = () => go('doomsday');
+ACT.dmfact = () => { S.set.doomFact = ((S.set.doomFact | 0) + 1 + Math.floor(Math.random() * (DM_FACTS.length - 1))) % DM_FACTS.length; save(); const e = document.getElementById('dmFact'); if (e) e.textContent = DM_FACTS[S.set.doomFact]; };
+ACT.dmname = () => { const v = (document.getElementById('dmNm').value || '').trim(), o = document.getElementById('dmCrown'); if (!v) { o.textContent = 'Type a name first.'; return; }
+  let h = 0; for (const ch of v.toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const A = ['Supreme', 'Magnificent', 'Eternal', 'Iron', 'Merciless', 'Radiant', 'Unyielding', 'Grand'], B = ['Sovereign', 'Archduke', 'Warden', 'Regent', 'Emperor', 'Keeper', 'Marshal', 'Master'], C = ['Castle Doom', 'Doomstadt', 'the Iron Court', 'the Latverian Peaks', 'the Black Citadel', 'Battleworld'];
+  o.textContent = 'Doctor ' + v + ', the ' + A[h % 8] + ' ' + B[(h >> 3) % 8] + ' of ' + C[(h >> 6) % 6] + '.'; };
+ACT.dmquiz = () => dmQuiz(0, 0);
+ACT.dmans = a => { const b = document.getElementById('dmQz'), i = +b.dataset.i, sc = +b.dataset.sc, k = +a.dataset.k, ok = k === DM_QZ[i][2]; if (b.dataset.done === i + ':') return; b.dataset.done = i + ':';
+  [...b.querySelectorAll('.dm-o')].forEach((x, j) => { x.disabled = true; if (j === DM_QZ[i][2]) x.classList.add('ok'); else if (j === k) x.classList.add('no'); });
+  document.getElementById('dmEx').innerHTML = (ok ? 'Right. ' : 'Not quite. ') + E(DM_QZ[i][3]) + ' <button type="button" class="dm-b2" data-act="dmnext">' + (i + 1 >= DM_QZ.length ? 'See score' : 'Next') + '</button>'; b.dataset.sc = sc + (ok ? 1 : 0); };
+ACT.dmnext = () => { const b = document.getElementById('dmQz'); b.dataset.done = ''; dmQuiz(+b.dataset.i + 1, +b.dataset.sc); };
+ACT.dmcopy = async () => { const d = Math.max(0, Math.ceil((DM.rel - Date.now()) / 864e5)), t = d + ' days until Avengers: Doomsday (18 December 2026).'; try { await navigator.clipboard.writeText(t); toast('Copied'); } catch (e) { toast(t); } };
+ACT.doomread = () => { const e = document.getElementById('dmRead'); if (e) e.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
 ACT.dmpic = a => xLBOpen(DM.pics, +a.dataset.i || 0);
 ACT.dmvid = a => xLBOpen(DM.vids.map(v => ({ t: 'yt', key: v.key, title: v.name, cap: v.name })), +a.dataset.i || 0);
 ACT.dmside = a => { S.set.doomSide = S.set.doomSide === a.dataset.v ? '' : a.dataset.v; save(); $$('[data-act="dmside"]').forEach(x => { const on = x.dataset.v === S.set.doomSide; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); };
