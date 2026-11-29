@@ -5073,6 +5073,9 @@ function dmWatchHTML() {
     '<p class="dm-note">My own list, picked from what Doomsday builds on. Series that matter too: <i>Loki</i> (both seasons) and <i>WandaVision</i>, if you want the multiverse context.</p>';
 }
 function dmFill(d) {
+  try { dmFill0(d); } catch (e) { console.error(e); const b = document.getElementById('dmTm'); if (b) b.innerHTML = '<section class="dm-s"><h3>Pictures and cast</h3><p class="dm-note">Could not show the TMDB sections (' + E(e && e.message) + ').</p>' + dmFactsOnly() + '</section>'; }
+}
+function dmFill0(d) {
   const hero = document.getElementById('dmHero'), box = document.getElementById('dmTm'); if (!hero || !box) return;
   const bd = (d.backdrop_path || '') ? IMGB + 'w1280' + d.backdrop_path : '';
   if (bd) hero.style.setProperty('--dmbg', 'url(' + bd + ')');
@@ -5089,16 +5092,18 @@ function dmFill(d) {
   const bud = d.budget > 0 ? E(xMoney(d.budget)) + ' <small>per TMDB</small>' : 'Not confirmed';
   const uk = 'UK 16 Dec 2026';
   let h = '';
-  if (DM.pics.length) h += '<section class="dm-s"><h3>Pictures</h3><div class="dm-strip">' + bks.map((b, i) => '<button type="button" class="dm-pic" data-act="dmpic" data-i="' + i + '" aria-label="Open picture ' + (i + 1) + '"><img loading="lazy" decoding="async" alt="" src="' + IMGB + 'w500' + b.file_path + '"></button>').join('') + '</div>' +
-    (pos.length ? '<div class="dm-strip dm-posters">' + pos.map((p, i) => '<button type="button" class="dm-pic dm-po" data-act="dmpic" data-i="' + (bks.length + i) + '" aria-label="Open poster ' + (i + 1) + '"><img loading="lazy" decoding="async" alt="" src="' + IMGB + 'w342' + p.file_path + '"></button>').join('') + '</div>' : '') + '</section>';
-  if (vids.length) h += '<section class="dm-s"><h3>Trailers and teasers</h3><div class="dm-strip">' + vids.map((v, i) => '<button type="button" class="dm-pic dm-vd" data-act="dmvid" data-i="' + i + '" aria-label="Play ' + E(v.name) + '"><img loading="lazy" decoding="async" alt="" src="' + xYT(v.key) + '"><span class="dm-pl"></span><em>' + E(v.name) + '</em></button>').join('') + '</div></section>';
-  h += '<section class="dm-s"><h3>The facts</h3><div class="dm-facts">' +
+  const errs = [];
+  try { if (DM.pics.length) h += '<section class="dm-s"><h3>Pictures</h3><div class="dm-strip">' + bks.map((b, i) => '<button type="button" class="dm-pic" data-act="dmpic" data-i="' + i + '" aria-label="Open picture ' + (i + 1) + '"><img loading="lazy" decoding="async" alt="" src="' + IMGB + 'w500' + b.file_path + '"></button>').join('') + '</div>' +
+    (pos.length ? '<div class="dm-strip dm-posters">' + pos.map((p, i) => '<button type="button" class="dm-pic dm-po" data-act="dmpic" data-i="' + (bks.length + i) + '" aria-label="Open poster ' + (i + 1) + '"><img loading="lazy" decoding="async" alt="" src="' + IMGB + 'w342' + p.file_path + '"></button>').join('') + '</div>' : '') + '</section>'; } catch (e) { errs.push(e.message); console.error(e); }
+  try { if (vids.length) h += '<section class="dm-s"><h3>Trailers and teasers</h3><div class="dm-strip">' + vids.map((v, i) => '<button type="button" class="dm-pic dm-vd" data-act="dmvid" data-i="' + i + '" aria-label="Play ' + E(v.name) + '"><img loading="lazy" decoding="async" alt="" src="' + xYT(v.key) + '"><span class="dm-pl"></span><em>' + E(v.name) + '</em></button>').join('') + '</div></section>'; } catch (e) { errs.push(e.message); console.error(e); }
+  try { h += '<section class="dm-s"><h3>The facts</h3><div class="dm-facts">' +
     fact('Opens', 'US 18 Dec 2026 <small>' + uk + '</small>') + fact('Directors', dirs.length ? ppl(dirs) : 'Anthony Russo, Joe Russo') + fact('Writers', wr.length ? ppl(wr) : 'Stephen McFeely, Michael Waldron') +
     fact('Producers', pr.length ? ppl(pr) : 'Kevin Feige, Louis D’Esposito, Jonathan Schwartz') + fact('Music', mu.length ? ppl(mu) : 'Alan Silvestri') + fact('Runtime', d.runtime ? fmtRt(d.runtime) : '2h 30m <small>reported</small>') +
     fact('Budget', bud) + fact('Studio', ((d.production_companies || []).slice(0, 3).map(c => E(c.name)).join(', ')) || 'Marvel Studios') + fact('Filmed', 'Pinewood Studios, England, from April 2025') + fact('Next', 'Avengers: Secret Wars, 17 Dec 2027') + '</div>' +
     '<p class="dm-note">Budget talk: ComicBookMovie.com relays a claim from John Campea that it cost about $400 million to make, with about $300 million more for marketing. Neither Marvel nor Disney has confirmed it, so treat it as a rumour.</p>' +
-    (d.overview ? '<p class="dm-ov">' + E(d.overview) + '</p>' : '') + '</section>';
-  if (cs.length) h += '<section class="dm-s"><h3>Cast <small>' + cs.length + ' on TMDB so far</small></h3><div class="dm-cast">' + cs.slice(0, 30).map(c => '<button type="button" class="dm-cp" data-act="person" data-id="' + c.id + '" data-tab="acted">' + (c.profile_path ? '<img loading="lazy" decoding="async" alt="" src="' + img('profile', c.profile_path) + '">' : '<span class="dm-ph"></span>') + '<b>' + E(c.name) + '</b><span>' + E(c.character || '') + '</span></button>').join('') + '</div></section>';
+    (d.overview ? '<p class="dm-ov">' + E(d.overview) + '</p>' : '') + '</section>'; } catch (e) { errs.push(e.message); console.error(e); }
+  try { if (cs.length) h += '<section class="dm-s"><h3>Cast <small>' + cs.length + ' on TMDB so far</small></h3><div class="dm-cast">' + cs.slice(0, 30).map(c => '<button type="button" class="dm-cp" data-act="person" data-id="' + c.id + '" data-tab="acted">' + (c.profile_path ? '<img loading="lazy" decoding="async" alt="" src="' + img('profile', c.profile_path) + '">' : '<span class="dm-ph"></span>') + '<b>' + E(c.name) + '</b><span>' + E(c.character || '') + '</span></button>').join('') + '</div></section>'; } catch (e) { errs.push(e.message); console.error(e); }
+  if (errs.length) h += '<p class="dm-note">Some sections could not be shown (' + E(errs[0]) + ').</p>';
   box.innerHTML = h;
 }
 async function dmLoad() {
