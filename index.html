@@ -1971,7 +1971,7 @@ body[data-route=badges]{--artL:var(--art-spiral);--artR:var(--art-mono);--artO:.
 @media (max-width:520px){.dm-cd{gap:6px;flex-wrap:nowrap}.dm-c{min-width:0;flex:1;padding:10px 2px 8px}.dm-c span{font-size:9px;letter-spacing:.1em}.dm-hin{padding-left:10px;padding-right:10px}}
 @media (max-width:700px){.dm-two{grid-template-columns:1fr}.dm-pic{height:120px}.dm-po{height:170px}.dm-w{flex-wrap:wrap}.dm-st,.dm-add{margin-left:58px}}
 #doomChip{cursor:pointer;font-family:inherit;appearance:none}#doomChip:hover{background:rgba(125,255,106,.14)}#doomChip:focus-visible{outline:2px solid #7dff6a;outline-offset:2px}
-body[data-route=doomsday]{--artO:0}
+body[data-route=doomsday],body[data-route=dune]{--artO:0}
 :root[data-skin=doom] .dm{--dma:#7dff6a}
 .dm-arts{display:grid;gap:10px}
 .dm-art{border:1px solid var(--line2);border-radius:var(--r2);background:var(--bg2)}
@@ -2022,7 +2022,7 @@ body[data-route=doomsday]{--artO:0}
 /* Dune: Part Three special theme */
 :root[data-skin=dune]{--bg:#130d08;--bg2:#1a120b;--bg3:#221810;--bg4:#2d2016;--line:#2a1d12;--line2:#4a3522;--ink:#f1e4cc;--ink2:#cdb995;--ink3:#9a8663;--on:#1a0f05;--ac:#ee9a3f;--acink:#1a0f05;--board:#241a11;--boardhi:#3a2a1b;--shade:rgba(10,5,2,.62)}
 :root[data-skin=dune]{background:#130d08}:root[data-skin=dune] body{background:transparent}
-:root[data-skin=dune]::before{content:'';position:fixed;left:0;top:0;right:0;bottom:0;z-index:-2;pointer-events:none;transform:translateZ(0);background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 420' preserveAspectRatio='none'><path d='M0 250C180 190 340 170 520 215S860 150 1060 170 1340 230 1440 205V420H0Z' fill='%233a2616' fill-opacity='.6'/><path d='M0 320C160 270 300 250 470 290S800 250 980 262 1300 330 1440 300V420H0Z' fill='%232a1a0e'/><path d='M0 380C200 345 360 340 540 365S900 335 1100 348 1360 385 1440 372V420H0Z' fill='%231a1008'/></svg>") bottom center/100% 34% no-repeat,repeating-linear-gradient(172deg,rgba(255,214,150,.03) 0 1px,transparent 1px 7px),radial-gradient(46% 40% at 80% 14%,rgba(238,154,63,.30),rgba(238,154,63,.08) 45%,transparent 72%),radial-gradient(60% 30% at 20% 100%,rgba(238,154,63,.10),transparent 70%),linear-gradient(180deg,#0d0805 0%,#1a110a 55%,#2a190d 100%)}
+:root[data-skin=dune]::before{content:'';position:fixed;left:0;top:0;right:0;bottom:0;z-index:-2;pointer-events:none;transform:translateZ(0);background:linear-gradient(180deg,rgba(13,8,5,.5) 0,rgba(13,8,5,.66) 55%,rgba(13,8,5,.86) 100%),url(doom/dune.webp) center/cover no-repeat,url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 420' preserveAspectRatio='none'><path d='M0 250C180 190 340 170 520 215S860 150 1060 170 1340 230 1440 205V420H0Z' fill='%233a2616' fill-opacity='.6'/><path d='M0 320C160 270 300 250 470 290S800 250 980 262 1300 330 1440 300V420H0Z' fill='%232a1a0e'/><path d='M0 380C200 345 360 340 540 365S900 335 1100 348 1360 385 1440 372V420H0Z' fill='%231a1008'/></svg>") bottom center/100% 34% no-repeat,repeating-linear-gradient(172deg,rgba(255,214,150,.03) 0 1px,transparent 1px 7px),radial-gradient(46% 40% at 80% 14%,rgba(238,154,63,.30),rgba(238,154,63,.08) 45%,transparent 72%),radial-gradient(60% 30% at 20% 100%,rgba(238,154,63,.10),transparent 70%),linear-gradient(180deg,#0d0805 0%,#1a110a 55%,#2a190d 100%)}
 :root[data-skin=dune] body[data-route]{--artO:0}
 :root[data-skin=dune] ::selection{background:#ee9a3f;color:#1a0f05}
 :root[data-skin=dune] :focus-visible{outline-color:#ee9a3f}
@@ -2041,7 +2041,7 @@ body[data-route=doomsday]{--artO:0}
 :root[data-skin=dune] .omni-btn svg{color:#ee9a3f}:root[data-skin=dune] .omni-btn kbd{background:rgba(238,154,63,.08);border-color:rgba(238,154,63,.35);color:#ee9a3f}
 @media (hover:hover){:root[data-skin=dune] .omni-btn:hover{background:rgba(238,154,63,.12);border-color:#ee9a3f;color:#fff}}
 @media (min-width:1000px) and (max-width:1499px){:root[data-skin=dune] .rail .omni-btn{width:38px;padding:0;justify-content:center;gap:0}:root[data-skin=dune] .rail .omni-btn kbd{display:none}:root[data-skin=dune] .rail .omni-btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
-:root[data-skin=dune] #doomChip{font-family:var(--f-u);font-weight:600;font-size:11.5px;letter-spacing:.2em;padding:9px 15px 8px;border-color:rgba(238,154,63,.45);background:rgba(238,154,63,.07);color:#ee9a3f;cursor:default}
+:root[data-skin=dune] #doomChip{font-family:var(--f-u);font-weight:600;font-size:11.5px;letter-spacing:.2em;padding:9px 15px 8px;border-color:rgba(238,154,63,.45);background:rgba(238,154,63,.07);color:#ee9a3f;cursor:pointer}
 :root[data-skin=dune] #doomChip i{background:#6bb7e6;box-shadow:0 0 0 0 rgba(107,183,230,.6);animation:duneEye 3s ease-in-out infinite}
 @keyframes duneEye{0%,100%{box-shadow:0 0 0 0 rgba(107,183,230,.5);opacity:.85}50%{box-shadow:0 0 10px 3px rgba(107,183,230,.55);opacity:1}}
 @media (prefers-reduced-motion:reduce){:root[data-skin=dune] #doomChip i{animation:none}}
@@ -2095,6 +2095,22 @@ body[data-route=doomsday]{--artO:0}
 .gd-n{width:90px;height:36px;padding:0 10px;border:1px solid var(--line2);border-radius:var(--r2);background:var(--bg);color:var(--ink);font:600 15px var(--f-u)}.gd-ch{display:flex;gap:6px;flex-wrap:wrap}
 @media (max-width:520px){.gl{padding:13px;gap:12px}.gl-rg{width:62px;height:62px}.thm-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
 .gl-sec{margin-bottom:26px}.gl-sec h2{font-size:24px}
+
+/* Dune: Part Three page */
+@media (max-width:900px){:root[data-skin=dune]::before{background:linear-gradient(180deg,rgba(13,8,5,.55),rgba(13,8,5,.82)),url(doom/dune.webp) 47% center/cover no-repeat,#130d08}}
+:root[data-skin=dune] #doomChip:hover{background:rgba(238,154,63,.16)}:root[data-skin=dune] #doomChip:focus-visible{outline:2px solid #ee9a3f;outline-offset:2px}
+.dm.dn{--dma:var(--ac)}
+.dn .dm-hero{--dmbg:url(doom/dune.webp);border-color:rgba(238,154,63,.32);color:#f1e4cc;background:linear-gradient(180deg,rgba(13,8,5,.5),rgba(13,8,5,.88)),var(--dmbg) center/cover,#130d08}
+.dn .dm-kick{color:#ee9a3f;letter-spacing:.34em}
+.dn .dm-hero h1,:root[data-skin=doom] .dn .dm-hero h1{font-family:var(--f-u);font-weight:500;letter-spacing:.16em;font-size:clamp(28px,6vw,64px);text-shadow:0 0 40px rgba(238,154,63,.35)}
+.dn .dm-c{border-color:rgba(238,154,63,.42);background:rgba(20,12,6,.72)}
+.dn .dm-c b{color:#ee9a3f;font-family:var(--f-u);font-weight:500;text-shadow:0 0 24px rgba(238,154,63,.45)}
+.dn .dm-c span{color:#cdb995}
+.dn .dm-live{color:#ee9a3f;font-family:var(--f-u);font-weight:500;letter-spacing:.14em}
+.dn .dm-rd{border-color:rgba(238,154,63,.55);background:rgba(238,154,63,.08);color:#ee9a3f}.dn .dm-rd:hover{background:rgba(238,154,63,.18)}
+.dn .dm-wait{color:#b8a47f}.dn .dm-wb i{background:#ee9a3f}
+.dn .dm-s h3,:root[data-skin=doom] .dn .dm-s h3{font-family:var(--f-u);font-weight:500;text-transform:uppercase;letter-spacing:.16em;font-size:clamp(17px,2.6vw,22px)}
+.dn .dm-n b,.dn .dm-big{font-family:var(--f-u);font-weight:500}
 </style></head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -2394,6 +2410,7 @@ function thmInner() {
   if (cur === 'custom') h += '<div class="thm-cu"><label>Background<input type="color" id="cuBg" value="' + cu.bg + '" aria-label="Background colour"></label><label>Accent<input type="color" id="cuAc" value="' + cu.ac + '" aria-label="Accent colour"></label><div class="thm-pre" role="group" aria-label="Colour pairs">' + CU_PRE.map(([b, a, n], i) => '<button type="button" class="thm-pb" data-act="cupre" data-i="' + i + '" title="' + n + '" aria-label="' + n + '" style="background:' + b + '"><i style="background:' + a + '"></i></button>').join('') + '</div></div>';
   h += '</div>';
   if (cur === 'doom') h += '<button type="button" class="btn sm" data-act="doomgo" style="margin-top:12px">Open the Doomsday page</button>';
+  if (cur === 'dune') h += '<button type="button" class="btn sm" data-act="dunego" style="margin-top:12px">Open the Dune: Part Three page</button>';
   return h;
 }
 function cuApply(bg, ac) { S.set.cu = { bg, ac }; applyTheme(); syncAccent(); clearTimeout(cuApply.t); cuApply.t = setTimeout(save, 400); const sw = document.querySelector('.thm-c[data-v=custom] .thm-p'); if (sw) { const p = cuPalette(bg, ac); sw.style.background = bg; sw.children[0].style.background = p.v['--bg3']; sw.children[1].style.background = ac; sw.children[2].style.background = ac; } }
@@ -2433,8 +2450,8 @@ function doomChip() {
   if (d > 1) t = d + ' days to ' + nm; else if (d === 1) t = nm + ' is tomorrow'; else if (d === 0) t = nm + ' is in cinemas today'; else if (d >= -45) t = nm + ' is in cinemas';
   if (!t) { if (c) c.remove(); return; }
   if (c && c.dataset.k !== k) { c.remove(); c = null; }
-  if (!c) { c = document.createElement(k === 'doom' ? 'button' : 'div'); c.id = 'doomChip'; c.dataset.k = k;
-    if (k === 'doom') { c.type = 'button'; c.setAttribute('data-act', 'doomgo'); c.setAttribute('aria-label', 'Open the Avengers: Doomsday countdown page'); } else c.setAttribute('role', 'status');
+  if (!c) { c = document.createElement('button'); c.id = 'doomChip'; c.dataset.k = k; c.type = 'button';
+    if (k === 'doom') { c.setAttribute('data-act', 'doomgo'); c.setAttribute('aria-label', 'Open the Avengers: Doomsday countdown page'); } else { c.setAttribute('data-act', 'dunego'); c.setAttribute('aria-label', 'Open the Dune: Part Three countdown page'); }
     const o = document.getElementById('omniBtn'); if (o && o.parentNode) o.parentNode.insertBefore(c, o); else return; }
   c.innerHTML = '<i></i><span>' + E(t) + '</span>';
 }
@@ -2485,7 +2502,7 @@ const guessOf = f => f.seen && f.rating > 0 ? f.rating : (predict(f) || {}).scor
 /* ===== Dailies: data, mutations, UI primitives ===== */
 const ACT = {};
 const PAGES = {};
-const ROUTES = ['shelf', 'series', 'tonight', 'explore', 'diary', 'people', 'insights', 'badges', 'downloads', 'doomsday'];
+const ROUTES = ['shelf', 'series', 'tonight', 'explore', 'diary', 'people', 'insights', 'badges', 'downloads', 'doomsday', 'dune'];
 let route = 'shelf';
 
 const SEEDS = [
@@ -5314,6 +5331,267 @@ ACT.dmadd = async a => {
   const l = document.querySelector('.dm-wl'); if (l) { const wrap = l.parentNode; const tmp = document.createElement('div'); tmp.innerHTML = dmWatchHTML(); [...wrap.querySelectorAll('.dm-prog,.dm-wl,.dm-note')].forEach(x => x.remove()); while (tmp.firstChild) wrap.appendChild(tmp.firstChild); }
 };
 
+/* ===== Dune: Part Three page ===== */
+const DN = { rel: new Date(2026, 11, 18, 0, 0, 0), id: 0, tm: null, err: '', busy: false, timer: 0, tk: 0, pics: [], vids: [] };
+const DN_WATCH = [
+  ['Dune', 2021, 'Paul, House Atreides, Arrakis and the spice. Everything starts here.'],
+  ['Dune: Part Two', 2024, 'Paul among the Fremen, the war, the throne. Part Three picks up from its ending.'],
+  ['Dune', 1984, 'Optional. David Lynch’s very different take on the same book, and a cult favourite.']
+];
+const DN_TL = [
+  ['2021-10', 'Dune (Part One) reaches cinemas'],
+  ['2024-03-01', 'Dune: Part Two is released'],
+  ['2024-06', 'The third film is dated for December 2026'],
+  ['2025-07-08', 'Filming begins at Origo Film Studios, Budapest'],
+  ['2025-08', 'Abu Dhabi Film Commission confirms desert filming at Liwa Oasis'],
+  ['2025-11-11', 'Filming wraps'],
+  ['2026-03-17', 'Teaser trailer debuts, with character posters around the same time'],
+  ['2026-04', 'IMAX 70 mm tickets go on sale at 19 locations and sell out within minutes'],
+  ['2026-08-18', 'A second ticket sale brings long waits and site crashes'],
+  ['2026-10-20', 'The first single, “Desert Chant”, is released'],
+  ['2026-12-14', 'US insider screenings begin'],
+  ['2026-12-18', 'US release, with three weeks of IMAX exclusivity']
+];
+const DN_POW = [
+  ['The spice', 'Melange is found only on Arrakis. It extends life, sharpens the mind and lets Guild navigators fold space. Whoever controls it controls the empire.'],
+  ['Prescience', 'Paul can see possible futures. That sounds like a superpower, but the more he sees, the fewer paths he feels he is free to take.'],
+  ['The Voice', 'A Bene Gesserit skill: a precise tone of speech that makes the listener obey without knowing why.'],
+  ['The Bene Gesserit', 'An old order of women who spent generations steering bloodlines. Lady Jessica and Reverend Mother Mohiam both belong to it.'],
+  ['The Spacing Guild', 'Navigators who need spice to guide ships between stars. They hold a monopoly on interstellar travel, which makes them kingmakers.'],
+  ['The Tleilaxu', 'In the novels, a secretive people of Face Dancers (shapeshifters) and makers of gholas, people regrown from the cells of the dead.']
+];
+const DN_STORY = [
+  ['Dune (1965)', 'The original novel: Paul, Arrakis, the spice and the Fremen.'],
+  ['Dune Messiah (1969)', 'Twelve years later, in the novel. A short, bleak book about an emperor caught in the trap of his own victory.'],
+  ['Children of Dune (1976)', 'The twins grow up. Read it only if you want more after Messiah.']
+];
+const DN_ART = [
+  { tag: 'Start here', title: 'Before you walk in: Dune: Part Three in plain words', deck: 'The film, the dates, the people and how much homework you really need.', mins: 4, spoil: 'No spoilers',
+    body: `<p>Dune: Part Three opens in the US on 18 December 2026, with insider screenings from 14 December. Denis Villeneuve directs. The screenplay is credited to Villeneuve and Brian K. Vaughan, the comics writer behind <i>Saga</i>. Hans Zimmer composes the music, and Linus Sandgren shot it, replacing Greig Fraser, who photographed the first two films.</p>
+    <p>The official premise: the film is set nearly two decades after Paul Atreides seized control of the Imperium. Paul is now a ruthless Emperor who must face the consequences of his reign. He is haunted by visions of the empire collapsing and by the reappearance of his long-lost love, and he is drawn into a conspiracy centred on Chani.</p>
+    <p>Villeneuve has said that a film based on <i>Dune Messiah</i> would be his last Dune project. Neither a runtime nor a budget has been confirmed, so any number you see online is a guess.</p>`,
+    src: [['Wikipedia: Dune: Part Three', 'https://en.wikipedia.org/wiki/Dune:_Part_Three']] },
+  { tag: 'Homework', title: 'How much Dune do you need to have seen?', deck: 'Short answer: the two films. Nothing else is required.', mins: 3, spoil: 'Spoilers for Parts One and Two',
+    body: `<p>Part Three follows directly on the first two films, so those are the real homework: <b>Dune (2021)</b> and <b>Dune: Part Two (2024)</b>. Together they run a little over five hours.</p>
+    <h5>What you need to remember</h5>
+    <p>House Atreides is destroyed on Arrakis, and Paul and his mother, Lady Jessica, are taken in by the Fremen. Paul is called Muad’Dib and becomes their leader. By the end of Part Two he takes the throne, agrees to marry Princess Irulan to hold it, and a holy war in his name is about to spread across the galaxy. Chani, who loves him, walks away from all of it.</p>
+    <p>That last point matters, because the new film’s premise puts her at the centre of a conspiracy.</p>
+    <h5>What you can skip</h5>
+    <p>You do not need to read the novels. <i>Dune Messiah</i> may help with the mood, but the film’s story can differ from the book, and the studio has not said it is a straight adaptation.</p>`,
+    src: [['Wikipedia: Dune (2021 film)', 'https://en.wikipedia.org/wiki/Dune_(2021_film)'], ['Wikipedia: Dune: Part Two', 'https://en.wikipedia.org/wiki/Dune:_Part_Two']] },
+  { tag: 'The book', title: 'Dune Messiah in five minutes', deck: 'The 1969 novel that people expect the film to draw on, with its ending left out.', mins: 5, spoil: 'Book spoilers (not the ending)',
+    body: `<p>It is not confirmed that Part Three adapts <i>Dune Messiah</i>. Speculation about a Messiah film started in 2021, and the official synopsis fits its setup well, so this is the best guide to the mood. Expect the film to change things. It already does: the book jumps twelve years after <i>Dune</i>, while the film’s script is reported to jump seventeen.</p>
+    <h5>The situation</h5>
+    <p>Paul is Emperor, and the Fremen holy war in his name has spread across the known universe. The novel puts the death toll at 61 billion people. Paul saw it coming and could not stop it. He rules a galaxy that worships him, and he is the most trapped man in it.</p>
+    <h5>The conspiracy</h5>
+    <p>The Bene Gesserit, the Spacing Guild and the Tleilaxu plot against him, with Princess Irulan involved. The Tleilaxu envoy Scytale is a Face Dancer, a shapeshifter. They offer Paul a gift, a ghola named Hayt, regrown from the body of his dead friend Duncan Idaho. Meanwhile Chani is pregnant, and her children matter to everyone in the plot.</p>
+    <p>I am leaving the ending out. Read it or let the cinema tell you.</p>`,
+    src: [['Wikipedia: Dune Messiah', 'https://en.wikipedia.org/wiki/Dune_Messiah'], ['Wikipedia: Dune: Part Three', 'https://en.wikipedia.org/wiki/Dune:_Part_Three']] },
+  { tag: 'People', title: 'Who is who: the cast and the new faces', deck: 'Who is back, who is new, and who they are playing.', mins: 4, spoil: 'Light spoilers',
+    body: `<h5>Returning</h5>
+    <p>Timothée Chalamet is Paul, now the Padishah Emperor. Zendaya is Chani. Rebecca Ferguson is Lady Jessica, Javier Bardem is the Fremen leader Stilgar, and Josh Brolin is Gurney Halleck. Florence Pugh returns as Princess Irulan and Charlotte Rampling as the Reverend Mother Mohiam.</p>
+    <h5>New or expanded</h5>
+    <p><b>Jason Momoa</b> plays Hayt, a ghola created in the image of Duncan Idaho, the character he played in the first film. <b>Robert Pattinson</b> is Scytale; his casting was speculated about from April 2025 and confirmed that June. <b>Anya Taylor-Joy</b> plays Alia Atreides, Paul’s sister. <b>Isaach de Bankolé</b> plays Farok, and Nakoa-Wolf Momoa and Ida Brooke play the Atreides children, Leto II and Ghanima.</p>
+    <p>A reminder for later: a ghola is not a clone you can simply trust. In the novels, a ghola brings the body of the dead person back, but not necessarily the memories.</p>`,
+    src: [['Wikipedia: Dune: Part Three', 'https://en.wikipedia.org/wiki/Dune:_Part_Three']] },
+  { tag: 'Behind the scenes', title: 'How it was made: Budapest, Abu Dhabi and 65 mm film', deck: 'Where it was shot, and on what.', mins: 4, spoil: 'No spoilers',
+    body: `<p>Principal photography began on 8 July 2025 at Origo Film Studios in Budapest and wrapped on 11 November 2025. The desert scenes were shot at the Liwa Oasis in Abu Dhabi, which the Abu Dhabi Film Commission confirmed in August 2025.</p>
+    <p>The film was shot mainly on 65 mm film, with some sequences on 15/70 mm IMAX film. Villeneuve has said the desert scenes used IMAX-certified digital cameras. The IMAX chief executive suggested that the whole film was shot with IMAX cameras, but Variety reported that this was inaccurate, so treat that claim with care.</p>
+    <p>The photography is by Linus Sandgren, the editor is Joe Walker, and Hans Zimmer returns to compose. The first single from the music, “Desert Chant”, came out on 20 October 2026.</p>`,
+    src: [['Wikipedia: Dune: Part Three', 'https://en.wikipedia.org/wiki/Dune:_Part_Three']] },
+  { tag: 'Tickets', title: 'The ticket rush: IMAX 70 mm and the Doomsday date', deck: 'Why this release week is a fight over screens.', mins: 3, spoil: 'No spoilers',
+    body: `<p>Dune: Part Three has three weeks of IMAX exclusivity, a deal it won over <i>Avengers: Doomsday</i>, which opens the same day in the US. After that it is set to expand to other premium formats such as Dolby and ScreenX.</p>
+    <p>The demand showed early. IMAX 70 mm tickets went on sale at 19 locations in April 2026 and sold out within minutes. A second sale on 18 August brought long waits and site crashes. A short preview played before IMAX 70 mm showings of <i>The Odyssey</i>.</p>
+    <p>You may read presale figures, such as over $1.2 million, or 33,000 tickets sold in 24 hours at one BFI IMAX. These are reported numbers, not official box-office data.</p>`,
+    src: [['Wikipedia: Dune: Part Three', 'https://en.wikipedia.org/wiki/Dune:_Part_Three']] }
+];
+const DN_RT = { 'Dune|2021': 155, 'Dune: Part Two|2024': 166, 'Dune|1984': 137 };
+const DN_FACTS = [
+  'Villeneuve has said a Dune Messiah film would be his final Dune project, which is why this one is widely seen as the end of his trilogy.',
+  'The screenplay is credited to Denis Villeneuve and Brian K. Vaughan, a comics writer best known for Saga and Y: The Last Man.',
+  'Cinematographer Linus Sandgren replaced Greig Fraser, who photographed the first two films.',
+  'The desert scenes were filmed at the Liwa Oasis in Abu Dhabi, and the studio work in Budapest.',
+  'IMAX 70 mm tickets at 19 locations sold out within minutes in April 2026.',
+  'Frank Herbert said he wrote Dune as a warning about charismatic leaders and the blind faith of those who follow them. Dune Messiah is where that idea bites hardest.',
+  'In the novels, a ghola is a person regrown by the Tleilaxu from the cells of the dead. Hayt, Jason Momoa’s character, is one.',
+  'Dune Messiah was published in 1969, four years after Dune, and is much shorter than the original.',
+  'The film is set nearly two decades after Paul takes power, a longer gap than the twelve years in the book.',
+  'Dune: Part Three has three weeks of IMAX exclusivity, won over Avengers: Doomsday.'
+];
+const DN_QZ = [
+  ['Who directs Dune: Part Three?', ['Denis Villeneuve', 'Christopher Nolan', 'Ridley Scott', 'David Lynch'], 0, 'Villeneuve directed all three films.'],
+  ['What is the name of the desert planet?', ['Caladan', 'Arrakis', 'Giedi Prime', 'Kaitain'], 1, 'Arrakis, also called Dune, the only source of the spice.'],
+  ['Which novel follows Dune?', ['Children of Dune', 'God Emperor of Dune', 'Dune Messiah', 'Heretics of Dune'], 2, 'Dune Messiah came out in 1969.'],
+  ['Who plays Scytale?', ['Jason Momoa', 'Robert Pattinson', 'Javier Bardem', 'Josh Brolin'], 1, 'Robert Pattinson. His casting was confirmed in June 2025.'],
+  ['What is a ghola?', ['A sandworm rider', 'A Fremen water priest', 'A person regrown from the cells of the dead', 'A Guild navigator'], 2, 'The Tleilaxu make them, and Hayt is one.'],
+  ['Who replaced Greig Fraser as cinematographer?', ['Roger Deakins', 'Hoyte van Hoytema', 'Linus Sandgren', 'Robert Richardson'], 2, 'Linus Sandgren shot Part Three.']
+];
+const DN_DOS = [['Name', 'Paul Atreides'], ['Called', 'Muad’Dib, Usul'], ['Born on', 'Caladan'], ['Parents', 'Duke Leto and Lady Jessica'], ['Played by', 'Timothée Chalamet'], ['Title now', 'Padishah Emperor'], ['Gift', 'Prescience'], ['Weak spot', 'The future he can see']];
+
+const dnNorm = s => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
+const dnHave = (t, y) => S.films.find(f => !f.sample && dnNorm(f.title) === dnNorm(t) && Math.abs((f.year || 0) - y) <= 1);
+function dnArtHTML() {
+  const n = DN_ART.reduce((a, x) => a + x.mins, 0);
+  return '<section class="dm-s" id="dmRead"><h3>Reading room <small>' + DN_ART.length + ' articles, about ' + n + ' minutes</small></h3><div class="dm-arts">' + DN_ART.map((a, i) =>
+    '<details class="dm-art"><summary><span class="dm-at">' + E(a.tag) + '</span><b>' + E(a.title) + '</b><em>' + E(a.deck) + '</em><span class="dm-am">' + a.mins + ' min read' + (a.spoil ? ' · ' + E(a.spoil) : '') + '</span></summary><div class="dm-ab">' + a.body +
+    '<p class="dm-src">Sources: ' + a.src.map(s => '<a href="' + E(s[1]) + '" target="_blank" rel="noopener noreferrer">' + E(s[0]) + '</a>').join(' · ') + '</p></div></details>').join('') + '</div></section>';
+}
+function dnNums() {
+  const now = Date.now(), ms = DN.rel - now, days = Math.max(0, Math.ceil(ms / 864e5)), hrs = Math.max(0, ms / 36e5);
+  let sat = 0; for (let i = 0; i < days; i++) { const d = new Date(now + i * 864e5); if (d.getDay() === 6 && d < DN.rel) sat++; }
+  const cut = isoOf(new Date(now - 30 * 864e5)), seen30 = S.entries.filter(e => e.date >= cut).length, pace = Math.round(seen30 / 30 * days);
+  let need = 0, left = 0; DN_WATCH.forEach(([t, y]) => { const f = dnHave(t, y); if (!(f && f.seen)) { need += DN_RT[t + '|' + y] || 120; left++; } });
+  const perDay = days ? Math.ceil(need / days) : need;
+  const c = (a, b, s) => '<div class="dm-n"><b>' + a + '</b><span>' + b + '</span>' + (s ? '<small>' + s + '</small>' : '') + '</div>';
+  return c(days, days === 1 ? 'day left' : 'days left', 'Release is a Friday') + c(sat, sat === 1 ? 'Saturday left' : 'Saturdays left', 'Good days for a rewatch') + c(Math.floor(hrs / 2.77), 'Part Twos', 'back to back, 2h 46m each') +
+    c(pace, 'films at your pace', seen30 + ' logged in the last 30 days') + c(left ? Math.floor(need / 60) + 'h ' + String(need % 60).padStart(2, '0') + 'm' : 'Done', left ? 'of prep left' : 'prep complete', left ? 'about ' + perDay + ' min a day' : 'You are ready');
+}
+function dnWaitPct() { const a = new Date(2024, 2, 1).getTime(), p = Math.min(100, Math.max(0, (Date.now() - a) / (DN.rel - a) * 100)); return p; }
+function dnFunHTML() {
+  const f = DN_FACTS[(S.set.duneFact | 0) % DN_FACTS.length], q = S.set.duneQ | 0;
+  return '<section class="dm-s" id="dmFun"><h3>Dune lab</h3>' +
+    '<div class="dm-nums" id="dmNums">' + dnNums() + '</div>' +
+    '<div class="dm-lab"><div class="dm-box"><h4>Dossier</h4><dl class="dm-dos">' + DN_DOS.map(([k, v]) => '<dt>' + k + '</dt><dd>' + E(v) + '</dd>').join('') + '</dl></div>' +
+    '<div class="dm-box"><h4>Did you know</h4><p class="dm-fact" id="dmFact" aria-live="polite">' + E(f) + '</p><button type="button" class="dm-b2" data-act="dnfact">Another one</button></div></div>' +
+    '<div class="dm-lab"><div class="dm-box"><h4>Your desert name</h4><p class="dm-sm">Every Fremen gets one.</p><input id="dmNm" class="dm-in" maxlength="24" placeholder="Your name" autocomplete="off" aria-label="Your name"><button type="button" class="dm-b2" data-act="dnname">Name me</button><p class="dm-crown" id="dmCrown" aria-live="polite"></p></div>' +
+    '<div class="dm-box" id="dmQz"><h4>Dune quiz</h4><p class="dm-sm">' + DN_QZ.length + ' questions. ' + (q ? 'Your best: ' + q + '/' + DN_QZ.length + '.' : 'No score yet.') + '</p><button type="button" class="dm-b2" data-act="dnquiz" data-s="1">Start</button></div></div>' +
+    '<button type="button" class="dm-b2 dm-cp2" data-act="dncopy">Copy the countdown to share</button></section>';
+}
+function dnQuiz(i, sc) {
+  const box = document.getElementById('dmQz'); if (!box) return;
+  if (i >= DN_QZ.length) { const best = Math.max(S.set.duneQ | 0, sc); S.set.duneQ = best; save(); box.innerHTML = '<h4>Dune quiz</h4><p class="dm-big">' + sc + '/' + DN_QZ.length + '</p><p class="dm-sm">' + (sc === DN_QZ.length ? 'Flawless. Stilgar approves.' : sc >= 5 ? 'Strong. You will be fine in the cinema.' : 'Keep reading the articles above.') + ' Best: ' + best + '.</p><button type="button" class="dm-b2" data-act="dnquiz" data-s="1">Again</button>'; return; }
+  const [q, o, a] = DN_QZ[i]; box.dataset.i = i; box.dataset.sc = sc;
+  box.innerHTML = '<h4>Question ' + (i + 1) + ' of ' + DN_QZ.length + '</h4><p class="dm-q">' + E(q) + '</p><div class="dm-opts">' + o.map((t, k) => '<button type="button" class="dm-o" data-act="dnans" data-k="' + k + '">' + E(t) + '</button>').join('') + '</div><p class="dm-sm" id="dmEx" aria-live="polite"></p>';
+}
+function dnCD() {
+  const el = document.getElementById('dmCD');
+  if (!el || route !== 'dune') { clearInterval(DN.timer); DN.timer = 0; return; }
+  const ms = DN.rel - Date.now();
+  if (!(++DN.tk % 60)) { const w = document.getElementById('dmWb'), p = document.getElementById('dmWp'), n = document.getElementById('dmNums'); if (w) w.style.width = dnWaitPct().toFixed(1) + '%'; if (p) p.textContent = dnWaitPct().toFixed(0) + '% of the wait since Dune: Part Two (1 Mar 2024) is over'; if (n) n.innerHTML = dnNums(); }
+  if (ms <= 0) { el.innerHTML = '<div class="dm-live">' + (-ms < 46 * 864e5 ? 'In cinemas now' : 'Dune: Part Three has landed') + '</div>'; return; }
+  const s = Math.floor(ms / 1000), v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60], L = ['days', 'hours', 'minutes', 'seconds'];
+  if (el.children.length !== 4) el.innerHTML = L.map(l => '<div class="dm-c"><b>00</b><span>' + l + '</span></div>').join('');
+  [...el.children].forEach((c, i) => { const b = c.firstChild, t = String(v[i]).padStart(2, '0'); if (b.textContent !== t) b.textContent = t; });
+}
+function dnWatchHTML() {
+  const rows = DN_WATCH.map(([t, y, why]) => {
+    const f = dnHave(t, y), seen = f && f.seen, wish = f && f.wish;
+    const st = seen ? '<span class="dm-st on">Seen</span>' : wish ? '<span class="dm-st">On watchlist</span>' : f ? '<span class="dm-st">On your shelf</span>' : '<button type="button" class="dm-add" data-act="dnadd" data-t="' + E(t) + '" data-y="' + y + '">Add to watchlist</button>';
+    return '<li class="dm-w' + (seen ? ' done' : '') + '"><div class="dm-wy">' + y + '</div><div class="dm-wt"><b>' + (f ? '<button type="button" class="dm-lk" data-act="film" data-id="' + E(f.id) + '">' + E(t) + '</button>' : E(t)) + '</b><span>' + E(why) + '</span></div>' + st + '</li>';
+  }).join('');
+  const n = DN_WATCH.filter(([t, y]) => { const f = dnHave(t, y); return f && f.seen; }).length, p = Math.round(n / DN_WATCH.length * 100);
+  return '<div class="dm-prog"><div class="dm-bar"><i style="width:' + p + '%"></i></div><span><b>' + n + '</b> of ' + DN_WATCH.length + ' seen</span></div><ol class="dm-wl">' + rows + '</ol>' +
+    '<p class="dm-note">The two films are the real homework. The 1984 film is only for curiosity. The novels <i>Dune</i> and <i>Dune Messiah</i> are optional.</p>';
+}
+function dnFill(d) {
+  try { dnFill0(d); } catch (e) { console.error(e); const b = document.getElementById('dmTm'); if (b) b.innerHTML = '<section class="dm-s"><h3>Pictures and cast</h3><p class="dm-note">Could not show the TMDB sections (' + E(e && e.message) + ').</p>' + dnFactsOnly() + '</section>'; }
+}
+function dnFill0(d) {
+  const hero = document.getElementById('dmHero'), box = document.getElementById('dmTm'); if (!hero || !box) return;
+  const bd = (d.backdrop_path || '') ? IMGB + 'w1280' + d.backdrop_path : '';
+  if (bd) hero.style.setProperty('--dmbg', 'url(' + bd + ')');
+  const tg = document.getElementById('dmTag'); if (tg && d.tagline) tg.textContent = d.tagline;
+  const cr = (d.credits && d.credits.crew) || [], cs = (d.credits && d.credits.cast) || [];
+  const pick = (jobs, n) => { const o = [], seen = new Set(); cr.forEach(c => { if (jobs.includes(c.job) && !seen.has(c.id)) { seen.add(c.id); o.push(c); } }); return o.slice(0, n); };
+  const ppl = a => a.map(c => '<button type="button" class="dm-lk" data-act="person" data-id="' + c.id + '">' + E(c.name) + '</button>').join(', ');
+  const dirs = pick(['Director'], 3), wr = pick(['Screenplay', 'Writer', 'Story'], 4), pr = pick(['Producer'], 4), mu = pick(['Original Music Composer', 'Composer'], 2);
+  const vids = ((d.videos && d.videos.results) || []).filter(v => v.site === 'YouTube' && /Trailer|Teaser|Featurette/.test(v.type)).sort((a, b) => (b.published_at || '').localeCompare(a.published_at || '')).slice(0, 8);
+  DN.vids = vids;
+  const bks = ((d.images && d.images.backdrops) || []).slice(0, 14), pos = ((d.images && d.images.posters) || []).slice(0, 10);
+  DN.pics = bks.map(b => ({ t: 'img', src: IMGB + 'w1280' + b.file_path, cap: 'Dune: Part Three' })).concat(pos.map(p => ({ t: 'img', src: IMGB + 'w780' + p.file_path, cap: 'Dune: Part Three poster' })));
+  const fact = (k, v) => v ? '<div class="dm-f"><span>' + k + '</span><b>' + v + '</b></div>' : '';
+  const bud = d.budget > 0 ? E(xMoney(d.budget)) + ' <small>per TMDB</small>' : 'Not confirmed';
+    let h = '';
+  const errs = [];
+  try { if (DN.pics.length) h += '<section class="dm-s"><h3>Pictures</h3><div class="dm-strip">' + bks.map((b, i) => '<button type="button" class="dm-pic" data-act="dnpic" data-i="' + i + '" aria-label="Open picture ' + (i + 1) + '"><img loading="lazy" decoding="async" alt="" src="' + IMGB + 'w500' + b.file_path + '"></button>').join('') + '</div>' +
+    (pos.length ? '<div class="dm-strip dm-posters">' + pos.map((p, i) => '<button type="button" class="dm-pic dm-po" data-act="dnpic" data-i="' + (bks.length + i) + '" aria-label="Open poster ' + (i + 1) + '"><img loading="lazy" decoding="async" alt="" src="' + IMGB + 'w342' + p.file_path + '"></button>').join('') + '</div>' : '') + '</section>'; } catch (e) { errs.push(e.message); console.error(e); }
+  try { if (vids.length) h += '<section class="dm-s"><h3>Trailers and teasers</h3><div class="dm-strip">' + vids.map((v, i) => '<button type="button" class="dm-pic dm-vd" data-act="dnvid" data-i="' + i + '" aria-label="Play ' + E(v.name) + '"><img loading="lazy" decoding="async" alt="" src="' + xYT(v.key) + '"><span class="dm-pl"></span><em>' + E(v.name) + '</em></button>').join('') + '</div></section>'; } catch (e) { errs.push(e.message); console.error(e); }
+  try { h += '<section class="dm-s"><h3>The facts</h3><div class="dm-facts">' +
+    fact('Opens', 'US 18 Dec 2026 <small>insider screenings from 14 Dec</small>') + fact('Director', dirs.length ? ppl(dirs) : 'Denis Villeneuve') + fact('Writers', wr.length ? ppl(wr) : 'Denis Villeneuve, Brian K. Vaughan') +
+    fact('Producers', pr.length ? ppl(pr) : 'Mary Parent, Cale Boyter, Denis Villeneuve, Tanya Lapointe, Joseph M. Caracciolo Jr.') + fact('Music', mu.length ? ppl(mu) : 'Hans Zimmer') + fact('Photography', 'Linus Sandgren') +
+    fact('Runtime', d.runtime ? fmtRt(d.runtime) : 'Not announced') + fact('Budget', bud) + fact('Studios', ((d.production_companies || []).slice(0, 3).map(c => E(c.name)).join(', ')) || 'Legendary Pictures, Warner Bros. Pictures') +
+    fact('Filmed', 'Budapest and Abu Dhabi, 8 Jul to 11 Nov 2025') + fact('Format', '65 mm film, with some IMAX 15/70 mm') + fact('IMAX', 'Three weeks of exclusivity') + '</div>' +
+    '<p class="dm-note">No budget or runtime has been confirmed by the studio at the time of writing. Treat any figure you see elsewhere as a guess.</p>' +
+    (d.overview ? '<p class="dm-ov">' + E(d.overview) + '</p>' : '') + '</section>'; } catch (e) { errs.push(e.message); console.error(e); }
+  try { if (cs.length) h += '<section class="dm-s"><h3>Cast <small>' + cs.length + ' on TMDB so far</small></h3><div class="dm-cast">' + cs.slice(0, 30).map(c => '<button type="button" class="dm-cp" data-act="person" data-id="' + c.id + '" data-tab="acted">' + (c.profile_path ? '<img loading="lazy" decoding="async" alt="" src="' + img('profile', c.profile_path) + '">' : '<span class="dm-ph"></span>') + '<b>' + E(c.name) + '</b><span>' + E(c.character || '') + '</span></button>').join('') + '</div></section>'; } catch (e) { errs.push(e.message); console.error(e); }
+  if (errs.length) h += '<p class="dm-note">Some sections could not be shown (' + E(errs[0]) + ').</p>';
+  box.innerHTML = h;
+}
+async function dnLoad() {
+  if (DN.busy) return; const c = S.cache.dune, box = document.getElementById('dmTm');
+  if (c && c.d && Date.now() - c.t < 6 * 36e5) { dnFill(c.d); return; }
+  if (c && c.d) dnFill(c.d);
+  DN.busy = true;
+  try {
+    const P = { append_to_response: 'credits,images,videos', include_image_language: 'en,null' }; let d = null;
+    try { if (DN.id) { d = await tmdb('/movie/' + DN.id, P); if (!/part three/i.test(d.title || '')) d = null; } } catch (e) { if (e.code === 'NO_KEY') throw e; }
+    if (!d) { const r = await tmdb('/search/movie', { query: 'Dune: Part Three', year: 2026 }); const hit = (r.results || []).find(x => /dune.*part three/i.test(x.title || '')); if (hit) { DN.id = hit.id; d = await tmdb('/movie/' + hit.id, P); } }
+    if (!d) throw Object.assign(new Error('x'), { status: 404 });
+    const slim = { title: d.title, tagline: d.tagline, overview: d.overview, runtime: d.runtime, budget: d.budget, backdrop_path: d.backdrop_path, production_companies: (d.production_companies || []).slice(0, 4).map(x => ({ name: x.name })),
+      credits: { cast: ((d.credits || {}).cast || []).slice(0, 40).map(x => ({ id: x.id, name: x.name, character: x.character, profile_path: x.profile_path })), crew: ((d.credits || {}).crew || []).filter(x => ['Director', 'Screenplay', 'Writer', 'Story', 'Producer', 'Original Music Composer', 'Composer'].includes(x.job)).slice(0, 30).map(x => ({ id: x.id, name: x.name, job: x.job })) },
+      images: { backdrops: ((d.images || {}).backdrops || []).slice(0, 14).map(x => ({ file_path: x.file_path })), posters: ((d.images || {}).posters || []).slice(0, 10).map(x => ({ file_path: x.file_path })) },
+      videos: { results: ((d.videos || {}).results || []).filter(v => v.site === 'YouTube').slice(0, 12).map(v => ({ key: v.key, name: v.name, type: v.type, site: v.site, published_at: v.published_at })) } };
+    S.cache.dune = { t: Date.now(), d: slim }; save(); DN.err = ''; if (route === 'dune') dnFill(slim);
+  } catch (e) {
+    DN.err = errMsg(e);
+    const b = document.getElementById('dmTm'); if (b && !(c && c.d)) b.innerHTML = '<section class="dm-s"><h3>Pictures and cast</h3><p class="dm-note">' + E(DN.err) + ' The pictures, trailers and full cast come from TMDB, so they will appear here once it is reachable. Everything else on this page works without it.</p>' + dnFactsOnly() + '</section>';
+  }
+  DN.busy = false;
+}
+function dnFactsOnly() {
+  return '<div class="dm-facts"><div class="dm-f"><span>Opens</span><b>US 18 Dec 2026 <small>insider screenings from 14 Dec</small></b></div><div class="dm-f"><span>Director</span><b>Denis Villeneuve</b></div><div class="dm-f"><span>Writers</span><b>Denis Villeneuve, Brian K. Vaughan</b></div><div class="dm-f"><span>Music</span><b>Hans Zimmer</b></div></div>';
+}
+PAGES.dune = {
+  render() {
+    const note = E(S.set.duneNote || ''), side = S.set.duneSide || '';
+    const tl = DN_TL.map(([d, t]) => { const k = d.length === 7 ? d + '-28' : d, past = k < today(); return '<li class="' + (past ? 'past' : '') + '"><span>' + E(d.length === 7 ? new Date(d + '-15T00:00:00').toLocaleDateString(undefined, { month: 'short', year: 'numeric' }) : fmtDate(d, 'long')) + '</span>' + E(t) + '</li>'; }).join('');
+    $('#view').innerHTML = '<div class="dm dn">' +
+      '<header class="dm-hero" id="dmHero"><div class="dm-hin"><span class="dm-kick">Legendary Pictures · Warner Bros.</span><h1>Dune: Part Three</h1><p class="dm-tag" id="dmTag">Nearly two decades after he took the throne, Paul has to face what his rule has cost.</p>' +
+      '<div class="dm-cd" id="dmCD" role="timer" aria-label="Time until Dune: Part Three opens"></div><p class="dm-when">Opens 18 December 2026 in the US (insider screenings from 14 December), counted from midnight your time.</p><div class="dm-wait"><div class="dm-wb"><i id="dmWb" style="width:' + dnWaitPct().toFixed(1) + '%"></i></div><span id="dmWp">' + dnWaitPct().toFixed(0) + '% of the wait since Dune: Part Two (1 Mar 2024) is over</span></div><button type="button" class="dm-rd" data-act="duneread">Read the articles</button></div></header>' +
+      '<div id="dmTm"><section class="dm-s"><h3>Pictures and cast</h3><div class="dm-skel"></div></section></div>' + dnFunHTML() + dnArtHTML() +
+      '<section class="dm-s"><h3>Before you go in</h3><p class="dm-lead">The homework is short: two films. They are checked against your shelf.</p>' + dnWatchHTML() + '</section>' +
+      '<section class="dm-s"><h3>The world of Dune</h3><div class="dm-doom"><p class="dm-lead">Paul Atreides began as a duke’s son and ended up as the most powerful man in the galaxy, worshipped by people he did not ask to follow him. Part Three is about the price of that.</p>' +
+      '<div class="dm-two"><div><h4>Where we left him</h4><p>House Atreides fell, and Paul joined the Fremen of Arrakis and became their leader, Muad’Dib. He won the war against the Harkonnens and took the throne, but he also let a holy war in his name loose across the stars, a war he had seen coming in his visions. Part Two ends with that war about to begin and Chani walking away.</p></div>' +
+      '<div><h4>Why it is a different kind of sequel</h4><p>The first two films are about rising. Part Three is about what comes after winning. Herbert wrote Dune as a warning about charismatic leaders, and the story gets darker as it goes on: Paul can see the future, and still cannot find a way out of it.</p></div></div></div>' +
+      '<h4 class="dm-h4">The ideas to know</h4><div class="dm-pow">' + DN_POW.map(([a, b]) => '<div class="dm-card"><b>' + a + '</b><p>' + b + '</p></div>').join('') + '</div>' +
+      '<h4 class="dm-h4">Books to read</h4><ul class="dm-story">' + DN_STORY.map(([a, b]) => '<li><b>' + a + '</b><span>' + b + '</span></li>').join('') + '</ul>' +
+      '<h4 class="dm-h4">Who he orbits</h4><p class="dm-note dm-n0">Chani, the love he cannot keep out of the story. Lady Jessica, his mother and a Bene Gesserit. Irulan, the princess he married for the throne. Stilgar, who treats him as a prophet. Alia, his sister. Gurney Halleck, who has known him longest.</p></section>' +
+      '<section class="dm-s"><h3>The road here</h3><ol class="dm-tl">' + tl + '</ol></section>' +
+      '<section class="dm-s dm-den"><h3>The den</h3><p class="dm-lead">Pick a side, and leave a theory for future you to check on opening night. Both are saved on this device.</p>' +
+      '<div class="dm-side" role="group" aria-label="Pick a side"><button type="button" data-act="dnside" data-v="em" class="' + (side === 'em' ? 'on' : '') + '" aria-pressed="' + (side === 'em') + '">Team Emperor</button><button type="button" data-act="dnside" data-v="fr" class="' + (side === 'fr' ? 'on' : '') + '" aria-pressed="' + (side === 'fr') + '">Team Fremen</button></div>' +
+      '<label class="dm-lbl" for="dmNote">My theory</label><textarea id="dmNote" class="dm-ta" rows="4" maxlength="800" placeholder="Who survives? Who is the traitor? What does Chani do? Write it down.">' + note + '</textarea></section>' +
+      '<section class="dm-s"><h3>Sources</h3><p class="dm-note dm-n0">Cast, crew, dates, filming and release details: Wikipedia’s Dune: Part Three page, plus Wikipedia’s pages on Dune Messiah and the earlier films. Each article lists its own sources. Pictures, trailers and the live cast list load from TMDB; this product uses the TMDB API but is not endorsed or certified by TMDB. Details can change before release.</p></section></div>';
+  },
+  after() {
+    dnCD(); clearInterval(DN.timer); DN.timer = setInterval(dnCD, 1000);
+    const t = document.getElementById('dmNote'); if (t) t.addEventListener('input', () => { S.set.duneNote = t.value; save(); });
+    dnLoad();
+  }
+};
+ACT.dunego = () => go('dune');
+ACT.dnfact = () => { S.set.duneFact = ((S.set.duneFact | 0) + 1 + Math.floor(Math.random() * (DN_FACTS.length - 1))) % DN_FACTS.length; save(); const e = document.getElementById('dmFact'); if (e) e.textContent = DN_FACTS[S.set.duneFact]; };
+ACT.dnname = () => { const v = (document.getElementById('dmNm').value || '').trim(), o = document.getElementById('dmCrown'); if (!v) { o.textContent = 'Type a name first.'; return; }
+  let h = 0; for (const ch of v.toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const A = ['Silent', 'Blue-Eyed', 'Far-Seeing', 'Sand-Walking', 'Water-Giving', 'Storm-Born', 'Spice-Touched', 'Ever-Thirsty'], B = ['Rider', 'Wanderer', 'Listener', 'Seer', 'Keeper', 'Watcher', 'Striker', 'Guide'], C = ['the Deep Sietch', 'the Red Wall', 'the Southern Sands', 'the Hidden Basin', 'the Salt Flats', 'the Open Erg'];
+  o.textContent = v + ', the ' + A[h % 8] + ' ' + B[(h >> 3) % 8] + ' of ' + C[(h >> 6) % 6] + '.'; };
+ACT.dnquiz = () => dnQuiz(0, 0);
+ACT.dnans = a => { const b = document.getElementById('dmQz'), i = +b.dataset.i, sc = +b.dataset.sc, k = +a.dataset.k, ok = k === DN_QZ[i][2]; if (b.dataset.done === i + ':') return; b.dataset.done = i + ':';
+  [...b.querySelectorAll('.dm-o')].forEach((x, j) => { x.disabled = true; if (j === DN_QZ[i][2]) x.classList.add('ok'); else if (j === k) x.classList.add('no'); });
+  document.getElementById('dmEx').innerHTML = (ok ? 'Right. ' : 'Not quite. ') + E(DN_QZ[i][3]) + ' <button type="button" class="dm-b2" data-act="dnnext">' + (i + 1 >= DN_QZ.length ? 'See score' : 'Next') + '</button>'; b.dataset.sc = sc + (ok ? 1 : 0); };
+ACT.dnnext = () => { const b = document.getElementById('dmQz'); b.dataset.done = ''; dnQuiz(+b.dataset.i + 1, +b.dataset.sc); };
+ACT.dncopy = async () => { const d = Math.max(0, Math.ceil((DN.rel - Date.now()) / 864e5)), t = d + ' days until Dune: Part Three (18 December 2026).'; try { await navigator.clipboard.writeText(t); toast('Copied'); } catch (e) { toast(t); } };
+ACT.duneread = () => { const e = document.getElementById('dmRead'); if (e) e.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
+ACT.dnpic = a => xLBOpen(DN.pics, +a.dataset.i || 0);
+ACT.dnvid = a => xLBOpen(DN.vids.map(v => ({ t: 'yt', key: v.key, title: v.name, cap: v.name })), +a.dataset.i || 0);
+ACT.dnside = a => { S.set.duneSide = S.set.duneSide === a.dataset.v ? '' : a.dataset.v; save(); $$('[data-act="dnside"]').forEach(x => { const on = x.dataset.v === S.set.duneSide; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); };
+ACT.dnadd = async a => {
+  const t = a.dataset.t, y = +a.dataset.y; a.disabled = true; a.textContent = 'Adding…';
+  try { const r = await tmdb('/search/movie', { query: t, year: y }); const hit = (r.results || []).find(x => dnNorm(x.title) === dnNorm(t)) || (r.results || [])[0]; if (!hit) throw Object.assign(new Error('x'), { status: 404 }); relWish(fromTM(hit)); }
+  catch (e) { a.disabled = false; a.textContent = 'Add to watchlist'; toast(errMsg(e)); return; }
+  const l = document.querySelector('.dm-wl'); if (l) { const wrap = l.parentNode; const tmp = document.createElement('div'); tmp.innerHTML = dnWatchHTML(); [...wrap.querySelectorAll('.dm-prog,.dm-wl,.dm-note')].forEach(x => x.remove()); while (tmp.firstChild) wrap.appendChild(tmp.firstChild); }
+};
+
+
 PAGES.downloads = {
   render() {
     const d = dls(), yr = S.ui.year, cur = new Date().getFullYear(), canShare = typeof navigator.canShare === 'function', F = DLF[d.fmt];
@@ -6185,6 +6463,11 @@ function phTransition(a, b, B) {
 }
 
 function phCompute() {
+  const k = ver + "|" + S.entries.length + "|" + S.films.length + "|" + (phJob ? phJob.done : "-") + "|" + today() + "|" + (getKey() ? 1 : 0);
+  if (phCompute.k === k && phCompute.v) return phCompute.v;
+  const v = phCompute0(); phCompute.k = k; phCompute.v = v; return v;
+}
+function phCompute0() {
   const U = phBuild(), ev = U.ev, n = ev.length;
   const days = n ? ev[n - 1].d - ev[0].d : 0, distinct = new Set(ev.map(x => x.d)).size;
   if (n < PHX.MINN || days < PHX.MIN_TOT) return { status: 'few', n, days, distinct };
