@@ -2148,6 +2148,79 @@ body[data-route=doomsday],body[data-route=dune]{--artO:0}
 .wz-hb{display:grid;gap:14px;margin:14px 0 12px}.wz-hb>div{display:flex;gap:14px;align-items:flex-start}.wz-hb b{color:var(--ink);font-weight:600;font-size:15px}.wz-hb p{margin:2px 0 0}
 .wz-nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
 @media (max-width:640px){.wz-nav .btn{flex:1}.wz-sp{height:52px}}
+
+/* ===== Stories ===== */
+.st-ban{position:relative;display:flex;align-items:center;gap:18px 24px;flex-wrap:wrap;justify-content:space-between;margin:0 0 22px;padding:20px 22px;border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:linear-gradient(120deg,color-mix(in srgb,var(--ac) 16%,var(--bg2)),var(--bg2) 60%)}
+.st-ban::before{content:'';position:absolute;right:-40px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 40%,transparent),transparent 70%);filter:blur(10px);pointer-events:none}
+.st-ban-t{position:relative;flex:1 1 320px;min-width:0}.st-ban h3{font:700 30px/1 var(--f-d);margin:6px 0}.st-ban p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.5;max-width:560px}
+.st-ban-k{display:inline-block;font:600 11px/1 var(--f-u);letter-spacing:.14em;text-transform:uppercase;color:var(--acink);background:var(--ac);padding:4px 8px;border-radius:5px}
+.st-ban .btn{position:relative}.st-x{position:absolute;top:6px;right:10px;background:none;border:0;color:var(--ink3);font-size:22px;line-height:1;cursor:pointer;padding:4px 8px;border-radius:8px}.st-x:hover{color:var(--ink);background:var(--bg3)}
+#st{position:fixed;inset:0;z-index:80;display:grid;place-items:center;animation:stIn .3s ease-out;overscroll-behavior:contain;touch-action:none;user-select:none;-webkit-user-select:none}
+#st.out{animation:stOut .22s ease-in forwards}@keyframes stIn{from{opacity:0}}@keyframes stOut{to{opacity:0}}
+.st-bd{position:absolute;inset:0;background:#08080a;overflow:hidden}.st-bd::before{content:'';position:absolute;inset:-20%;background:radial-gradient(60% 50% at 50% 40%,var(--a,#ff9d3c),transparent 70%);opacity:.38;filter:blur(40px);transition:background .6s}
+.st-fr{--rx:0deg;--ry:0deg;position:relative;width:min(calc(100vw / var(--z)),calc((100dvh - 28px) / var(--z) * 9 / 16));height:min(calc((100dvh - 28px) / var(--z)),calc(100vw / var(--z) * 16 / 9));border-radius:22px;overflow:hidden;background:#0b0b0e;color:#fff;box-shadow:0 40px 100px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08);font-family:var(--f-u)}
+@media (max-width:640px){.st-fr{width:calc(100vw / var(--z));height:calc(100dvh / var(--z));border-radius:0}}
+.st-pt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.8}
+.st-sl{position:absolute;inset:0;z-index:2}
+.st-s{position:absolute;inset:0;opacity:0;transition:opacity .4s ease;overflow:hidden;background:#0b0b0e}.st-s.on{opacity:1}.st-s.off{opacity:0}
+.au{position:absolute;inset:0;overflow:hidden}.au i{position:absolute;width:90%;aspect-ratio:1;border-radius:50%;filter:blur(64px);opacity:.55;mix-blend-mode:screen;animation:auF 14s ease-in-out infinite alternate}
+.au i:nth-child(1){background:var(--a);left:-30%;top:-14%}.au i:nth-child(2){background:var(--b);right:-40%;top:30%;animation-duration:17s;animation-delay:-5s}.au i:nth-child(3){background:var(--c);left:-10%;bottom:-30%;animation-duration:20s;animation-delay:-9s}
+@keyframes auF{to{transform:translate(14%,10%) scale(1.18) rotate(30deg)}}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.5px);background-size:22px 22px;-webkit-mask-image:radial-gradient(70% 55% at 50% 45%,#000,transparent);mask-image:radial-gradient(70% 55% at 50% 45%,#000,transparent)}
+.st-s::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,10,.55),rgba(8,8,10,0) 22%,rgba(8,8,10,0) 70%,rgba(8,8,10,.6));pointer-events:none}
+.ctr{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:84px 26px 84px;gap:10px}
+.kick{font:600 12.5px/1.3 var(--f-u);letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.78);margin:0}
+.big{font:800 clamp(40px,12vw,64px)/.92 var(--f-d);margin:0;text-transform:none;letter-spacing:.005em;text-wrap:balance}.big.sm{font-size:clamp(34px,9vw,48px)}.big.lg{font-size:clamp(44px,13vw,70px)}.big.xl{font-size:clamp(56px,17vw,92px)}
+.st-fr .big,.st-fr .huge,.st-fr .styr{text-shadow:0 6px 40px rgba(0,0,0,.45)}
+.huge{font:800 clamp(110px,40vw,170px)/.85 var(--f-d)}.styr{font:800 clamp(110px,38vw,170px)/.82 var(--f-d);margin:0;letter-spacing:.01em}
+.sub{margin:6px 0 0;font:400 clamp(15px,4.2vw,18px)/1.5 var(--f-u);color:rgba(255,255,255,.82);max-width:30ch;text-wrap:balance}.sub b{color:#fff;font-weight:600}
+.fine{font:500 12.5px var(--f-u);color:rgba(255,255,255,.6);margin:10px 0 0}
+.chip{margin:6px 0 0;padding:7px 14px;border:1px solid rgba(255,255,255,.28);border-radius:999px;font:600 13px var(--f-u);background:rgba(255,255,255,.08);backdrop-filter:blur(6px)}
+.facts{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:14px}
+.hint{position:absolute;z-index:3;left:0;right:0;bottom:76px;text-align:center;font:500 12.5px var(--f-u);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);animation:stHint 1.8s ease-in-out infinite;margin:0}@keyframes stHint{50%{opacity:.35;transform:translateY(-3px)}}
+/* react-bits style text and number effects, in plain css */
+.bw{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.8,.2,1) var(--d,0s),filter .7s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .7s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.st-s.on .bw{opacity:1;filter:blur(0);transform:none}
+.fade{opacity:0;transform:translateY(12px);transition:opacity .7s ease var(--d,0s),transform .7s ease var(--d,0s)}.st-s.on .fade{opacity:1;transform:none}
+.gt{background:linear-gradient(100deg,var(--a),var(--b),var(--c),var(--a));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:gtM 6s linear infinite;text-shadow:none!important;filter:drop-shadow(0 4px 24px rgba(0,0,0,.35))}.gt .bw{-webkit-text-fill-color:transparent}
+@keyframes gtM{to{background-position:-300% 0}}
+.shine{background:linear-gradient(110deg,#fff 35%,var(--a) 50%,#fff 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:shM 3.2s ease-in-out infinite;text-shadow:none!important}
+@keyframes shM{from{background-position:150% 0}to{background-position:-50% 0}}
+.dec{font-variant-numeric:normal}
+.cu{font-variant-numeric:tabular-nums}
+.odo{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:6px}.odo>span:last-child{font:600 18px var(--f-u);color:rgba(255,255,255,.8)}
+.od{display:inline-flex;font:800 clamp(54px,17vw,76px)/1 var(--f-d)}.odc{display:inline-block;height:1em;overflow:hidden;line-height:1}.odr{display:flex;flex-direction:column;transform:translateY(0);transition:transform 1.5s cubic-bezier(.16,1,.3,1)}.odc.o1{width:.34em}.odr i{font-style:normal;height:1em;display:block;text-align:center}
+.bars{display:flex;align-items:flex-end;justify-content:center;gap:6px;height:var(--h,150px);margin:20px 0 0;width:100%;max-width:340px}
+.bc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}.bc i{display:block;width:100%;height:calc(var(--v) * (var(--h) - 26px));min-height:5px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.28);transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) var(--d,0s)}.st-s.on .bc i{transform:scaleY(1)}
+.bc.hi i{background:linear-gradient(180deg,#fff,var(--a));box-shadow:0 0 24px var(--a)}.bc span{font:600 11px var(--f-u);color:rgba(255,255,255,.65)}.bc.hi span{color:#fff}
+.hb{width:100%;max-width:320px;margin-top:18px;display:flex;flex-direction:column;gap:12px}.hr{display:grid;grid-template-columns:86px 1fr 38px;align-items:center;gap:10px;font:600 13px var(--f-u);text-align:left}.hr u{display:block;height:9px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}.hr u i{display:block;height:100%;width:calc(var(--v) * 100%);border-radius:9px;background:linear-gradient(90deg,var(--a),var(--b));transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1) var(--d,0s)}.st-s.on .hr u i{transform:scaleX(1)}.hr em{font-style:normal;color:rgba(255,255,255,.7);text-align:right}
+/* posters, tilt, stacks, marquee */
+.pst{width:100%;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:#222;box-shadow:0 22px 50px -14px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1)}.pst img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pst .nf{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:10px;text-align:center;font:700 16px var(--f-d)}.pst .nf small{font:500 11px var(--f-u);color:#aaa;margin-top:4px}
+@property --sw{syntax:'<angle>';inherits:false;initial-value:0deg}
+.tilt{transform:perspective(900px) rotateY(calc(var(--rx,0deg) + var(--sw))) rotateX(var(--ry,0deg));transition:transform .18s ease-out;animation:swayT 7s ease-in-out infinite alternate;transform-style:preserve-3d}@keyframes swayT{from{--sw:-5deg}to{--sw:5deg}}
+.stack{position:relative;width:min(58%,220px);aspect-ratio:2/3;margin:60px 0 22px}
+.sc{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s ease;will-change:transform}
+.sc[data-p="0"]{transform:translate(0,0) rotate(-1deg);z-index:5}.sc[data-p="1"]{transform:translate(18px,-16px) rotate(4deg) scale(.95);z-index:4;opacity:.92}.sc[data-p="2"]{transform:translate(-18px,-30px) rotate(-5deg) scale(.9);z-index:3;opacity:.8}.sc[data-p="3"]{transform:translate(24px,-42px) rotate(6deg) scale(.86);z-index:2;opacity:.6}.sc[data-p="4"]{transform:translate(-24px,-52px) rotate(-7deg) scale(.82);z-index:1;opacity:.4}
+.cap{font:800 clamp(26px,8vw,34px)/1 var(--f-d);margin:0;text-wrap:balance}.cap.pop,.sub .stars{animation:stPop .5s cubic-bezier(.2,.8,.2,1)}@keyframes stPop{from{opacity:0;transform:translateY(10px) scale(.96)}}.stars{color:#ffd166;letter-spacing:.1em}
+.duo{display:flex;gap:16px;justify-content:center;width:100%;max-width:360px;margin:6px 0 14px}.du{flex:1;max-width:160px}.du .pst{margin-bottom:10px}.du p{margin:0;font:500 12px var(--f-u);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7)}.du p b{display:block;font:800 26px/1 var(--f-d);letter-spacing:0;color:#fff;text-transform:none;margin-bottom:2px}
+.du:nth-child(1){animation:stUpA .9s cubic-bezier(.2,.8,.2,1) both}.du:nth-child(2){animation:stUpA .9s cubic-bezier(.2,.8,.2,1) .15s both;margin-top:26px}@keyframes stUpA{from{opacity:0;transform:translateY(40px) rotate(-3deg)}}
+.row{display:flex;gap:10px;justify-content:center;width:100%;max-width:360px;margin-top:20px}.rw{flex:1;max-width:84px;animation:stUpA .8s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}.rw:nth-child(even){margin-top:18px}
+.strp{display:flex;width:100%;max-width:340px;height:170px;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.12);margin:6px 0 14px}.strp i{flex:1;transform:scaleY(0);transform-origin:bottom;transition:transform .8s cubic-bezier(.2,.8,.2,1) var(--d,0s)}.st-s.on .strp i{transform:scaleY(1)}
+.mq{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:12px;opacity:.28;transform:rotate(-9deg) scale(1.4);pointer-events:none}.mqr{display:flex;gap:12px;width:max-content;animation:mqM var(--s,50s) linear infinite;animation-direction:normal}.mqr img{height:150px;border-radius:8px;display:block}.mqr[style*="--dir:-1"]{animation-direction:reverse}
+@keyframes mqM{to{transform:translateX(-50%)}}
+.fin .sum{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin:14px 0 8px;width:100%;max-width:320px}.sum div{padding:14px 8px;border-radius:14px;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16)}.sum b{display:block;font:800 clamp(28px,9vw,40px)/1 var(--f-d)}.sum span{font:600 11px var(--f-u);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.acts2{display:flex;flex-direction:column;gap:8px;width:100%;max-width:300px;margin-top:10px}.acts2 .btn{width:100%;justify-content:center}.acts2 .btn:not(.pri){background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+/* chrome: progress, header, footer buttons */
+.st-hd{position:absolute;left:0;right:0;top:0;z-index:6;padding:12px 12px 0;transition:opacity .25s;pointer-events:none}
+.st-pr{display:flex;gap:4px}.st-pr i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}.st-pr i b{display:block;height:100%;width:0;background:#fff;border-radius:3px}
+.st-tp{display:flex;align-items:center;justify-content:space-between;margin-top:12px;pointer-events:none}.st-br{font:700 15px var(--f-d);letter-spacing:.12em;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.6)}.st-br em{font-style:normal;color:rgba(255,255,255,.7);margin-left:4px}
+.st-bt{display:flex;gap:2px;pointer-events:auto}.st-ib{width:38px;height:38px;display:grid;place-items:center;background:none;border:0;color:#fff;cursor:pointer;border-radius:50%;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}.st-ib:hover{background:rgba(255,255,255,.14)}.st-ib svg{width:19px;height:19px}
+.st-ft{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;gap:10px;padding:0 16px calc(18px + env(safe-area-inset-bottom));transition:opacity .25s}
+.st-sb{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,10,12,.45);backdrop-filter:blur(10px);color:#fff;font:600 13.5px var(--f-u);cursor:pointer}.st-sb:hover{background:rgba(255,255,255,.18)}.st-sb svg{width:16px;height:16px}
+#st[data-last="1"] .st-ft{display:none}.hold .st-hd,.hold .st-ft{opacity:0}
+.st-fr :focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.au i,.mqr,.gt,.shine,.tilt,.hint{animation:none}.bw,.fade,.bc i,.hr u i,.strp i{transition-duration:.01s}}
 </style></head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -2828,7 +2901,7 @@ function askConfirm(msg, { yes = 'Confirm', danger = false } = {}) {
 }
 let dlgPrev = null, dlgOnClose = null;
 let histN = 0, histSkip = 0, histT = 0;
-const layerN = () => (!$('#dlg').hidden ? 1 : 0) + (!$('#omni').hidden ? 1 : 0) + (typeof PS !== 'undefined' && PS.open ? PS.stack.length : 0) + (typeof SRD !== 'undefined' && SRD.open ? 1 : 0);
+const layerN = () => (!$('#dlg').hidden ? 1 : 0) + (!$('#omni').hidden ? 1 : 0) + (typeof PS !== 'undefined' && PS.open ? PS.stack.length : 0) + (typeof SRD !== 'undefined' && SRD.open ? 1 : 0) + (typeof ST !== 'undefined' && ST.open ? 1 : 0);
 function syncHist() {
   clearTimeout(histT);
   histT = setTimeout(() => {
@@ -2841,10 +2914,10 @@ window.addEventListener('popstate', () => {
   if (histSkip > 0) { histSkip--; return; }
   if (histN > 0) histN--;
   if (!$('#cf').hidden) { const b = $('#cfNo'); if (b) b.click(); return; }
-  if (!$('#dlg').hidden) closeDlg(); else if (!$('#omni').hidden) closeOmni(); else if (PS.open) backView(); else if (typeof SRD !== 'undefined' && SRD.open) srdClose();
+  if (typeof ST !== 'undefined' && ST.open) stClose(); else if (!$('#dlg').hidden) closeDlg(); else if (!$('#omni').hidden) closeOmni(); else if (PS.open) backView(); else if (typeof SRD !== 'undefined' && SRD.open) srdClose();
 });
 function syncLock() {
-  syncHist(); document.body.classList.toggle('noscroll', !$('#dlg').hidden || !$('#omni').hidden || (typeof panelOpen === 'function' && panelOpen()) || (typeof SRD !== 'undefined' && SRD.open)); }
+  syncHist(); document.body.classList.toggle('noscroll', !$('#dlg').hidden || !$('#omni').hidden || (typeof panelOpen === 'function' && panelOpen()) || (typeof SRD !== 'undefined' && SRD.open) || (typeof ST !== 'undefined' && ST.open)); }
 function openDlg(html, { wide = false, label = 'Dialog', onClose } = {}) {
   const bd = $('#dlg'), box = $('#dlgBox');
   box.className = 'dlg' + (wide ? ' wide' : ''); box.setAttribute('aria-label', label); box.innerHTML = html;
@@ -7415,473 +7488,267 @@ swipeClose($('#dlgBox'), () => closeDlg());
 swipeClose($('#panel'), () => { closePanel(); syncHist(); }, '.p-bar');
 swipeClose($('.omni-box'), () => closeOmni(), '.omni-in');
 
-/* ===== Dailies: year video ===== */
-const VD = { W: 1080, H: 1920, FPS: 30, M: 96, AMBER: '#f2b24c', PREV: 3.6 };
-const vdE3 = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
-const vdEX = t => { t = clamp(t, 0, 1); return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); };
-const vdIO = t => { t = clamp(t, 0, 1); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
-const vdW = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
-const vdDate = (s, yr) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString(undefined, yr ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'long' }); };
-const VDI = new Map();
-const vdHost = () => { const h = location.hostname; return !h || h === 'localhost' || /^[\d.]+$/.test(h) ? 'mydailies.me' : h.replace(/^www\./, ''); };
+/* ===== Dailies: Stories (your year in film) ===== */
+const ST = { open: false, i: 0, m: null, slides: [], el: 0, dur: 6500, paused: false, holding: false, raf: 0, last: 0, tm: [], fr: null, rx: 0, ry: 0, pts: [], bg: 0 };
+const ST_MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const ST_DAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const stNum = n => Math.round(n).toLocaleString();
 
-/* ---- model: everything the film says comes from here ---- */
-function vdModel() {
-  const sp = dlSpan(dls().vid.period === 'all' ? true : 'year'), fs = sp.films, ents = [...sp.ents].sort((a, b) => a.date.localeCompare(b.date) || (a.ts || 0) - (b.ts || 0));
-  const m = { all: sp.all, yr: sp.yr, label: sp.label, films: fs, ents };
-  m.watches = ents.length || fs.length;
-  m.mins = ents.length ? ents.reduce((a, e) => a + (byId(e.fid).runtime || 0), 0) : fs.reduce((a, f) => a + (f.runtime || 0), 0);
-  m.hours = Math.round(m.mins / 60); m.re = ents.filter(e => e.rewatch).length;
-  const rated = fs.filter(f => f.rating > 0); m.rated = rated; m.avg = rated.length ? avg(rated.map(f => f.rating)) : 0;
-  { const R = dlRanked(sp, dls().vid.n, true, dls().vid.src); m.tops = R.fs; m.topsLbl = R.src === 'picks' ? [R.title, 'My number one'] : R.src === 'fav' ? ['My favourites', 'My favourite'] : ['My highest rated', 'My favourite']; }
-  m.first = ents.length >= 2 ? { f: byId(ents[0].fid), when: vdDate(ents[0].date, sp.all) } : null;
-  /* rhythm */
-  if (!sp.all && ents.length >= 4) {
-    const mc = Array.from({ length: 12 }, () => []); ents.forEach(e => { const g = byId(e.fid); if (g && mc[+e.date.slice(5, 7) - 1]) mc[+e.date.slice(5, 7) - 1].push(g); });
-    const mx = Math.max(...mc.map(a => a.length)), pk = mc.findIndex(a => a.length === mx);
-    if (mx >= 2) m.rhythm = { bars: mc.map((a, i) => ({ l: new Date(2000, i, 1).toLocaleDateString(undefined, { month: 'narrow' }), fs: a })), pk, big: new Date(2000, pk, 1).toLocaleDateString(undefined, { month: 'long' }), n: mx, cap: 'Busiest month' };
-  } else if (sp.all) {
-    const dm = new Map(); fs.forEach(f => { const d = decadeOf(f); if (d) { if (!dm.has(d)) dm.set(d, []); dm.get(d).push(f); } });
-    const bars = [...dm].sort((a, b) => a[0] - b[0]).map(([d, a]) => ({ l: "'" + String(d).slice(2), fs: a }));
-    if (bars.length >= 2) { const mx = Math.max(...bars.map(b => b.fs.length)), pk = bars.findIndex(b => b.fs.length === mx); m.rhythm = { bars, pk, big: bars[pk].l.replace("'", '') + 's', n: mx, cap: 'Favourite decade' }; }
-  }
-  /* wall */
-  let wl = ents.length ? [...new Map(ents.map(e => [String(e.fid), byId(e.fid)])).values()] : [...fs];
-  if (wl.length > 90) { const keep = new Set([...wl].sort((a, b) => (b.rating || 0) - (a.rating || 0)).slice(0, 90).map(f => String(f.id))); wl = wl.filter(f => keep.has(String(f.id))); }
-  m.wall = wl.length >= 3 ? wl : null;
-  /* taste */
+/* ---- model: every line in the story comes from here ---- */
+function stModel() {
+  const sp = dlSpan('year'), yr = sp.yr, ents = [...sp.ents].sort((a, b) => a.date.localeCompare(b.date) || (a.ts || 0) - (b.ts || 0)), fs = sp.films;
+  const m = { yr, ents, films: fs, n: ents.length };
+  m.mins = ents.reduce((a, e) => a + ((byId(e.fid) || {}).runtime || 0), 0); m.hours = Math.round(m.mins / 60); m.days = +(m.mins / 1440).toFixed(1);
+  m.re = ents.filter(e => e.rewatch).length;
+  const rated = fs.filter(f => f.rating > 0); m.avg = rated.length ? avg(rated.map(f => f.rating)) : 0;
+  m.fives = rated.filter(f => f.rating >= 5).length;
+  m.best = [...(rated.length ? rated : fs)].sort((a, b) => dlRK(b) - dlRK(a)).slice(0, 5);
+  /* months */
+  const mc = Array(12).fill(0); ents.forEach(e => { mc[+e.date.slice(5, 7) - 1]++; });
+  const mx = Math.max(...mc); m.months = mc; m.pk = mc.indexOf(mx); m.pkN = mx; const mn = Math.min(...mc.filter(v => v > 0)); m.quiet = mc.findIndex(v => v === mn && v > 0);
+  /* weekdays Monday first */
+  const wc = Array(7).fill(0); ents.forEach(e => { const d = new Date(e.date + 'T12:00:00').getDay(); wc[(d + 6) % 7]++; });
+  const wx = Math.max(...wc); m.wk = wc; m.wpk = wc.indexOf(wx);
+  /* streak and busiest day */
+  const ds = [...new Set(ents.map(e => e.date))].sort(); let best = 1, run = 1, bEnd = ds[0];
+  for (let i = 1; i < ds.length; i++) { const a = new Date(ds[i - 1] + 'T12:00:00'), b = new Date(ds[i] + 'T12:00:00'); if (Math.round((b - a) / 864e5) === 1) { run++; if (run > best) { best = run; bEnd = ds[i]; } } else run = 1; }
+  m.streak = ds.length ? best : 0; m.streakEnd = bEnd;
+  const dc = new Map(); ents.forEach(e => dc.set(e.date, (dc.get(e.date) || 0) + 1)); const bd = [...dc].sort((a, b) => b[1] - a[1])[0]; m.busy = bd && bd[1] >= 2 ? { d: bd[0], n: bd[1] } : null;
+  /* genres */
   const gm = new Map(); fs.forEach(f => (f.genres || []).forEach(g => gm.set(g, (gm.get(g) || 0) + 1)));
-  const ga = [...gm].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  m.genres = ga.length >= 2 && ga[0][1] >= 2 ? ga.slice(0, 4) : null;
+  m.genres = [...gm].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5).map(([g, c]) => ({ g, c, p: Math.round(c / Math.max(1, fs.length) * 100) }));
+  m.gAll = gm.size;
+  /* decades, oldest, newest */
+  const dm = new Map(); fs.forEach(f => { const d = decadeOf(f); if (d) dm.set(d, (dm.get(d) || 0) + 1); });
+  m.decades = [...dm].sort((a, b) => a[0] - b[0]); m.topDec = [...dm].sort((a, b) => b[1] - a[1])[0] || null;
+  const yf = fs.filter(f => f.year > 0).sort((a, b) => a.year - b.year); m.old = yf[0] || null; m.new = yf[yf.length - 1] || null;
+  const rf = fs.filter(f => f.runtime > 0).sort((a, b) => b.runtime - a.runtime); m.long = rf[0] || null;
   /* director */
   const dm2 = new Map(); fs.forEach(f => (f.directors || []).forEach(d => { if (!dm2.has(d.name)) dm2.set(d.name, []); dm2.get(d.name).push(f); }));
-  const dd = [...dm2].sort((a, b) => b[1].length - a[1].length)[0];
-  m.dir = dd && dd[1].length >= 2 ? { name: dd[0], fs: [...dd[1]].sort((a, b) => (b.rating || 0) - (a.rating || 0)) } : null;
+  const dd = [...dm2].sort((a, b) => b[1].length - a[1].length)[0]; m.dir = dd && dd[1].length >= 2 ? { name: dd[0], fs: [...dd[1]].sort((a, b) => (b.rating || 0) - (a.rating || 0)) } : null;
+  /* bookends */
+  m.first = ents.length >= 2 ? { f: byId(ents[0].fid), d: ents[0].date } : null; m.last = ents.length >= 2 ? { f: byId(ents[ents.length - 1].fid), d: ents[ents.length - 1].date } : null;
   /* colour */
-  const cl = (ents.length ? ents.map(e => byId(e.fid)) : fs);
-  m.stripes = cl.length >= 4 ? cl : null;
+  const cl = ents.map(e => byId(e.fid)).filter(Boolean); m.stripes = cl.map(f => palOf(f).a);
+  const hb = {}; cl.forEach(f => { const [h, s, l] = rgb2hsl(...rgbOf(palOf(f).a)); const k = s < .16 ? (l < .4 ? 'Noir' : 'Silver') : h < 15 || h >= 345 ? 'Ember red' : h < 40 ? 'Amber' : h < 70 ? 'Golden' : h < 165 ? 'Forest green' : h < 200 ? 'Ocean teal' : h < 255 ? 'Midnight blue' : h < 300 ? 'Violet dusk' : 'Rose'; hb[k] = (hb[k] || 0) + 1; });
+  const hk = Object.entries(hb).sort((a, b) => b[1] - a[1])[0]; m.hue = hk ? hk[0] : 'Amber';
+  m.hueHex = { 'Ember red': '#ff5a4a', Amber: '#ffa83a', Golden: '#f4d35e', 'Forest green': '#5fcf80', 'Ocean teal': '#2fd0c0', 'Midnight blue': '#5a8bff', 'Violet dusk': '#a07cff', Rose: '#ff7eb6', Noir: '#d8d8d8', Silver: '#c9ccd4' }[m.hue];
+  /* persona */
+  const med = (() => { const a = fs.filter(f => f.year > 0).map(f => f.year).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : yr; })();
+  const P = [
+    [m.re >= 3 && m.re / Math.max(1, m.n) >= .2, 'The Rewatcher', 'You went back to old favourites again and again. Comfort has a good taste.'],
+    [m.streak >= 5, 'The Marathoner', 'Once you start, you keep going: ' + m.streak + ' days in a row at your best.'],
+    [m.dir && m.dir.fs.length >= 3, 'The Completist', 'You followed ' + (m.dir && m.dir.name) + ' deep into the filmography.'],
+    [m.gAll >= 9, 'The Genre Hopper', 'No box can hold you: ' + m.gAll + ' different genres this year.'],
+    [med && med < 1990, 'The Classicist', 'Your median film came out in ' + med + '. You like the originals.'],
+    [m.avg && m.avg >= 4.2, 'The Generous Heart', 'An average of ' + m.avg.toFixed(1) + ' stars: you find the good in almost everything.'],
+    [m.avg && m.avg <= 3.1, 'The Critic', 'An average of ' + m.avg.toFixed(1) + ' stars. Your standards are high, and that is fine.'],
+    [m.hours >= 150, 'The Night Owl', m.hours + ' hours in the dark. The screen was on a lot this year.']
+  ];
+  const pf = P.find(p => p[0]); m.persona = pf ? { n: pf[1], w: pf[2] } : { n: 'The Explorer', w: 'You kept opening new doors. Next year, open a few more.' };
   return m;
 }
 
-/* ---- scenes: slow, soft, one idea at a time ---- */
-const vdS = t => { t = clamp(t, 0, 1); return t * t * t * (t * (t * 6 - 15) + 10); };
-const vdOV = .55;
-function vdA(c, p, rise, fn) { if (p <= 0) return; const e = vdS(p); c.save(); c.globalAlpha *= e; c.translate(0, (1 - e) * rise); fn(); c.restore(); }
-const VDB = new Map();
-function vdBlurOf(f, w) {
-  const u = dlPosterURL(f, w), im = VDI.get(u); if (!im) return null;
-  let b = VDB.get(u);
-  if (!b) { const a = document.createElement('canvas'); a.width = 48; a.height = 72; const x = a.getContext('2d'); x.imageSmoothingQuality = 'high'; dlCover(x, im, 0, 0, 48, 72);
-    b = document.createElement('canvas'); b.width = 16; b.height = 24; const y = b.getContext('2d'); y.imageSmoothingQuality = 'high'; y.drawImage(a, 0, 0, 16, 24); VDB.set(u, b); }
-  return b;
-}
-/* a soft, out-of-focus wash of the poster's own colours behind the page */
-function vdBackdrop(c, f, w, a, T) {
-  if (a <= .003) return; const W = VD.W, H = VD.H, b = vdBlurOf(f, w), p = palOf(f);
-  c.save(); c.globalAlpha *= a;
-  const k = 1.1 + .05 * Math.sin(T * .17); c.translate(W / 2, H / 2); c.scale(k, k); c.translate(-W / 2, -H / 2);
-  if (b) { c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.globalAlpha *= .5; c.drawImage(b, -60, -80, W + 120, H + 160); c.globalAlpha *= .6; c.drawImage(b, -20, -30, W + 40, H + 60); }
-  else { const g = c.createLinearGradient(0, 0, W * .6, H); g.addColorStop(0, p.a); g.addColorStop(1, p.b || p.a); c.globalAlpha *= .42; c.fillStyle = g; c.fillRect(-60, -80, W + 120, H + 160); }
-  c.restore();
-  c.save(); c.globalAlpha *= a; const v = c.createLinearGradient(0, 0, 0, H); v.addColorStop(0, 'rgba(14,14,14,.55)'); v.addColorStop(.45, 'rgba(14,14,14,.28)'); v.addColorStop(1, 'rgba(14,14,14,.7)'); c.fillStyle = v; c.fillRect(0, 0, W, H); c.restore();
-}
-function vdRing(c, cx, cy, r, T, al) {
-  c.save(); c.translate(cx, cy); c.globalAlpha *= al; c.strokeStyle = 'rgba(255,255,255,.07)'; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, r, 0, 6.2832); c.stroke(); c.rotate(T * .04);
-  for (let i = 0; i < 72; i++) { const a = i / 72 * 6.2832, big = i % 6 === 0, L = big ? 28 : 12; c.strokeStyle = 'rgba(255,255,255,' + (big ? .15 : .07) + ')'; c.lineWidth = big ? 3 : 2; c.beginPath(); c.moveTo(Math.cos(a) * (r + 16), Math.sin(a) * (r + 16)); c.lineTo(Math.cos(a) * (r + 16 + L), Math.sin(a) * (r + 16 + L)); c.stroke(); }
-  c.restore();
-}
-const VDMOTE = Array.from({ length: 34 }, (_, i) => ({ x: (hash('m' + i) % 1000) / 1000, y: (hash('n' + i) % 1000) / 1000, s: (hash('o' + i) % 1000) / 1000 }));
-function vdMotes(c, T) {
-  const W = VD.W, H = VD.H;
-  VDMOTE.forEach((q, i) => {
-    const sp = 6 + q.s * 12, r = 3 + q.y * 7, x = q.x * W + Math.sin(T * .3 + i) * 26, y = ((q.y * (H + 240) - T * sp) % (H + 240) + (H + 240)) % (H + 240) - 120, al = (.05 + .08 * q.s) * (.6 + .4 * Math.sin(T * .8 + i * 1.7));
-    const g = c.createRadialGradient(x, y, 0, x, y, r * 3); g.addColorStop(0, 'rgba(255,236,200,' + al + ')'); g.addColorStop(1, 'rgba(255,236,200,0)'); c.fillStyle = g; c.fillRect(x - r * 3, y - r * 3, r * 6, r * 6);
-  });
-}
-function vdPerfs(c, T) {
-  c.fillStyle = 'rgba(255,255,255,.035)'; const off = (T * 12) % 78;
-  for (let y = -78 + off; y < VD.H; y += 78) { dlRR(c, 26, y, 16, 32, 5); c.fill(); dlRR(c, VD.W - 42, y, 16, 32, 5); c.fill(); }
-}
-const vdTone = (f, l, s = .5) => { const [h] = rgb2hsl(...rgbOf(palOf(f).a)); return hexOf(h, s, l); };
-function vdFill(c, col) { c.fillStyle = col; c.fillRect(0, 0, VD.W, VD.H); }
-function vdRise(c, p, x, y, w, h, fn) { if (p <= 0) return; const e = vdE3(p); c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.translate(0, (1 - e) * h * .98); fn(); c.restore(); }
-const VD_ARTS = { crimson: '--art-crimson', night: '--art-night', mono: '--art-mono', ink: '--art-ink', face: '--art-face' };
-function vdArt(c, key, x, y, w, h, a = 1, k = 1) { const im = VDI.get('art:' + key); if (!im || a <= 0) return false; c.save(); c.globalAlpha *= a; c.translate(x + w / 2, y + h / 2); c.scale(k, k); c.translate(-(x + w / 2), -(y + h / 2)); dlCover(c, im, x, y, w, h); c.restore(); return true; }
-function vdArtLoad(key) {
-  return new Promise(res => { const css = getComputedStyle(document.documentElement).getPropertyValue(VD_ARTS[key] || ''), m = /url\(["']?([^"')]+)["']?\)/.exec(css); if (!m) return res(); const im = new Image(); im.onload = () => { VDI.set('art:' + key, im); res(); }; im.onerror = () => res(); im.src = m[1]; });
-}
-function vdScenes(m) {
-  const { W, H, M } = VD, AW = W - 2 * M, CX = W / 2, A = VD.AMBER, INK = DLC.ink, INK2 = DLC.ink2, INK3 = DLC.ink3;
-  let S_ = [], tint = f => f ? dlAccent(f) : A;
-  const fav = (m.tops[0] || (m.first && m.first.f) || m.films[0]);
-  const artK = ['crimson', 'night', 'mono', 'ink'][hash(String(m.yr || 'all')) % 4];
-  S_.push({ id: 'title', dur: 4.8, chrome: false, tint: A, arts: [artK], draw(c, t, sc, T) {
-    vdFill(c, '#0e0e0e'); vdArt(c, artK, 0, 0, W, H, vdS(vdW(t, 0, .8)), 1.12 - .08 * vdW(t, 0, sc.dur));
-    let g = c.createLinearGradient(0, H * .3, 0, H); g.addColorStop(0, 'rgba(10,10,10,0)'); g.addColorStop(.62, 'rgba(10,10,10,.8)'); g.addColorStop(1, 'rgba(10,10,10,.95)'); c.fillStyle = g; c.fillRect(0, H * .3, W, H * .7);
-    g = c.createLinearGradient(0, 0, 0, 300); g.addColorStop(0, 'rgba(10,10,10,.6)'); g.addColorStop(1, 'rgba(10,10,10,0)'); c.fillStyle = g; c.fillRect(0, 0, W, 300);
-    c.save(); c.globalAlpha *= vdS(vdW(t, .3, 1.2)); dlLogo(c, M, 80, .8); dlL(c, 'Dailies', M + 36 * .8 + 14, 104, 22, INK2, 'left', .2); c.restore();
-    vdCaps(c, m.all ? 'MY FILM LIFE' : 'A YEAR IN FILM', M, 1130, 26, A, vdW(t, .5, 1.4), 'left', .34);
-    const big = m.all ? 'ALL TIME' : String(m.yr), z = dlFitText(c, big, DLFN.d8, 400, AW, 10);
-    vdRise(c, vdW(t, .7, 1.7), 0, 1170, W, z * 1.05, () => dlT(c, big, M - 8, 1170 + z * .86, DLFN.d8, z, INK, 'left'));
-    c.fillStyle = A; c.fillRect(M, 1170 + z * 1.05 + 34, AW * vdS(vdW(t, 1.6, 2.6)), 3);
-    vdCaps(c, plural(m.watches, 'film') + '   \u00b7   ' + plural(m.hours, 'hour'), M, 1170 + z * 1.05 + 100, 28, INK2, vdW(t, 2, 3), 'left', .2);
-  } });
-  if (m.first) { const f0 = m.first.f, bgc = vdTone(f0, .13, .4);
-    S_.push({ id: 'first', dur: 4.6, chrome: true, tint: tint(f0), urls: [[f0, 760]], draw(c, t, sc, T) {
-      vdFill(c, bgc); const pw = 760, ph = 1140, y = 230, e = vdIO(vdW(t, .2, 1.1));
-      c.save(); c.beginPath(); c.rect(M, y + ph * (1 - e), pw, ph * e); c.clip(); vdPoster(c, f0, M, y - (1 - e) * 40, pw, ph, { shadow: false, r: 6 }); c.restore();
-      vdCaps(c, m.all ? 'THE FIRST ONE ON RECORD' : 'FIRST WATCH', M, 1450, 24, A, vdW(t, .9, 1.7), 'left', .34);
-      const z = dlFitText(c, f0.title.toUpperCase(), DLFN.d8, 100, AW, 10);
-      vdRise(c, vdW(t, 1.1, 2), 0, 1470, W, z * 1.05, () => dlT(c, f0.title.toUpperCase(), M - 3, 1470 + z * .86, DLFN.d8, z, INK, 'left'));
-      vdCaps(c, m.first.when + (f0.year ? '   \u00b7   ' + f0.year : ''), M, 1470 + z * 1.05 + 56, 24, INK2, vdW(t, 1.8, 2.7), 'left', .2);
-    } }); }
-  const rows = [{ l: 'I WATCHED', v: m.watches, u: 'films', cap: m.films.length !== m.watches ? plural(m.films.length, 'different film') : 'every one a different film', bg: A, ink: '#141414', viz: 'sq' },
-    { l: 'I SPENT', v: m.hours, u: 'hours in the dark', cap: m.hours >= 24 ? 'about ' + (m.hours / 24).toFixed(1) + ' full days' : m.mins + ' minutes', bg: '#ecebe6', ink: '#141414', viz: 'days' }];
-  if (m.rated.length >= 3) rows.push({ l: 'ON AVERAGE I GAVE', v: m.avg, dec: 1, u: 'out of 5', cap: plural(m.rated.length, 'film') + ' rated', bg: '#161616', ink: INK, stars: true });
-  else if (m.re > 0) rows.push({ l: 'I WENT BACK TO', v: m.re, u: 'old favourites', cap: 'watched again', bg: '#161616', ink: INK });
-  const BD = 3.1, BO = .55;
-  S_.push({ id: 'numbers', dur: (rows.length - 1) * (BD - BO) + BD, chrome: false, tint: A, draw(c, t) {
-    rows.forEach((r, i) => {
-      const u = t - i * (BD - BO); if (u < 0) return; c.save();
-      if (i && u < BO) { const e = vdIO(u / BO); c.beginPath(); c.rect(0, H * (1 - e), W, H * e); c.clip(); }
-      vdFill(c, r.bg); const dim = r.ink === INK ? INK2 : 'rgba(20,20,20,.7)';
-      vdCaps(c, r.l, M, 420, 26, r.ink, vdW(u, .15, .9), 'left', .34);
-      const p = vdE3(vdW(u, .2, 1.7)), val = r.dec ? (r.v * p).toFixed(1) : Math.round(r.v * p).toLocaleString(), z = dlFitText(c, r.dec ? '5.0' : String(Math.round(r.v)).replace(/\d/g, '8'), DLFN.d8, 640, AW, 10);
-      vdRise(c, vdW(u, .1, .9), 0, 470, W, z * 1.05, () => dlT(c, val, M - 10, 470 + z * .86, DLFN.d8, z, r.ink, 'left'));
-      const yU = 470 + z * 1.05 + 70;
-      vdText(c, r.u, M, yU, DLFN.u6, 62, r.ink, vdW(u, .6, 1.4), 'left', AW);
-      vdA(c, vdW(u, 1, 1.9), 12, () => dlT(c, r.cap, M, yU + 70, DLFN.pi, 42, dim, 'left', AW));
-      if (r.stars) { c.save(); c.globalAlpha *= vdS(vdW(u, .9, 1.7)); dlStars(c, M, yU + 190, 70, r.v * p, A, 'left'); c.restore(); }
-      if (r.viz === 'sq') { const n = Math.min(r.v, 60), cols = 12, gp = 14, sz = (AW - gp * (cols - 1)) / cols, y0 = yU + 150;
-        for (let q = 0; q < n; q++) { const rr = Math.floor(q / cols), cc = q % cols, dp = vdE3(vdW(u, 1 + q * .02, 1.5 + q * .02)); if (dp <= 0) continue; c.fillStyle = 'rgba(20,20,20,' + (.85 * dp) + ')'; dlRR(c, M + cc * (sz + gp), y0 + rr * (sz + gp), sz, sz * dp, 3); c.fill(); } }
-      if (r.viz === 'days') { const nD = Math.min(7, Math.max(1, Math.ceil(r.v / 24))), sz = 96, gp = 22, y0 = yU + 170;
-        for (let q = 0; q < nD; q++) { const x = M + q * (sz + gp), fr = clamp(r.v / 24 - q, 0, 1) * vdE3(vdW(u, 1 + q * .15, 1.8 + q * .15)); c.fillStyle = 'rgba(20,20,20,.14)'; dlRR(c, x, y0, sz, sz, 4); c.fill(); c.fillStyle = '#141414'; dlRR(c, x, y0 + sz * (1 - fr), sz, sz * fr, 4); c.fill(); }
-        vdA(c, vdW(u, 1.8, 2.5), 6, () => dlL(c, 'one square is one day', M, y0 + sz + 44, 18, dim, 'left', .22)); }
-      c.restore();
-    });
-  } });
-  if (m.rhythm) S_.push({ id: 'rhythm', dur: 5.8, chrome: true, tint: A, urls: m.rhythm.bars[m.rhythm.pk].fs.slice(0, 4).map(f => [f, 220]), draw(c, t) {
-    const R = m.rhythm, n = R.bars.length, gap = n > 8 ? 12 : 22, bw = (AW - (n - 1) * gap) / n, y0 = 1600, ch = 330, mx = Math.max(1, ...R.bars.map(b => b.fs.length)), bh = Math.max(6, Math.min(56, ch / mx - 4));
-    vdCaps(c, R.cap, M, 400, 26, INK3, vdW(t, .2, 1.3), 'left', .3);
-    vdText(c, R.big.toUpperCase(), M - 4, 600, DLFN.d8, 190, INK, vdW(t, .4, 1.8), 'left', AW);
-    vdA(c, vdW(t, 1.1, 2.1), 14, () => dlT(c, plural(R.n, m.all ? 'film' : 'watch') + ' that ' + (m.all ? 'decade' : 'month') + '.', M, 690, DLFN.pi, 42, INK2, 'left', AW));
-    const dim = vdS(vdW(t, 3.2, 4.2)), pf = R.bars[R.pk].fs.slice(0, 4), ppw = 220, pph = 330, pgap = 24, ptw = pf.length * ppw + (pf.length - 1) * pgap;
-    pf.forEach((f, i) => { const d0 = 1.4 + i * .3, x = (W - ptw) / 2 + i * (ppw + pgap); vdA(c, vdW(t, d0, d0 + 1.4), 30, () => vdPoster(c, f, x, 800, ppw, pph, { sh: vdW(t, d0 + 1, d0 + 2.6) })); });
-    R.bars.forEach((b, i) => {
-      const x = M + i * (bw + gap), d0 = .6 + i * (n > 8 ? .1 : .16), p = vdS(vdW(t, d0, d0 + 1.5)), isPk = i === R.pk;
-      c.save(); c.globalAlpha *= isPk ? 1 : 1 - .6 * dim;
-      b.fs.forEach((f, j) => { const fr = clamp(p * b.fs.length - j, 0, 1); if (fr <= 0) return; const top = y0 - (j + 1) * (bh + 4) + 4; dlRR(c, x, top + bh * (1 - fr), bw, bh * fr, Math.min(6, bw / 2)); c.fillStyle = palOf(f).a; c.fill(); });
-      c.restore();
-      vdCaps(c, b.l, x + bw / 2, y0 + 50, 18, isPk && dim > 0 ? A : INK3, vdW(t, d0 + .3, d0 + 1.2), 'center', .06);
-    });
-    c.fillStyle = 'rgba(255,255,255,.14)'; c.fillRect(M, y0 + 12, AW * vdS(vdW(t, .5, 1.7)), 2);
-    const px = M + R.pk * (bw + gap); c.fillStyle = A; c.fillRect(px, y0 + 12, bw * dim, 3);
-  } });
-  if (m.wall) {
-    const wl = m.wall, n = wl.length, gap = 8, top = 360, bot = 1560, ah = bot - top, g = dlGrid(n, AW, ah, gap, 0), pw = g.pw, ph = pw * 1.5, gh = g.rows * ph + (g.rows - 1) * gap, oy = top + Math.max(0, (ah - gh) / 2);
-    const pos = wl.map((f, i) => { const r = Math.floor(i / g.cols), cc = i % g.cols, inRow = r === g.rows - 1 ? n - g.cols * (g.rows - 1) : g.cols, rw = inRow * pw + (inRow - 1) * gap; return { f, r, cc, x: M + (AW - rw) / 2 + cc * (pw + gap), y: oy + r * (ph + gap) }; });
-    S_.push({ id: 'wall', dur: 5.6, chrome: true, tint: A, urls: wl.map(f => [f, pw]), draw(c, t, sc) {
-      vdCaps(c, m.all ? 'The whole shelf' : 'Everything I watched', M, 300, 26, INK3, vdW(t, .2, 1.3), 'left', .3);
-      c.save(); const k = 1 + .035 * vdW(t, 0, sc.dur); c.translate(CX, (top + bot) / 2); c.scale(k, k); c.translate(-CX, -(top + bot) / 2);
-      pos.forEach((q, i) => { const d0 = .5 + (q.r * g.cols + q.cc) * (2.4 / n), p = vdS(vdW(t, d0, d0 + 1)); if (p <= 0) return; const s = .94 + .06 * p, cx = q.x + pw / 2, cy = q.y + ph / 2;
-        const sh = vdS(vdW(t, 3.2, 4)) * (.5 + .5 * Math.sin((q.cc + q.r) * .7 - t * 1.7)), al = p * (1 - .22 * vdS(vdW(t, 3.2, 4)) + .22 * sh);
-        c.save(); c.translate(cx, cy + (1 - p) * 14); c.scale(s, s); c.translate(-cx, -cy); vdPoster(c, q.f, q.x, q.y, pw, ph, { a: al, shadow: false, r: Math.max(2, pw * .03) }); c.restore(); });
-      c.restore();
-      vdText(c, plural(m.films.length, 'film') + ', ' + m.label, M, 1680, DLFN.d8, 58, INK, vdW(t, 2.8, 4), 'left', AW);
-    } });
-  }
-  if (m.tops.length >= (dls().vid.src === 'picks' ? 1 : 3)) {
-    const tp = m.tops, nT = tp.length, per = 2.2, order = [...tp].reverse(), last = nT - 1;
-    S_.push({ id: 'top', dur: last * per + 4, chrome: true, tint: A, riser: last * per, urls: tp.map(f => [f, 780]),
-      draw(c, t, sc, T) {
-        order.forEach((f, k) => {
-          const u = t - k * per; if (u < 0) return; const rank = nT - k, isL = k === last; c.save();
-          if (k && u < .55) { const e = vdIO(u / .55); c.beginPath(); c.rect(W * (1 - e), 0, W * e, H); c.clip(); }
-          vdFill(c, vdTone(f, .2, .5));
-          c.font = DLFN.d8(640); c.fillStyle = 'rgba(255,255,255,.07)'; c.textAlign = 'right'; c.textBaseline = 'alphabetic'; c.fillText(String(rank), W - M + 20, 800);
-          const pw = 660, ph = 990, y = 250, e2 = vdIO(vdW(u, .1, .9)); c.save(); c.beginPath(); c.rect(M, y + ph * (1 - e2), pw, ph * e2 + 40); c.clip(); vdPoster(c, f, M, y - (1 - e2) * 36, pw, ph, { shadow: false, r: 6 }); c.restore();
-          vdCaps(c, (isL ? m.topsLbl[1] : m.topsLbl[0]).toUpperCase() + '   \u00b7   ' + String(rank).padStart(2, '0'), M, 1340, 24, isL ? A : INK3, vdW(u, .6, 1.3), 'left', .3);
-          const tt = f.title.toUpperCase(), z = dlFitText(c, tt, DLFN.d8, 92, AW, 10);
-          vdRise(c, vdW(u, .7, 1.5), 0, 1362, W, z * 1.05, () => dlT(c, tt, M - 3, 1362 + z * .86, DLFN.d8, z, INK, 'left'));
-          const dr = f.directors && f.directors[0] ? f.directors[0].name : '', meta = [dr, f.year].filter(Boolean).join('   \u00b7   ');
-          if (meta) vdCaps(c, meta, M, 1362 + z * 1.05 + 50, 22, INK2, vdW(u, 1, 1.8), 'left', .2);
-          c.save(); c.globalAlpha *= vdS(vdW(u, 1, 1.8)); dlStars(c, M, 1362 + z * 1.05 + 130, 52, f.rating * vdE3(vdW(u, 1, 2)), A, 'left'); c.restore();
-          c.restore();
-        });
-      } });
-  }
-  if (m.genres) {
-    const gs = m.genres, mx = gs[0][1], gf = m.films.filter(f => (f.genres || []).includes(gs[0][0])).sort((a, b) => (b.rating || 0) - (a.rating || 0)).slice(0, 4);
-    S_.push({ id: 'taste', dur: 5.8, chrome: true, tint: A, urls: gf.map(f => [f, 200]), draw(c, t) {
-      const gpw = 200, gph = 300, ggap = 22, gtw = gf.length * gpw + (gf.length - 1) * ggap;
-      gf.forEach((f, i) => { const d0 = 2.4 + i * .3; vdA(c, vdW(t, d0, d0 + 1.4), 30, () => vdPoster(c, f, (W - gtw) / 2 + i * (gpw + ggap), 1440, gpw, gph, { sh: vdW(t, d0 + 1, d0 + 2.6) })); });
-      vdCaps(c, 'I lean towards', M, 400, 26, INK3, vdW(t, .2, 1.3), 'left', .3);
-      vdText(c, gs[0][0].toUpperCase(), M - 4, 620, DLFN.d8, 210, A, vdW(t, .4, 1.8), 'left', AW);
-      vdA(c, vdW(t, 1.1, 2.1), 14, () => dlT(c, gs[0][1] + ' of ' + plural(m.films.length, 'film') + ', ' + Math.round(gs[0][1] / m.films.length * 100) + ' percent.', M, 710, DLFN.pi, 42, INK2, 'left', AW));
-      gs.forEach(([g, n], i) => {
-        const y = 900 + i * 128, s0 = 1.5 + i * .45, p = vdS(vdW(t, s0 + .2, s0 + 1.6));
-        vdText(c, g, M, y + 34, DLFN.u5, 38, i ? INK2 : INK, vdW(t, s0, s0 + .9), 'left', AW * .7);
-        c.save(); c.globalAlpha *= vdS(vdW(t, s0 + .3, s0 + 1)); dlL(c, String(n), W - M, y + 32, 24, INK3, 'right', .1); c.restore();
-        c.save(); c.globalAlpha *= vdS(vdW(t, s0, s0 + .9)); dlRR(c, M, y + 62, AW, 6, 3); c.fillStyle = 'rgba(255,255,255,.1)'; c.fill(); c.restore();
-        if (p > 0) { dlRR(c, M, y + 62, Math.max(6, AW * (n / mx) * p), 6, 3); c.fillStyle = i ? 'rgba(198,198,198,.8)' : A; c.fill(); }
-      });
-    } });
-  }
-  if (m.dir) {
-    const D = m.dir, np = Math.min(3, D.fs.length), pw = 270, ph = 405, tw = np * pw + (np - 1) * 24, x0 = (W - tw) / 2;
-    S_.push({ id: 'dir', dur: 5.6, chrome: true, tint: tint(D.fs[0]), urls: [[D.fs[0], 500], ...D.fs.slice(0, np).map(f => [f, pw])], back(c, t, a, T) { vdBackdrop(c, D.fs[0], 500, a * vdS(vdW(t, 0, 1.6)), T); }, draw(c, t) {
-      vdCaps(c, 'The director I kept coming back to', M, 420, 22, INK3, vdW(t, .2, 1.3), 'left', .22);
-      vdText(c, D.name.toUpperCase(), M - 4, 650, DLFN.d8, 190, INK, vdW(t, .4, 1.8), 'left', AW);
-      vdA(c, vdW(t, 1.1, 2.1), 14, () => dlT(c, plural(D.fs.length, 'film') + ' watched.', M, 740, DLFN.pi, 42, INK2, 'left', AW));
-      D.fs.slice(0, np).forEach((f, i) => { const d0 = 1.2 + i * .35, x = x0 + i * (pw + 24);
-        vdA(c, vdW(t, d0, d0 + 1.3), 34, () => vdPoster(c, f, x, 900, pw, ph, { sh: vdW(t, d0 + 1, d0 + 2.6) }));
-        const q = vdW(t, d0 + .6, d0 + 1.6); if (q > 0) { c.save(); c.globalAlpha *= vdS(q); dlT(c, f.title, x, 900 + ph + 48, DLFN.u5, 24, INK2, 'left', pw); c.restore(); } });
-      if (D.fs.length > np) vdCaps(c, '+ ' + (D.fs.length - np) + ' more', CX, 1500, 22, INK3, vdW(t, 3, 4), 'center', .22);
-    } });
-  }
-  if (m.stripes) {
-    const st = m.stripes, ws = st.map(f => f.runtime || 100), tot = ws.reduce((a, b) => a + b, 0), top = 520, hh = 860; let acc = 0;
-    const xs = st.map((f, i) => { const x = M + AW * acc / tot, w = AW * ws[i] / tot; acc += ws[i]; return [x, w, palOf(f).a]; });
-    S_.push({ id: 'colour', dur: 5.4, chrome: true, tint: A, draw(c, t) {
-      vdCaps(c, m.all ? 'The colour of it all' : 'The colour of my year', M, 400, 26, INK3, vdW(t, .2, 1.3), 'left', .3);
-      const wp = vdS(vdW(t, .7, 3.4));
-      c.save(); dlRR(c, M, top, AW, hh, 10); c.clip(); c.beginPath(); c.rect(M, top, AW * wp, hh); c.clip(); xs.forEach(([x, w, col]) => { c.fillStyle = col; c.fillRect(x, top, w + .6, hh); }); c.restore();
-      vdA(c, vdW(t, 3, 4.2), 14, () => dlT(c, 'One stripe for every watch, as wide as the film is long.', M, 1470, DLFN.pi, 38, INK2, 'left', AW));
-    } });
-  }
-  S_.push({ id: 'end', dur: 5, chrome: false, tint: A, arts: ['face'], draw(c, t, sc, T) {
-    vdFill(c, '#0e0e0e'); vdArt(c, 'face', 0, 0, W, H, vdS(vdW(t, 0, .8)), 1.1 - .06 * vdW(t, 0, sc.dur)); c.fillStyle = 'rgba(10,10,10,.6)'; c.fillRect(0, 0, W, H);
-    vdA(c, vdW(t, .3, 1.5), 20, () => dlLogo(c, CX - 66, 700, 3.7));
-    vdText(c, 'Dailies', CX, 1040, DLFN.d8, 190, INK, vdW(t, .7, 1.8), 'center', AW);
-    vdCaps(c, m.all ? 'MY FILM LIFE' : 'MY ' + m.yr + ' IN FILM', CX, 1114, 24, INK2, vdW(t, 1.3, 2.3), 'center', .34);
-    const lw = 110 * vdS(vdW(t, 1.7, 2.6)); c.fillStyle = A; c.fillRect(CX - lw / 2, 1170, lw, 3);
-    vdText(c, vdHost(), CX, 1262, DLFN.u6, 40, A, vdW(t, 2.1, 3.1), 'center', AW);
-  } });
-  S_.forEach(s => { s.back = null; const dr = s.draw;
-    if (['rhythm', 'wall', 'taste', 'colour'].includes(s.id)) s.draw = (c, t, sc, T) => { vdFill(c, '#121212'); dr(c, t, sc, T); };
-    else if (s.id === 'dir') s.draw = (c, t, sc, T) => { vdFill(c, vdTone(m.dir.fs[0], .14, .4)); dr(c, t, sc, T); }; });
-  const ids = S_.map(s => s.id), off = dls().vid.off; S_ = S_.filter(s => s.id === 'title' || s.id === 'end' || !off.includes(s.id));
-  let s0 = 0; S_.forEach((s, i) => { s.start = i ? s0 - vdOV : 0; s0 = s.start + s.dur; });
-  return { scenes: S_, total: s0, ids };
-}
-
-/* ---- drawing helpers specific to the video ---- */
-function vdCaps(c, s, x, y, z, col, p, al = 'left', sp = .22) {
-  if (p <= 0) return; const e = vdS(p); c.save(); c.globalAlpha *= e; dlL(c, s, x, y + (1 - e) * 10, z, col, al, sp); c.restore();
-}
-function vdText(c, s, x, y, font, z, col, p, al = 'left', max = 0, rise = 1) {
-  if (p <= 0) return; s = String(s); if (max) z = dlFitText(c, s, font, z, max, 10);
-  const e = vdS(p); c.save(); c.globalAlpha *= e; c.translate(0, (1 - e) * Math.min(34, z * .16)); dlT(c, s, x, y, font, z, col, al); c.restore();
-}
-function vdPoster(c, f, x, y, w, h, o = {}) {
-  const im = VDI.get(dlPosterURL(f, w)) || null, p = palOf(f), r = o.r == null ? Math.max(3, w * .02) : o.r;
-  c.save(); if (o.a != null) c.globalAlpha *= o.a;
-  if (o.shadow !== false && w > 140) { c.save(); c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = w * .14; c.shadowOffsetY = w * .05; dlRR(c, x, y, w, h, r); c.fillStyle = p.a; c.fill(); c.restore(); }
-  c.save(); dlRR(c, x, y, w, h, r); c.clip();
-  if (im) dlCover(c, im, x, y, w, h);
-  else {
-    const g = c.createLinearGradient(x, y, x + w, y + h); g.addColorStop(0, p.a); g.addColorStop(1, p.b || p.a); c.fillStyle = g; c.fillRect(x, y, w, h);
-    const z = Math.max(12, w * .17); c.font = DLFN.d8(z); const ls = dlWrap(c, f.title.toUpperCase(), w * .84).slice(0, 5);
-    ls.forEach((l, i) => dlT(c, l, x + w * .08, y + h - w * .08 - (ls.length - 1 - i) * z * .92, DLFN.d8, z, p.k));
-  }
-  if (o.sh > 0 && o.sh < 1) { const bw = w * .5, bx = x - bw * 1.4 + o.sh * (w + bw * 2.8); c.save(); c.transform(1, 0, -.3, 1, 0, 0); const g = c.createLinearGradient(bx, 0, bx + bw, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,.17)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(bx, y - 4, bw, h + 8); c.restore(); }
-  c.restore();
-  c.save(); dlRR(c, x + .5, y + .5, w - 1, h - 1, r); c.strokeStyle = 'rgba(255,255,255,.12)'; c.lineWidth = 1; c.stroke(); c.restore();
-  c.restore();
-}
-function vdMakeBgs(K) {
-  const out = [];
-  for (let v = 0; v < 3; v++) {
-    const cv = document.createElement('canvas'); cv.width = Math.round(VD.W * K); cv.height = Math.round(VD.H * K); const c = cv.getContext('2d'); c.scale(K, K);
-    const g = c.createLinearGradient(0, 0, 0, VD.H); g.addColorStop(0, '#222222'); g.addColorStop(1, '#131313'); c.fillStyle = g; c.fillRect(0, 0, VD.W, VD.H);
-    const vg = c.createRadialGradient(VD.W / 2, VD.H / 2, VD.W * .3, VD.W / 2, VD.H / 2, VD.H * .7); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.5)'); c.fillStyle = vg; c.fillRect(0, 0, VD.W, VD.H);
-    c.save(); c.globalAlpha = .05; c.globalCompositeOperation = 'overlay'; c.translate(v * 61, v * 83); c.fillStyle = c.createPattern(dlGrain(), 'repeat'); c.fillRect(-120, -120, VD.W + 240, VD.H + 240); c.restore();
-    out.push(cv);
-  }
-  return out;
-}
-
-/* ---- one frame: flat colour fields, hard wipes between scenes, nothing floating ---- */
-function vdFrame(c, V, T, fn) {
-  const K = V.K, W = VD.W, H = VD.H; c.setTransform(K, 0, 0, K, 0, 0); c.fillStyle = '#0e0e0e'; c.fillRect(0, 0, W, H);
-  T = clamp(T, 0, V.total - .001);
-  V.scenes.forEach((sc, i) => {
-    if (T < sc.start || T >= sc.start + sc.dur) return; const t = T - sc.start, wp = i > 0 && t < vdOV, e = wp ? vdIO(t / vdOV) : 1;
-    c.save(); if (wp) { c.beginPath(); c.rect(0, H * (1 - e), W, H * e); c.clip(); }
-    sc.draw(c, t, sc, T);
-    if (sc.chrome) {
-      c.save(); c.globalAlpha *= vdS(vdW(t, .4, 1.2)); dlLogo(c, VD.M, 80, .62); dlL(c, 'Dailies', VD.M + 36 * .62 + 12, 97, 20, DLC.ink3, 'left', .2); dlL(c, V.m.all ? 'All time' : String(V.m.yr), VD.W - VD.M, 97, 20, DLC.ink3, 'right', .2);
-      const ch = V.scenes.filter(x => x.chrome), ci = ch.indexOf(sc) + 1; dlL(c, String(ci).padStart(2, '0') + '  /  ' + String(ch.length).padStart(2, '0'), VD.M, 1796, 18, DLC.ink3, 'left', .2); c.restore();
-    }
-    c.restore();
-    if (wp) { c.fillStyle = VD.AMBER; c.fillRect(0, H * (1 - e) - 2, W, 4); }
-  });
-  const pr = T / V.total; c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(VD.M, 1838, VD.W - 2 * VD.M, 2); c.fillStyle = VD.AMBER; c.fillRect(VD.M, 1838, (VD.W - 2 * VD.M) * pr, 2);
-}
-
-/* ---- music: a slow warm pad, a few soft bell notes, plenty of room; no beats, no thumps ---- */
-function vdMusic(ctx, outs, V, t0) {
-  const total = V.total, sr = ctx.sampleRate, hz = n => 440 * Math.pow(2, (n - 69) / 12);
-  const master = ctx.createGain(); master.gain.setValueAtTime(0, t0); master.gain.linearRampToValueAtTime(.8, t0 + 3); master.gain.setValueAtTime(.8, t0 + total - 3.6); master.gain.linearRampToValueAtTime(0, t0 + total);
-  const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -22; comp.ratio.value = 2.5; master.connect(comp); outs.forEach(o => comp.connect(o));
-  const rl = Math.floor(sr * 3.4), rb = ctx.createBuffer(2, rl, sr); for (let ch = 0; ch < 2; ch++) { const d = rb.getChannelData(ch); for (let i = 0; i < rl; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / rl, 2.8); }
-  const conv = ctx.createConvolver(); conv.buffer = rb; const rg = ctx.createGain(); rg.gain.value = .55; conv.connect(rg); rg.connect(master);
-  const send = ctx.createGain(); send.connect(master); send.connect(conv);
-  const padBus = ctx.createGain(); padBus.connect(send);
-  const CH = [{ b: 36, v: [55, 59, 64, 67] }, { b: 33, v: [57, 60, 64, 67] }, { b: 41, v: [57, 60, 64, 65] }, { b: 43, v: [55, 59, 62, 64] }], CL = 6.4;
-  for (let i = 0; i * CL < total + CL; i++) {
-    const ch = CH[i % 4], s = t0 + i * CL, e = s + CL + 2.4;
-    [...ch.v.map(n => [n, .03, 1100]), [ch.b, .075, 380]].forEach(([n, vol, cut], vi) => {
-      const g = ctx.createGain(), lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = cut; lp.Q.value = .3;
-      g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(vol, s + 2.4); g.gain.setValueAtTime(vol, s + CL - .3); g.gain.linearRampToValueAtTime(0, e);
-      lp.connect(g); g.connect(padBus);
-      (vi === 4 ? [['sine', 0]] : [['sine', -4], ['triangle', 5]]).forEach(([ty, dt]) => { const o = ctx.createOscillator(); o.type = ty; o.frequency.value = hz(n); o.detune.value = dt; o.connect(lp); o.start(s); o.stop(e + .1); });
-    });
-  }
-  const bell = (s, n, vol, dec) => {
-    const g = ctx.createGain(); g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(vol, s + .012); g.gain.exponentialRampToValueAtTime(.0006, s + dec); g.connect(send);
-    [[1, 1], [2, .22], [3.01, .06]].forEach(([m, a]) => { const o = ctx.createOscillator(), og = ctx.createGain(); o.type = 'sine'; o.frequency.value = hz(n) * m; og.gain.value = a; o.connect(og); og.connect(g); o.start(s); o.stop(s + dec + .1); });
-  };
-  const gaps = [2.1, 2.1, 3.2, 2.1, 4.2, 2.1, 3.2, 2.1];
-  for (let k = 0, tt = 3; tt < total - 3.5; k++, tt += gaps[k % 8]) {
-    const ch = CH[Math.floor(tt / CL) % 4]; bell(t0 + tt, ch.v[(k * 3 + (k >> 2)) % 4] + (k % 3 === 2 ? 24 : 12), .04, 3.2);
-  }
-  V.scenes.forEach((sc, i) => { if (i) bell(t0 + sc.start + .2, CH[Math.floor(sc.start / CL) % 4].v[0] + 24, .018, 3); });
-  V.scenes.forEach(sc => { if (sc.riser != null) {
-    const rs = t0 + sc.start + sc.riser; padBus.gain.setValueAtTime(1, rs - 1.2); padBus.gain.linearRampToValueAtTime(1.7, rs + .6); padBus.gain.setValueAtTime(1.7, rs + 2.2); padBus.gain.linearRampToValueAtTime(1, rs + 4.6);
-    bell(rs + .1, CH[Math.floor((sc.start + sc.riser) / CL) % 4].v[3] + 12, .05, 4.2);
-  } });
-}
-
-/* ---- preload ---- */
-async function vdLoad(V, prog) {
-  const urls = new Set(); V.scenes.forEach(s => (s.urls || []).forEach(([f, w]) => { const u = dlPosterURL(f, w); if (u) urls.add(u); }));
-  const all = [...urls]; let n = 0; prog(0, all.length);
-  const arts = new Set(); V.scenes.forEach(s => (s.arts || []).forEach(k => arts.add(k))); await Promise.all([...arts].map(vdArtLoad));
-  await Promise.all(all.map(u => dlImg(u).then(im => { VDI.set(u, im); prog(++n, all.length); })));
-}
-
-/* ---- dialog + recorder ---- */
-const VDS = { V: null, st: 'idle', raf: 0, actx: null, rec: null, token: 0, url: '', ext: 'webm', mime: '' };
-function vdPick() {
-  if (typeof MediaRecorder === 'undefined') return '';
-  return ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].find(t => { try { return MediaRecorder.isTypeSupported(t); } catch (e) { return false; } }) || '';
-}
-function vdBuild() {
-  const m = vdModel(), sc = vdScenes(m), K = window.matchMedia('(max-width:640px)').matches ? 2 / 3 : 1;
-  return Object.assign({ m, K, bgs: vdMakeBgs(K) }, sc);
-}
-function vdPaint(T) { const cv = $('#vdC'); if (!cv || !VDS.V) return; vdFrame(cv.getContext('2d'), VDS.V, T, Math.floor(T * VD.FPS)); }
-function vdUI() {
-  const st = VDS.st, a = $('#vdActs'), n = $('#vdNote'); if (!a) return; vdOptDraw();
-  const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-  const dur = VDS.V ? fmt(VDS.V.total) : '';
-  if (st === 'idle') {
-    a.innerHTML = '<button type="button" class="btn" data-act="vdwatch">Watch it</button><button type="button" class="btn pri" data-act="vdmake">Make the video</button>';
-    n.textContent = 'About ' + Math.round(VDS.V.total) + ' seconds, vertical 9:16. Making it records in real time, so keep this tab open and in front until it finishes.';
-  } else if (st === 'loading') { a.innerHTML = '<button type="button" class="btn" data-act="vdstop">Cancel</button>'; }
-  else if (st === 'play') { a.innerHTML = '<button type="button" class="btn" data-act="vdstop">Stop</button>'; n.textContent = 'Playing, ' + dur + ' long.'; }
-  else if (st === 'rec') { a.innerHTML = '<button type="button" class="btn" data-act="vdstop">Cancel</button>'; n.textContent = 'Recording in real time. Please keep this tab open and in front.'; }
-  else if (st === 'done') {
-    const canShare = typeof navigator.canShare === 'function' && VDS.file && navigator.canShare({ files: [VDS.file] });
-    a.innerHTML = '<a class="btn pri" id="vdSave" download="' + E(VDS.name) + '" href="' + VDS.url + '">Save video</a>' + (canShare ? '<button type="button" class="btn" data-act="vdshare">Share</button>' : '') + '<button type="button" class="btn" data-act="vdagain">Make it again</button>';
-    n.textContent = VDS.ext === 'mp4' ? 'Saved as .mp4, ready for Stories, Reels and WhatsApp.' : 'This browser saves videos as .webm. Most phones and apps play it; if one will not, run it through any free converter to get an .mp4.';
-  }
-}
-ACT.vdopen = () => {
-  const m = vdModel(); if (m.watches < 3) { toast('Log at least 3 films for this ' + (m.all ? 'library' : 'year') + ' first'); return; }
-  vdCleanup(); VDS.V = vdBuild(); VDS.st = 'idle';
-  openDlg('<div class="vd"><h2>My ' + (VDS.V.m.all ? 'film life' : VDS.V.m.yr) + ' in film</h2><div class="vd-stage" id="vdStage"><canvas id="vdC" width="' + VDS.V.bgs[0].width + '" height="' + VDS.V.bgs[0].height + '"></canvas><div class="vd-ld" id="vdLd" hidden></div></div>' +
-    '<div class="vd-prog"><i id="vdP"></i></div><label class="chk vd-mus"><input type="checkbox" id="vdMusic" checked> Music</label><details class="vd-opt"><summary>Make it yours</summary><div id="vdOpt"></div></details><p class="note" id="vdNote"></p><div class="acts" id="vdActs"></div></div>', { label: 'Year video', onClose: vdCleanup });
-  dlFonts().then(() => { if (VDS.V && VDS.st === 'idle') vdPaint(VD.PREV); }); vdUI(); vdWarm();
+/* ---- small effect helpers (blur text, counters, decrypt, tilt, card swap) ---- */
+const stBlur = (s, d0 = 0, step = .09) => String(s).split(' ').map((w, i) => '<span class="bw" style="--d:' + (d0 + i * step).toFixed(2) + 's">' + E(w) + '</span>').join(' ');
+const stCU = (n, dec = 0, suf = '') => '<b class="cu" data-to="' + n + '" data-dec="' + dec + '" data-suf="' + E(suf) + '">0' + E(suf) + '</b>';
+const stOD = n => '<span class="od" aria-label="' + n + '">' + String(Math.round(n)).split('').map(ch => '<span class="odc' + (ch === '1' ? ' o1' : '') + '" aria-hidden="true"><span class="odr" data-d="' + ch + '">' + '0123456789'.split('').map(x => '<i>' + x + '</i>').join('') + '</span></span>').join('') + '</span>';
+const stPost = (f, cls = '') => {
+  if (!f) return ''; const u = f.poster ? img('poster', f.poster) : '';
+  return '<div class="pst ' + cls + '">' + (u ? '<img src="' + E(u) + '" alt="' + E(f.title) + '" draggable="false" loading="eager">' : '<span class="nf"><b>' + E(f.title) + '</b><small>' + (f.year || '') + '</small></span>') + '</div>';
 };
-function vdCleanup() {
-  VDS.token++; cancelAnimationFrame(VDS.raf);
-  if (VDS.rec && VDS.rec.state !== 'inactive') { VDS.rec.onstop = null; try { VDS.rec.stop(); } catch (e) { } }
-  VDS.rec = null; if (VDS.actx) { try { VDS.actx.close(); } catch (e) { } VDS.actx = null; }
-  if (VDS.url) { URL.revokeObjectURL(VDS.url); VDS.url = ''; } VDS.file = null; VDS.V = VDS.V && $('#dlg') && !$('#dlg').hidden ? VDS.V : null; VDS.st = 'idle';
+const stStars = v => { const full = Math.floor(v), half = v - full >= .5; return '★'.repeat(full) + (half ? '½' : ''); };
+function stMarquee(fs, rows = 3) {
+  const a = fs.filter(f => f && f.poster).slice(0, 18); if (a.length < 3) return ''; let h = '<div class="mq" aria-hidden="true">';
+  for (let r = 0; r < rows; r++) { const part = a.filter((_, i) => i % rows === r); if (!part.length) continue; const row = part.concat(part, part, part).map(f => '<img src="' + E(img('poster', f.poster)) + '" alt="" draggable="false">').join(''); h += '<div class="mqr" style="--s:' + (46 + r * 9) + 's;--dir:' + (r % 2 ? -1 : 1) + '">' + row + '</div>'; }
+  return h + '</div>';
 }
-async function vdRun(rec) {
-  const V = VDS.V; if (!V) return; const tok = ++VDS.token; VDS.st = 'loading'; vdUI();
-  const ld = $('#vdLd'), note = $('#vdNote'); ld.hidden = false; ld.textContent = 'Loading posters';
-  await dlFonts(); await vdLoad(V, (n, tot) => { if (tok === VDS.token) ld.textContent = 'Loading posters ' + n + ' / ' + tot; });
-  if (tok !== VDS.token) return; ld.hidden = true;
-  const cv = $('#vdC'), c = cv.getContext('2d'), music = $('#vdMusic').checked; let actx = null, mdest = null, t0a = 0;
-  if (music && (window.AudioContext || window.webkitAudioContext)) {
-    try { actx = new (window.AudioContext || window.webkitAudioContext)(); await actx.resume(); mdest = actx.createMediaStreamDestination(); t0a = actx.currentTime + .3; vdMusic(actx, [actx.destination, mdest], V, t0a); VDS.actx = actx; } catch (e) { actx = null; mdest = null; }
+function stBars(vals, labels, pk, h = 150) {
+  const mx = Math.max(1, ...vals); return '<div class="bars" style="--h:' + h + 'px">' + vals.map((v, i) => '<div class="bc' + (i === pk ? ' hi' : '') + '"><i style="--v:' + (v / mx).toFixed(3) + ';--d:' + (.25 + i * .045).toFixed(2) + 's"></i><span>' + E(labels[i]) + '</span></div>').join('') + '</div>';
+}
+
+/* ---- slides ---- */
+function stSlides(m) {
+  const S_ = [], yr = m.yr, tail = (a, b) => ({ a, b });
+  S_.push({ id: 'intro', c: ['#ff9d3c', '#ff4f8b', '#6c5cff'], dur: 6200,
+    html: () => stMarquee(m.best.concat(m.films), 3) + '<div class="ctr"><p class="kick">' + stBlur('Dailies presents', .1, .12) + '</p><h2 class="big sm">' + stBlur('Your', .5) + '</h2><h1 class="styr gt">' + yr + '</h1><h2 class="big sm">' + stBlur('in film', 1.1, .12) + '</h2><p class="sub fade" style="--d:1.9s">' + plural(m.n, 'watch', 'watches') + '. ' + plural(m.hours, 'hour') + '. One year.</p></div><p class="hint fade" style="--d:2.6s">Tap to continue</p>',
+    card: { t: 'stat', k: 'Your year in film', big: String(yr), sub: plural(m.n, 'film') + '  ·  ' + plural(m.hours, 'hour') } });
+  S_.push({ id: 'total', c: ['#2fd0c0', '#3a7bff', '#8a5cff'], dur: 7600,
+    html: () => '<div class="ctr"><p class="kick">' + stBlur('The big number', 0) + '</p><div class="huge">' + stCU(m.n) + '</div><h2 class="big sm">' + stBlur(m.n === 1 ? 'film' : 'films', .5) + '</h2><div class="odo fade" style="--d:1.2s">' + stOD(m.hours) + '<span> hours</span></div><p class="sub fade" style="--d:2s">That is ' + m.days + ' full days in the dark, about ' + Math.max(.1, +(m.mins / 525600 * 100).toFixed(1)) + '% of your whole year.</p><p class="chip fade" style="--d:2.6s">' + (m.n / 52).toFixed(1) + ' films a week</p></div>',
+    card: { t: 'stat', k: 'I watched', big: stNum(m.n), sub: (m.n === 1 ? 'film' : 'films') + '  ·  ' + stNum(m.hours) + ' hours  ·  ' + m.days + ' days' } });
+  if (m.n >= 4 && m.pkN >= 2) S_.push({ id: 'month', c: ['#5a8bff', '#a07cff', '#2fd0c0'], dur: 7200,
+    html: () => '<div class="ctr"><p class="kick">' + stBlur('Your busiest month', 0) + '</p><h1 class="big xl shine">' + E(ST_MON[m.pk]) + '</h1><p class="sub fade" style="--d:.9s">' + stCU(m.pkN) + ' films. That is when the screen never turned off.</p>' + stBars(m.months, ST_MON.map(x => x[0]), m.pk, 170) + (m.quiet >= 0 && m.quiet !== m.pk ? '<p class="fine fade" style="--d:2s">Quietest: ' + ST_MON[m.quiet] + '</p>' : '') + '</div>',
+    card: { t: 'bars', k: 'Busiest month', big: ST_MON[m.pk], sub: m.pkN + ' films', vals: m.months, lbl: ST_MON.map(x => x[0]), pk: m.pk } });
+  if (m.genres.length >= 2) S_.push({ id: 'genre', c: ['#ff4f8b', '#ff9d3c', '#8a5cff'], dur: 7200,
+    html: () => '<div class="ctr"><p class="kick">' + stBlur('You kept coming back to', 0) + '</p><h1 class="big xl gt dec" data-t="' + E(m.genres[0].g) + '">' + E(m.genres[0].g) + '</h1><p class="sub fade" style="--d:1.2s">' + m.genres[0].p + '% of what you watched was ' + E(m.genres[0].g.toLowerCase()) + '.</p><div class="hb">' + m.genres.map((g, i) => '<div class="hr"><span>' + E(g.g) + '</span><u><i style="--v:' + (g.c / m.genres[0].c).toFixed(3) + ';--d:' + (.9 + i * .12).toFixed(2) + 's"></i></u><em>' + g.p + '%</em></div>').join('') + '</div></div>',
+    card: { t: 'hbars', k: 'I kept coming back to', big: m.genres[0].g, sub: m.genres[0].p + '% of my year', rows: m.genres.map(g => ({ l: g.g, v: g.c, r: g.p + '%' })) } });
+  if (m.best.length) S_.push({ id: 'best', c: ['#f4d35e', '#ff9d3c', '#ff4f8b'], dur: 8200,
+    html: () => '<div class="ctr"><p class="kick">' + stBlur(m.avg ? 'The ones that stayed with you' : 'Your standouts', 0) + '</p><div class="stack tilt" id="stK">' + m.best.map((f, i) => '<div class="sc" data-p="' + i + '">' + stPost(f) + '</div>').join('') + '</div><h2 class="cap" id="stKc"></h2><p class="sub" id="stKs"></p><p class="chip fade" style="--d:1.6s">' + (m.fives ? m.fives + ' five-star ' + (m.fives === 1 ? 'film' : 'films') : (m.avg ? 'Average rating ' + m.avg.toFixed(1) : 'Rate your films to see more here')) + '</p></div>',
+    enter: root => {
+      const sc = [...root.querySelectorAll('.sc')], n = sc.length, cap = root.querySelector('#stKc'), sub = root.querySelector('#stKs'); let top = 0;
+      const paint = () => { sc.forEach((el, i) => el.dataset.p = (i - top + n) % n); const f = m.best[top]; cap.innerHTML = E(f.title); sub.innerHTML = (f.rating ? '<span class="stars">' + stStars(f.rating) + '</span> ' : '') + (f.year || ''); cap.classList.remove('pop'); void cap.offsetWidth; cap.classList.add('pop'); };
+      paint(); if (n > 1) ST.tm.push(setInterval(() => { if (!ST.paused) { top = (top + 1) % n; paint(); } }, 1700));
+    },
+    card: { t: 'posters', k: m.avg ? 'My best of the year' : 'My standouts', big: m.best[0].title, sub: m.fives ? m.fives + ' five-star films' : m.best.length + ' films', fs: m.best.slice(0, 5) } });
+  if (m.old && m.new && m.old.id !== m.new.id && m.new.year - m.old.year >= 15) S_.push({ id: 'time', c: ['#c58a4a', '#ff9d3c', '#5a8bff'], dur: 7400,
+    html: () => '<div class="ctr"><p class="kick">' + stBlur('Time travel', 0) + '</p><div class="duo tilt"><div class="du">' + stPost(m.old) + '<p><b>' + m.old.year + '</b>Oldest</p></div><div class="du">' + stPost(m.new) + '<p><b>' + m.new.year + '</b>Newest</p></div></div><h2 class="big sm gt">' + stBlur((m.new.year - m.old.year) + ' years apart', .9) + '</h2><p class="sub fade" style="--d:1.6s">' + (m.topDec ? 'Most of your year lived in the ' + m.topDec[0] + 's.' : '') + '</p></div>',
+    card: { t: 'posters', k: 'Time travel', big: (m.new.year - m.old.year) + ' years apart', sub: m.old.year + ' to ' + m.new.year, fs: [m.old, m.new] } });
+  if (m.dir) S_.push({ id: 'dir', c: ['#ff4f4f', '#ff9d3c', '#a07cff'], dur: 7200,
+    html: () => '<div class="ctr"><p class="kick">' + stBlur('Your director of the year', 0) + '</p><h1 class="big lg shine">' + stBlur(m.dir.name, .5, .12) + '</h1><p class="sub fade" style="--d:1.3s">' + plural(m.dir.fs.length, 'film') + ' this year.</p><div class="row tilt">' + m.dir.fs.slice(0, 4).map((f, i) => '<div class="rw" style="--d:' + (1.5 + i * .15).toFixed(2) + 's">' + stPost(f) + '</div>').join('') + '</div></div>',
+    card: { t: 'posters', k: 'My director of the year', big: m.dir.name, sub: plural(m.dir.fs.length, 'film'), fs: m.dir.fs.slice(0, 4) } });
+  if (m.n >= 5) S_.push({ id: 'rhythm', c: ['#7be05a', '#2fd0c0', '#3a7bff'], dur: 7600,
+    html: () => '<div class="ctr"><p class="kick">' + stBlur('Your rhythm', 0) + '</p><h1 class="big lg">' + stBlur('A', .3) + ' <span class="gt dec" data-t="' + ST_DAY[m.wpk] + '">' + ST_DAY[m.wpk] + '</span> ' + stBlur('person', .7) + '</h1>' + stBars(m.wk, ST_DAY.map(x => x.slice(0, 3)), m.wpk, 130) + '<div class="facts">' + (m.streak >= 2 ? '<p class="chip fade" style="--d:1.8s">Longest streak: ' + m.streak + ' days in a row</p>' : '') + (m.busy ? '<p class="chip fade" style="--d:2.1s">Busiest day: ' + E(fmtDate(m.busy.d, 'short')) + ', ' + m.busy.n + ' films</p>' : '') + (m.re ? '<p class="chip fade" style="--d:2.4s">' + plural(m.re, 'rewatch', 'rewatches') + '</p>' : '') + '</div></div>',
+    card: { t: 'bars', k: 'My rhythm', big: 'A ' + ST_DAY[m.wpk] + ' person', sub: m.streak >= 2 ? 'Longest streak: ' + m.streak + ' days' : '', vals: m.wk, lbl: ST_DAY.map(x => x.slice(0, 1)), pk: m.wpk } });
+  if (m.first && m.last && m.first.f && m.last.f && m.first.f.id !== m.last.f.id) S_.push({ id: 'ends', c: ['#ff7a59', '#a07cff', '#2a2f8f'], dur: 7200,
+    html: () => '<div class="ctr"><p class="kick">' + stBlur('Bookends', 0) + '</p><div class="duo tilt"><div class="du">' + stPost(m.first.f) + '<p><b>' + E(fmtDate(m.first.d, 'short')) + '</b>First</p></div><div class="du">' + stPost(m.last.f) + '<p><b>' + E(fmtDate(m.last.d, 'short')) + '</b>Latest</p></div></div><p class="sub fade" style="--d:1.2s">Your year began with <b>' + E(m.first.f.title) + '</b> and, so far, ends with <b>' + E(m.last.f.title) + '</b>.</p></div>',
+    card: { t: 'posters', k: 'Bookends', big: m.first.f.title + '  \u2192  ' + m.last.f.title, sub: fmtDate(m.first.d, 'short') + '  to  ' + fmtDate(m.last.d, 'short'), fs: [m.first.f, m.last.f] } });
+  if (m.stripes.length >= 4) S_.push({ id: 'colour', c: [m.hueHex, '#ff9d3c', '#6c5cff'], dur: 6800,
+    html: () => '<div class="ctr"><p class="kick">' + stBlur('The colour of your year', 0) + '</p><div class="strp">' + m.stripes.slice(0, 80).map((c, i) => '<i style="background:' + c + ';--d:' + (i * .018).toFixed(2) + 's"></i>').join('') + '</div><h1 class="big lg" style="color:' + m.hueHex + '">' + stBlur(m.hue, 1.1, .12) + '</h1><p class="sub fade" style="--d:1.9s">Painted by the posters of every film you watched.</p></div>',
+    card: { t: 'colour', k: 'The colour of my year', big: m.hue, sub: 'Painted by every film I watched', cols: m.stripes.slice(0, 80), hex: m.hueHex } });
+  S_.push({ id: 'persona', c: ['#a07cff', '#ff4f8b', '#2fd0c0'], dur: 7600,
+    html: () => '<div class="ctr"><p class="kick">' + stBlur('This year, you were', 0) + '</p><h1 class="big xl gt dec" data-t="' + E(m.persona.n) + '">' + E(m.persona.n) + '</h1><p class="sub fade" style="--d:1.6s">' + E(m.persona.w) + '</p></div>',
+    card: { t: 'stat', k: 'This year, I was', big: m.persona.n, sub: m.persona.w } });
+  S_.push({ id: 'end', c: ['#ff9d3c', '#ff4f8b', '#6c5cff'], dur: 0,
+    html: () => stMarquee(m.films.concat(m.best), 3) + '<div class="ctr fin"><p class="kick">' + stBlur('Your ' + yr + ', in one frame', 0) + '</p><div class="sum">' + [[stNum(m.n), 'films'], [stNum(m.hours), 'hours'], [m.avg ? m.avg.toFixed(1) : '-', 'avg stars'], [m.genres[0] ? E(m.genres[0].g) : '-', 'top genre']].map(([a, b], i) => '<div class="fade" style="--d:' + (.4 + i * .12).toFixed(2) + 's"><b>' + a + '</b><span>' + b + '</span></div>').join('') + '</div><div class="acts2 fade" style="--d:1s"><button type="button" class="btn pri" data-act="stshare">Share this</button><button type="button" class="btn" data-act="stall">Save all slides</button><button type="button" class="btn" data-act="streplay">Replay</button></div></div>',
+    card: { t: 'summary', k: 'My ' + yr + ' in film', big: stNum(m.n) + ' films', sub: stNum(m.hours) + ' hours', fs: m.best.concat(m.films.filter(f => !m.best.includes(f))).slice(0, 9), st: [[stNum(m.n), 'films'], [stNum(m.hours), 'hours'], [m.avg ? m.avg.toFixed(1) : '-', 'avg stars']] } });
+  return S_;
+}
+
+/* ---- player ---- */
+function stRoot() { return document.getElementById('st'); }
+function stBuildProgress() { return ST.slides.map(() => '<i><b></b></i>').join(''); }
+function stOpen() {
+  if (ST.open) return; const m = stModel();
+  if (m.n < 3) { toast('Log at least 3 films in ' + m.yr + ' first'); return; }
+  ST.m = m; ST.slides = stSlides(m); ST.i = 0; ST.open = true; ST.paused = false;
+  const el = document.createElement('div'); el.id = 'st'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Your ' + m.yr + ' in film');
+  el.innerHTML = '<div class="st-bd"></div><div class="st-fr"><canvas class="st-pt" width="360" height="640"></canvas><div class="st-sl"></div><div class="st-hd"><div class="st-pr">' + stBuildProgress() + '</div><div class="st-tp"><span class="st-br">Dailies <em>' + m.yr + '</em></span><span class="st-bt"><button type="button" class="st-ib" data-act="stpause" aria-label="Pause">' +
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><button type="button" class="st-ib" data-act="stclose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span></div></div>' +
+    '<div class="st-ft"><button type="button" class="st-sb" data-act="stshare" aria-label="Share this slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>Share</button><button type="button" class="st-sb" data-act="stsave" aria-label="Save this slide as an image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Save</button></div></div>';
+  document.body.appendChild(el); document.body.classList.add('noscroll'); ST.fr = el.querySelector('.st-fr'); syncHist();
+  ST.fr.addEventListener('pointerdown', stDown); ST.fr.addEventListener('pointermove', stMove); ST.fr.addEventListener('pointerup', stUp); ST.fr.addEventListener('pointercancel', stUp);
+  stParticles(); stGo(0); ST.last = performance.now(); ST.raf = requestAnimationFrame(stTick);
+  document.addEventListener('keydown', stKey, true); document.addEventListener('visibilitychange', stVis);
+}
+function stClose() {
+  if (!ST.open) return; ST.open = false; cancelAnimationFrame(ST.raf); cancelAnimationFrame(ST.bg); ST.tm.forEach(t => { clearInterval(t); clearTimeout(t); }); ST.tm = [];
+  const el = stRoot(); if (el) { el.classList.add('out'); setTimeout(() => el.remove(), 220); }
+  document.removeEventListener('keydown', stKey, true); document.removeEventListener('visibilitychange', stVis);
+  document.body.classList.toggle('noscroll', !$('#dlg').hidden || !$('#omni').hidden); syncHist();
+}
+const stVis = () => { ST.last = performance.now(); };
+function stGo(i) {
+  i = Math.max(0, Math.min(ST.slides.length - 1, i)); const sl = ST.slides[i], box = stRoot().querySelector('.st-sl');
+  ST.tm.forEach(t => { clearInterval(t); clearTimeout(t); }); ST.tm = [];
+  box.querySelectorAll('.st-s').forEach(o => { o.classList.remove('on'); o.classList.add('off'); setTimeout(() => o.remove(), 420); });
+  const s = document.createElement('section'); s.className = 'st-s'; s.style.setProperty('--a', sl.c[0]); s.style.setProperty('--b', sl.c[1]); s.style.setProperty('--c', sl.c[2]); s.dataset.id = sl.id;
+  s.innerHTML = '<div class="au"><i></i><i></i><i></i></div><div class="dots"></div>' + sl.html(); box.appendChild(s);
+  stRoot().querySelector('.st-bd').style.setProperty('--a', sl.c[0]); ST.fr.style.setProperty('--a', sl.c[0]);
+  ST.i = i; ST.el = 0; ST.dur = sl.dur || 0; stRoot().dataset.last = i === ST.slides.length - 1 ? '1' : '';
+  stRoot().querySelectorAll('.st-pr i').forEach((p, k) => { p.className = k < i ? 'done' : ''; p.firstChild.style.width = k < i ? '100%' : '0%'; });
+  requestAnimationFrame(() => { s.classList.add('on'); stEnter(s, sl); });
+}
+function stEnter(root, sl) {
+  root.querySelectorAll('.cu').forEach(b => { const to = +b.dataset.to, dec = +b.dataset.dec || 0, suf = b.dataset.suf || '', t0 = performance.now(), D = 1500; const step = t => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 4); b.textContent = (to * e).toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + suf; if (k < 1 && ST.open) requestAnimationFrame(step); }; setTimeout(() => requestAnimationFrame(step), 350); });
+  root.querySelectorAll('.odr').forEach((r, i) => setTimeout(() => { r.style.transform = 'translateY(' + (-(+r.dataset.d) * 10) + '%)'; }, 900 + i * 140));
+  root.querySelectorAll('.dec').forEach(el => { const fin = el.dataset.t, ch = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'; let n = 0; const run = setInterval(() => { n += .55; el.textContent = fin.split('').map((c, i) => c === ' ' ? ' ' : i < n ? c : ch[Math.floor(Math.random() * ch.length)]).join(''); if (n >= fin.length) { clearInterval(run); el.textContent = fin; } }, 38); ST.tm.push(run); });
+  if (sl.enter) sl.enter(root);
+}
+function stTick(t) {
+  if (!ST.open) return; const dt = Math.min(80, t - ST.last); ST.last = t;
+  if (!ST.paused && !ST.holding && ST.dur) {
+    ST.el += dt; const p = Math.min(1, ST.el / ST.dur), bar = stRoot().querySelectorAll('.st-pr i')[ST.i];
+    if (bar) bar.firstChild.style.width = (p * 100) + '%';
+    if (p >= 1) { if (ST.i < ST.slides.length - 1) stGo(ST.i + 1); }
+  } else if (!ST.dur && ST.i === ST.slides.length - 1) { const bar = stRoot().querySelectorAll('.st-pr i')[ST.i]; if (bar) bar.firstChild.style.width = '100%'; }
+  ST.raf = requestAnimationFrame(stTick);
+}
+let stP = null;
+function stDown(e) {
+  if (e.target.closest('button,a')) return; stP = { x: e.clientX, y: e.clientY, t: performance.now(), moved: false, hold: setTimeout(() => { ST.holding = true; stRoot().classList.add('hold'); }, 230) };
+  try { ST.fr.setPointerCapture(e.pointerId); } catch (x) { }
+}
+function stMove(e) {
+  const r = ST.fr.getBoundingClientRect(); ST.fr.style.setProperty('--rx', (((e.clientX - r.left) / r.width - .5) * 14).toFixed(2) + 'deg'); ST.fr.style.setProperty('--ry', (-((e.clientY - r.top) / r.height - .5) * 12).toFixed(2) + 'deg');
+  if (stP && (Math.abs(e.clientY - stP.y) > 12 || Math.abs(e.clientX - stP.x) > 12)) stP.moved = true;
+}
+function stUp(e) {
+  if (!stP) return; const p = stP; stP = null; clearTimeout(p.hold); const was = ST.holding; ST.holding = false; stRoot().classList.remove('hold');
+  const dy = e.clientY - p.y; if (e.type === 'pointerup' && dy > 110 && Math.abs(e.clientX - p.x) < 80) { stClose(); return; }
+  if (was || p.moved) return;
+  const r = ST.fr.getBoundingClientRect(); if ((e.clientX - r.left) / r.width < .32) stPrev(); else stNext();
+}
+function stNext() { if (ST.i < ST.slides.length - 1) stGo(ST.i + 1); }
+function stPrev() { if (ST.el > 1200 || ST.i === 0) stGo(ST.i); else stGo(ST.i - 1); }
+function stKey(e) {
+  if (!ST.open) return; const k = e.key;
+  if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); stClose(); } else if (k === 'ArrowRight' || k === 'ArrowDown') { e.preventDefault(); stNext(); } else if (k === 'ArrowLeft' || k === 'ArrowUp') { e.preventDefault(); stPrev(); }
+  else if (k === ' ') { e.preventDefault(); ACT.stpause(); }
+}
+ACT.stopen = () => stOpen();
+ACT.stclose = () => stClose();
+ACT.streplay = () => stGo(0);
+ACT.stpause = () => { ST.paused = !ST.paused; const b = stRoot() && stRoot().querySelector('[data-act="stpause"]'); if (b) { b.setAttribute('aria-label', ST.paused ? 'Play' : 'Pause'); b.innerHTML = ST.paused ? '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'; } };
+/* drifting dust behind everything, cheap and paused when hidden */
+function stParticles() {
+  const cv = stRoot().querySelector('.st-pt'), c = cv.getContext('2d'); const N = 46, P = Array.from({ length: N }, () => ({ x: Math.random(), y: Math.random(), r: .6 + Math.random() * 1.8, s: .02 + Math.random() * .06, a: Math.random() * 6.28 }));
+  let last = 0; const draw = t => { if (!ST.open) return; ST.bg = requestAnimationFrame(draw); if (t - last < 33 || document.hidden) return; last = t; c.clearRect(0, 0, 360, 640); const col = getComputedStyle(ST.fr).getPropertyValue('--a').trim() || '#fff';
+    P.forEach(p => { if (!ST.paused) { p.y -= p.s * .033; p.x += Math.sin(t / 2600 + p.a) * .0004; if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); } } c.globalAlpha = .25 + .35 * Math.abs(Math.sin(t / 900 + p.a)); c.fillStyle = col; c.beginPath(); c.arc(p.x * 360, p.y * 640, p.r, 0, 6.28); c.fill(); }); c.globalAlpha = 1; };
+  ST.bg = requestAnimationFrame(draw);
+}
+
+/* ---- share cards: 1080 x 1920 PNGs drawn from the same data ---- */
+async function stFonts() { try { await Promise.all(['800 100px "Big Shoulders Display"', '600 40px "Instrument Sans"', '400 40px "Instrument Sans"', 'italic 400 40px Newsreader'].map(f => document.fonts.load(f))); } catch (e) { } }
+async function stCard(i) {
+  await stFonts(); const sl = ST.slides[i], d = sl.card, W = 1080, H = 1920, M = 96, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+  c.fillStyle = '#0b0b0e'; c.fillRect(0, 0, W, H);
+  [[.15, .1, 900, sl.c[0], .42], [.95, .45, 820, sl.c[1], .32], [.2, .95, 900, sl.c[2], .38]].forEach(([x, y, r, col, a]) => { const g = c.createRadialGradient(x * W, y * H, 0, x * W, y * H, r); g.addColorStop(0, col + Math.round(a * 255).toString(16).padStart(2, '0')); g.addColorStop(1, col + '00'); c.fillStyle = g; c.fillRect(0, 0, W, H); });
+  c.fillStyle = 'rgba(255,255,255,.07)'; for (let y = 40; y < H; y += 46) for (let x = 40; x < W; x += 46) c.fillRect(x, y, 3, 3);
+  dlLogo(c, M, 118, .9); dlL(c, 'Dailies', M + 52, 116, 24, DLC.ink2, 'left', .22); dlL(c, String(ST.m.yr), W - M, 116, 24, DLC.ink2, 'right', .22);
+  dlL(c, d.k, M, 330, 28, sl.c[0], 'left', .3);
+  const AW = W - 2 * M; let y = 330;
+  if (d.t === 'stat') {
+    let z = dlFitText(c, d.big, DLFN.d8, 360, AW, 40); dlT(c, d.big, M - 6, 330 + 90 + z * .85, DLFN.d8, z, DLC.ink, 'left'); y = 330 + 90 + z * .85 + 80;
+    c.font = DLFN.u5(38); c.fillStyle = DLC.ink2; c.textAlign = 'left'; dlWrap(c, d.sub || '', AW).slice(0, 5).forEach((l, k) => c.fillText(l, M, y + k * 56));
+  } else if (d.t === 'bars') {
+    const z = dlFitText(c, d.big, DLFN.d8, 250, AW, 40); dlT(c, d.big, M - 4, 330 + 70 + z * .85, DLFN.d8, z, DLC.ink, 'left'); y = 330 + 70 + z * .85 + 60; dlT(c, d.sub || '', M, y, DLFN.u5, 38, DLC.ink2);
+    const n = d.vals.length, bw = AW / n, mx = Math.max(1, ...d.vals), base = 1560, hh = 700; d.vals.forEach((v, k) => { const h = Math.max(6, v / mx * hh); c.fillStyle = k === d.pk ? sl.c[0] : 'rgba(255,255,255,.22)'; c.beginPath(); c.roundRect(M + k * bw + bw * .14, base - h, bw * .72, h, 10); c.fill(); dlL(c, d.lbl[k], M + k * bw + bw / 2, base + 54, 22, k === d.pk ? DLC.ink : DLC.ink3, 'center', .1); });
+  } else if (d.t === 'hbars') {
+    const z = dlFitText(c, d.big, DLFN.d8, 250, AW, 40); dlT(c, d.big, M - 4, 330 + 70 + z * .85, DLFN.d8, z, DLC.ink, 'left'); y = 330 + 70 + z * .85 + 60; dlT(c, d.sub || '', M, y, DLFN.u5, 38, DLC.ink2);
+    const mx = Math.max(1, ...d.rows.map(r => r.v)); d.rows.forEach((r, k) => { const yy = 900 + k * 170; dlT(c, r.l, M, yy, DLFN.u6, 38, DLC.ink); dlT(c, r.r, W - M, yy, DLFN.u5, 36, DLC.ink2, 'right'); c.fillStyle = 'rgba(255,255,255,.12)'; c.beginPath(); c.roundRect(M, yy + 24, AW, 26, 13); c.fill(); c.fillStyle = k === 0 ? sl.c[0] : sl.c[1]; c.beginPath(); c.roundRect(M, yy + 24, Math.max(26, AW * r.v / mx), 26, 13); c.fill(); });
+  } else if (d.t === 'colour') {
+    const z = dlFitText(c, d.big, DLFN.d8, 250, AW, 40); dlT(c, d.big, M - 4, 330 + 70 + z * .85, DLFN.d8, z, d.hex, 'left'); dlT(c, d.sub, M, 330 + 70 + z * .85 + 64, DLFN.u5, 38, DLC.ink2);
+    const n = d.cols.length, sw = AW / n; d.cols.forEach((col, k) => { c.fillStyle = col; c.fillRect(M + k * sw, 800, Math.ceil(sw) + 1, 760); });
+  } else if (d.t === 'posters' || d.t === 'summary') {
+    const z = dlFitText(c, d.big, DLFN.d8, d.t === 'summary' ? 230 : 190, AW, 40); dlT(c, d.big, M - 4, 330 + 60 + z * .85, DLFN.d8, z, DLC.ink, 'left'); y = 330 + 60 + z * .85 + 56; dlT(c, d.sub || '', M, y, DLFN.u5, 38, DLC.ink2, 'left', AW);
+    const fs = d.fs, ims = await Promise.all(fs.map(f => dlImg(dlPosterURL(f, 330)))), n = fs.length, top = y + 70, bot = 1700;
+    const cols = d.t === 'summary' ? 3 : n <= 2 ? n : n === 3 ? 3 : n === 4 ? 2 : 3, rows = Math.ceil(n / cols), gap = 28; let pw = (AW - gap * (cols - 1)) / cols, ph = pw * 1.5; if (rows * ph + (rows - 1) * gap > bot - top - (d.t === 'summary' ? 150 : 0)) { ph = (bot - top - (d.t === 'summary' ? 150 : 0) - (rows - 1) * gap) / rows; pw = ph / 1.5; }
+    const gw = cols * pw + (cols - 1) * gap, x0 = M + (AW - gw) / 2;
+    fs.forEach((f, k) => { const r = Math.floor(k / cols), col = k % cols, x = x0 + col * (pw + gap), yy = top + r * (ph + gap); c.save(); c.beginPath(); c.roundRect(x, yy, pw, ph, 14); c.clip(); if (ims[k]) dlCover(c, ims[k], x, yy, pw, ph); else { c.fillStyle = '#26262c'; c.fillRect(x, yy, pw, ph); dlT(c, f.title, x + pw / 2, yy + ph / 2, DLFN.u6, 30, DLC.ink2, 'center', pw - 30); } c.restore(); });
+    if (d.t === 'summary') d.st.forEach(([a, b], k) => { const x = M + k * (AW / 3); dlT(c, a, x, 1640, DLFN.d8, 90, DLC.ink); dlL(c, b, x + 4, 1690, 22, DLC.ink3, 'left', .2); });
   }
-  let mr = null, chunks = [];
-  if (rec) {
-    const mime = vdPick();
-    if (!cv.captureStream || !mime) { toast('This browser cannot record video. Try Chrome, Edge or Safari. You can still watch it.'); VDS.st = 'idle'; vdUI(); if (actx) { actx.close(); VDS.actx = null; } return; }
-    const stream = cv.captureStream(VD.FPS); if (mdest) mdest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
-    try { mr = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: V.K < 1 ? 5e6 : 8e6, audioBitsPerSecond: 128e3 }); } catch (e) { mr = new MediaRecorder(stream); }
-    mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
-    VDS.mime = mime; VDS.ext = /mp4/.test(mime) ? 'mp4' : 'webm'; VDS.rec = mr;
-  }
-  VDS.st = rec ? 'rec' : 'play'; vdUI(); vdPaint(0);
-  if (mr) mr.start(500);
-  const tp0 = performance.now() + 300, now = () => actx ? actx.currentTime - t0a : (performance.now() - tp0) / 1000;
-  const bar = $('#vdP'); let fn = 0;
-  const finish = () => {
-    vdPaint(V.total - .02);
-    if (!mr) { VDS.st = 'idle'; vdUI(); bar.style.width = '0'; if (actx) setTimeout(() => { try { actx.close(); } catch (e) { } if (VDS.actx === actx) VDS.actx = null; }, 600); setTimeout(() => { if (tok === VDS.token) vdPaint(VD.PREV); }, 500); return; }
-    mr.onstop = () => {
-      if (tok !== VDS.token) return; const blob = new Blob(chunks, { type: VDS.mime.split(';')[0] }); VDS.url = URL.createObjectURL(blob);
-      VDS.name = 'dailies-' + (V.m.all ? 'all-time' : V.m.yr) + '.' + VDS.ext; try { VDS.file = new File([blob], VDS.name, { type: blob.type }); } catch (e) { VDS.file = null; }
-      const st = $('#vdStage'); if (st) st.innerHTML = '<video src="' + VDS.url + '" controls playsinline loop></video>'; VDS.st = 'done'; vdUI(); bar.style.width = '100%';
-      if (actx) { try { actx.close(); } catch (e) { } VDS.actx = null; }
-    };
-    setTimeout(() => { try { mr.stop(); } catch (e) { } }, 350);
-  };
-  const tick = () => {
-    if (tok !== VDS.token) return; const T = now(), tt = Math.max(0, T);
-    vdFrame(c, V, tt, fn++); bar.style.width = (clamp(tt / V.total, 0, 1) * 100) + '%';
-    if (T >= V.total) finish(); else VDS.raf = requestAnimationFrame(tick);
-  };
-  VDS.raf = requestAnimationFrame(tick);
+  dlL(c, vdHostName(), M, H - 90, 24, DLC.ink3, 'left', .22); dlL(c, 'Made with Dailies', W - M, H - 90, 24, DLC.ink3, 'right', .22);
+  return new Promise(res => cv.toBlob(res, 'image/png'));
 }
-function vdWarm() { const V = VDS.V; if (V) vdLoad(V, () => { }).then(() => { if (VDS.V === V && VDS.st === 'idle') vdPaint(VD.PREV); }).catch(() => { }); }
-function vdRebuild() { if (VDS.st !== 'idle' || !VDS.V) return; const old = VDS.V, m = vdModel(); VDS.V = Object.assign({}, old, { m }, vdScenes(m)); vdPaint(VD.PREV); vdUI(); vdWarm(); }
-function vdOptDraw() {
-  const box = $('#vdOpt'); if (!box || !VDS.V) return; const d = dls(), v = d.vid, names = { first: 'First film', numbers: 'Numbers', rhythm: 'Busiest month', wall: 'The wall', top: 'Top films', taste: 'Genres', dir: 'Director', colour: 'Colour' };
-  const seg = (act, now, opts) => '<div class="seg" role="group">' + opts.map(([k, l]) => '<button type="button" data-act="' + act + '" data-v="' + k + '" class="' + (String(now) === String(k) ? 'on' : '') + '" aria-pressed="' + (String(now) === String(k)) + '">' + l + '</button>').join('') + '</div>';
-  box.toggleAttribute('inert', VDS.st !== 'idle'); box.style.opacity = VDS.st !== 'idle' ? .5 : '';
-  box.innerHTML = '<div class="field"><span class="lbl">Covers</span>' + seg('vdper', v.period, [['year', 'Year ' + S.ui.year], ['all', 'All time']]) + '</div>' +
-    '<div class="field"><span class="lbl">Top films scene shows</span>' + seg('vdsrc', v.src, [['rated', 'Highest rated'], ['fav', 'Favourites'], ['picks', 'Hand-picked']]) + (v.src === 'picks' ? '<div style="margin-top:8px">' + dlPicksBtn().replace('dlcpicks', 'vdpicks') + '</div>' : '') + '</div>' +
-    '<div class="field"><span class="lbl">How many</span>' + seg('vdn', v.n, [[3, '3'], [5, '5'], [7, '7']]) + '</div>' +
-    '<div class="field"><span class="lbl">Scenes</span><div class="chips">' + (VDS.V.ids || []).filter(i => names[i]).map(i => '<button type="button" class="chip' + (v.off.includes(i) ? '' : ' on') + '" data-act="vdsc" data-v="' + i + '" aria-pressed="' + !v.off.includes(i) + '">' + names[i] + '</button>').join('') + '</div></div>';
-}
-ACT.vdper = a => { dls().vid.period = a.dataset.v; save(); vdRebuild(); };
-ACT.vdsrc = a => { dls().vid.src = a.dataset.v; save(); vdRebuild(); };
-ACT.vdn = a => { dls().vid.n = +a.dataset.v; save(); vdRebuild(); };
-ACT.vdsc = a => { const o = dls().vid.off, i = o.indexOf(a.dataset.v); if (i < 0) o.push(a.dataset.v); else o.splice(i, 1); save(); vdRebuild(); };
-ACT.vdpicks = () => { closeDlg(); setTimeout(() => dlPicksOpen(() => ACT.vdopen(), () => { dls().vid.src = 'picks'; }), 90); };
-ACT.vdwatch = () => vdRun(false);
-ACT.vdmake = () => vdRun(true);
-ACT.vdstop = () => vdStop();
-function vdStop() {
-  VDS.token++; cancelAnimationFrame(VDS.rec ? VDS.raf : VDS.raf);
-  if (VDS.rec && VDS.rec.state !== 'inactive') { VDS.rec.onstop = null; try { VDS.rec.stop(); } catch (e) { } } VDS.rec = null;
-  if (VDS.actx) { try { VDS.actx.close(); } catch (e) { } VDS.actx = null; }
-  const ld = $('#vdLd'); if (ld) ld.hidden = true; const p = $('#vdP'); if (p) p.style.width = '0';
-  VDS.st = 'idle'; vdUI(); vdPaint(VD.PREV);
-}
-ACT.vdagain = () => {
-  if (VDS.url) { URL.revokeObjectURL(VDS.url); VDS.url = ''; } VDS.file = null; VDS.st = 'idle';
-  const st = $('#vdStage'); if (st) st.innerHTML = '<canvas id="vdC" width="' + VDS.V.bgs[0].width + '" height="' + VDS.V.bgs[0].height + '"></canvas><div class="vd-ld" id="vdLd" hidden></div>';
-  const p = $('#vdP'); if (p) p.style.width = '0'; vdUI(); vdPaint(VD.PREV);
-};
-ACT.vdshare = async () => { if (!VDS.file) return; try { await navigator.share({ files: [VDS.file], title: 'My year in film' }); } catch (e) { } };
+const vdHostName = () => { const h = location.hostname; return !h || h === 'localhost' || /^[\d.]+$/.test(h) ? 'mydailies.me' : h.replace(/^www\./, ''); };
+const stName = i => 'dailies-' + ST.m.yr + '-' + String(i + 1).padStart(2, '0') + '-' + ST.slides[i].id + '.png';
+function stDownload(b, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
+async function stBusy(fn) { const was = ST.paused; ST.paused = true; try { toast('Preparing image…'); await fn(); } catch (e) { if (e && e.name !== 'AbortError') toast('Could not make that image.'); } finally { ST.paused = was; } }
+ACT.stsave = () => stBusy(async () => { const b = await stCard(ST.i); stDownload(b, stName(ST.i)); });
+ACT.stshare = () => stBusy(async () => { const b = await stCard(ST.i), f = new File([b], stName(ST.i), { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], title: 'My ' + ST.m.yr + ' in film' }); else stDownload(b, stName(ST.i)); });
+ACT.stall = () => stBusy(async () => { for (let i = 0; i < ST.slides.length; i++) { stDownload(await stCard(i), stName(i)); await new Promise(r => setTimeout(r, 700)); } toast('Saved ' + ST.slides.length + ' images'); });
+
+/* ---- where it shows up ---- */
+const stSeason = () => { const mo = new Date().getMonth(); return mo === 11 || mo === 0; };
+const stBanner = () => { const m = stModel0(); return '<section class="st-ban"><div class="st-ban-t"><span class="st-ban-k">' + (stSeason() ? 'It is that time' : 'Stories') + '</span><h3>Your ' + m.yr + ' in film</h3><p>Swipe through your year: the big number, your busiest month, your best films, your colour. Every slide saves as an image for Instagram or WhatsApp.</p></div><button type="button" class="btn pri" data-act="stopen">Watch my ' + m.yr + '</button></section>'; };
+const stModel0 = () => ({ yr: S.ui.year });
 {
   const base2 = PAGES.downloads.render;
-  PAGES.downloads.render = function () {
-    base2();
-    if (!S.films.length) return;
-    const h = $('#view .pagehead'), sp = dlSpan(dls().vid.period === 'all' ? true : 'year'); if (!h) return;
-    h.insertAdjacentHTML('afterend', '<section class="vd-ban"><div class="vd-ban-t"><span class="vd-ban-k">New</span><h3>My ' + (sp.all ? 'film life' : sp.label) + ' in film, as a video</h3><p>Your real watches, ratings and posters, cut into a short vertical film with music. Ready for Stories, Reels and WhatsApp.</p></div><button type="button" class="btn pri" data-act="vdopen">Make my video</button></section>');
-  };
+  PAGES.downloads.render = function () { base2(); if (!S.films.length) return; const h = $('#view .pagehead'); if (h) h.insertAdjacentHTML('afterend', stBanner()); };
+  ['shelf', 'diary'].forEach(k => { const b = PAGES[k] && PAGES[k].render; if (!b) return; PAGES[k].render = function () { const r = b.apply(this, arguments); if (stSeason() && S.entries.length >= 3 && S.set.stHide !== S.ui.year) { const h = $('#view .pagehead'); if (h && !$('#view .st-ban')) { h.insertAdjacentHTML('afterend', stBanner().replace('</section>', '<button type="button" class="st-x" data-act="stdismiss" aria-label="Dismiss">\u00d7</button></section>')); } } return r; }; });
 }
+ACT.stdismiss = () => { S.set.stHide = S.ui.year; save(); document.querySelectorAll('.st-ban').forEach(b => b.remove()); };
+
 
 const FEEDBACK_URL = 'https://formspree.io/f/mgaabzbp';
 const FB_MAILS = ['tb46y1ioh@mozmail.com', '1m339z3wl@mozmail.com'];
@@ -8374,7 +8241,7 @@ ACT.xwish = a => { const b = mem.pre.get(String(a.dataset.id)); if (!b) return; 
   const btn = $('#tbMore'); if (!btn) return; let sc = null;
   const close = () => { if (sc) { sc.hidden = true; btn.setAttribute('aria-expanded', 'false'); } };
   const IC = { x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>', set: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>' };
-  const SUB = { explore: 'Charts and picks', people: 'Directors and writers', insights: 'Your taste in numbers', downloads: 'Posters, lists, year video' };
+  const SUB = { explore: 'Charts and picks', people: 'Directors and writers', insights: 'Your taste in numbers', downloads: 'Posters, lists, year stories' };
   const tile = r => { const a = $('#nav a[data-r="' + r + '"]'); return a ? '<a class="mr-t' + (route === r ? ' on' : '') + '" href="#/' + r + '" data-r="' + r + '"><span class="mr-i">' + a.querySelector('svg').outerHTML + '</span><span><b>' + E(a.querySelector('span').textContent) + '</b><small>' + SUB[r] + '</small></span></a>' : ''; };
   const fill = () => {
     const yr = new Date().getFullYear(), seen = S.films.filter(f => f.seen).length, thisYr = S.entries.filter(e => String(e.date).startsWith(String(yr))).length;
@@ -9953,6 +9820,7 @@ function ntCheck() {
       if (d === 7) ntAdd('rel:' + k + ':7', 'release', nm + ' is a week away', 'Opens 18 December. Tap to see the countdown page.', { t: 'route', r: rt });
       if (d === 0) ntAdd('rel:' + k + ':0', 'release', nm + ' opens today', 'Enjoy the cinema. Log it in your diary afterwards.', { t: 'route', r: rt });
     });
+    if (stSeason() && S.ents !== 0) { const yr2 = S.ui.year, n2 = S.entries.filter(e => +e.date.slice(0, 4) === yr2 && byId(e.fid)).length; if (n2 >= 5 && yr2 === yr) ntAdd('st:' + yr2, 'release', 'Your ' + yr2 + ' in film is ready', 'Swipe through your year as stories, and save any slide as an image.', { t: 'story' }); }
     /* rewatch milestones: favourites turning 10, 20, 30... this year */
     if (S.set.ntRw !== false) {
       const seenThisYear = f => S.entries.some(e => String(e.fid) === String(f.id) && String(e.date || '').slice(0, 4) === String(yr));
@@ -9965,7 +9833,7 @@ function ntCheck() {
 function ntRender() {
   const p = document.getElementById('ntPop'); if (!p) return; const l = ntList();
   const items = l.map((n, i) => '<li class="nt-i' + (n.read ? '' : ' un') + '"><span class="nt-ic k-' + E(n.kind) + '">' + (NT_IC[n.kind] || NT_IC.news) + '</span><div class="nt-b"><b>' + E(n.title) + '</b><p>' + E(n.msg) + '</p><div class="nt-m"><span>' + ntAgo(n.ts) + '</span>' +
-    (n.act ? '<button type="button" class="nt-a" data-act="ntgo" data-i="' + i + '">' + (n.act.t === 'backup' ? 'Back up now' : n.act.t === 'film' ? 'Open film' : 'Open') + '</button>' : '') + (n.act && n.act.t === 'film' ? '<button type="button" class="nt-a" data-act="ntlog" data-i="' + i + '">Log a watch</button>' : '') + '</div></div></li>').join('');
+    (n.act ? '<button type="button" class="nt-a" data-act="ntgo" data-i="' + i + '">' + (n.act.t === 'backup' ? 'Back up now' : n.act.t === 'film' ? 'Open film' : n.act.t === 'story' ? 'Watch it' : 'Open') + '</button>' : '') + (n.act && n.act.t === 'film' ? '<button type="button" class="nt-a" data-act="ntlog" data-i="' + i + '">Log a watch</button>' : '') + '</div></div></li>').join('');
   p.innerHTML = '<div class="nt-h"><b>Notifications</b><span>' + (l.length ? '<button type="button" data-act="ntread">Mark all read</button><button type="button" data-act="ntclear">Clear</button>' : '') + '</span></div>' +
     (l.length ? '<ul class="nt-l">' + items + '</ul>' : '<div class="nt-e"><b>All quiet</b><p>Updates, backup reminders and rewatch ideas for your favourites will show up here. The last ' + NT_MAX + ' are kept.</p></div>') +
     '<label class="nt-f"><input type="checkbox" data-act="ntrw"' + (S.set.ntRw !== false ? ' checked' : '') + '><span>Rewatch reminders for favourites</span></label>';
@@ -9984,7 +9852,7 @@ ACT.ntread = () => { ntList().forEach(n => n.read = true); save(); ntBadge(); nt
 ACT.ntclear = () => { S.set.nt = []; save(); ntBadge(); ntRender(); };
 ACT.ntrw = el => { S.set.ntRw = !!el.checked; save(); if (el.checked) ntCheck(); };
 ACT.ntgo = el => { const n = ntList()[+el.dataset.i]; if (!n || !n.act) return; ntClose(); const a = n.act;
-  if (a.t === 'backup') exportData(); else if (a.t === 'film') openFilm(a.id); else if (a.t === 'route') go(a.r); };
+  if (a.t === 'backup') exportData(); else if (a.t === 'film') openFilm(a.id); else if (a.t === 'route') go(a.r); else if (a.t === 'story') stOpen(); };
 ACT.ntlog = el => { const n = ntList()[+el.dataset.i]; if (!n || !n.act) return; ntClose(); openLog(n.act.id); };
 document.addEventListener('pointerdown', e => { if (document.getElementById('ntPop') && !e.target.closest('#ntPop,.ntbell')) ntClose(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('ntPop')) { const b = document.querySelector('.ntbell[aria-expanded="true"]'); ntClose(); if (b) b.focus(); } });
