@@ -2221,6 +2221,8 @@ body[data-route=doomsday],body[data-route=dune]{--artO:0}
 #st[data-last="1"] .st-ft{display:none}.hold .st-hd,.hold .st-ft{opacity:0}
 .st-fr :focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.au i,.mqr,.gt,.shine,.tilt,.hint{animation:none}.bw,.fade,.bc i,.hr u i,.strp i{transition-duration:.01s}}
+
+.st-ban .btn{white-space:nowrap;flex:none}
 </style></head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -7622,16 +7624,16 @@ function stOpen() {
   if (m.n < 3) { toast('Log at least 3 films in ' + m.yr + ' first'); return; }
   ST.m = m; ST.slides = stSlides(m); ST.i = 0; ST.open = true; ST.paused = false;
   const el = document.createElement('div'); el.id = 'st'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Your ' + m.yr + ' in film');
-  el.innerHTML = '<div class="st-bd"></div><div class="st-fr"><canvas class="st-pt" width="360" height="640"></canvas><div class="st-sl"></div><div class="st-hd"><div class="st-pr">' + stBuildProgress() + '</div><div class="st-tp"><span class="st-br">Dailies <em>' + m.yr + '</em></span><span class="st-bt"><button type="button" class="st-ib" data-act="stpause" aria-label="Pause">' +
+  el.innerHTML = '<div class="st-bd"></div><div class="st-fr"><canvas class="st-pt" width="360" height="640"></canvas><div class="st-sl"></div><div class="st-hd"><div class="st-pr">' + stBuildProgress() + '</div><div class="st-tp"><span class="st-br">Dailies <em>' + m.yr + '</em></span><span class="st-bt"><button type="button" class="st-ib" data-act="stmute" aria-label="Turn music ' + (S.set.stMute ? 'on' : 'off') + '">' + stMIcon() + '</button><button type="button" class="st-ib" data-act="stpause" aria-label="Pause">' +
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button><button type="button" class="st-ib" data-act="stclose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span></div></div>' +
     '<div class="st-ft"><button type="button" class="st-sb" data-act="stshare" aria-label="Share this slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg>Share</button><button type="button" class="st-sb" data-act="stsave" aria-label="Save this slide as an image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Save</button></div></div>';
   document.body.appendChild(el); document.body.classList.add('noscroll'); ST.fr = el.querySelector('.st-fr'); syncHist();
   ST.fr.addEventListener('pointerdown', stDown); ST.fr.addEventListener('pointermove', stMove); ST.fr.addEventListener('pointerup', stUp); ST.fr.addEventListener('pointercancel', stUp);
-  stParticles(); stGo(0); ST.last = performance.now(); ST.raf = requestAnimationFrame(stTick);
+  stParticles(); stGo(0); stMStart(); ST.last = performance.now(); ST.raf = requestAnimationFrame(stTick);
   document.addEventListener('keydown', stKey, true); document.addEventListener('visibilitychange', stVis);
 }
 function stClose() {
-  if (!ST.open) return; ST.open = false; cancelAnimationFrame(ST.raf); cancelAnimationFrame(ST.bg); ST.tm.forEach(t => { clearInterval(t); clearTimeout(t); }); ST.tm = [];
+  if (!ST.open) return; ST.open = false; stMStop(); cancelAnimationFrame(ST.raf); cancelAnimationFrame(ST.bg); ST.tm.forEach(t => { clearInterval(t); clearTimeout(t); }); ST.tm = [];
   const el = stRoot(); if (el) { el.classList.add('out'); setTimeout(() => el.remove(), 220); }
   document.removeEventListener('keydown', stKey, true); document.removeEventListener('visibilitychange', stVis);
   document.body.classList.toggle('noscroll', !$('#dlg').hidden || !$('#omni').hidden); syncHist();
@@ -7740,7 +7742,7 @@ ACT.stall = () => stBusy(async () => { for (let i = 0; i < ST.slides.length; i++
 
 /* ---- where it shows up ---- */
 const stSeason = () => { const mo = new Date().getMonth(); return mo === 11 || mo === 0; };
-const stBanner = () => { const m = stModel0(); return '<section class="st-ban"><div class="st-ban-t"><span class="st-ban-k">' + (stSeason() ? 'It is that time' : 'Stories') + '</span><h3>Your ' + m.yr + ' in film</h3><p>Swipe through your year: the big number, your busiest month, your best films, your colour. Every slide saves as an image for Instagram or WhatsApp.</p></div><button type="button" class="btn pri" data-act="stopen">Watch my ' + m.yr + '</button></section>'; };
+const stBanner = () => { const m = stModel0(); return '<section class="st-ban"><div class="st-ban-t"><span class="st-ban-k">' + (stSeason() ? 'It is that time' : 'Stories') + '</span><h3>Your ' + m.yr + ' in film</h3><p>Swipe through your year: the big number, your busiest month, your best films, your colour. Every slide saves as an image for Instagram or WhatsApp.</p></div><button type="button" class="btn pri" data-act="stopen">Watch my year</button></section>'; };
 const stModel0 = () => ({ yr: S.ui.year });
 {
   const base2 = PAGES.downloads.render;
@@ -7748,6 +7750,73 @@ const stModel0 = () => ({ yr: S.ui.year });
   ['shelf', 'diary'].forEach(k => { const b = PAGES[k] && PAGES[k].render; if (!b) return; PAGES[k].render = function () { const r = b.apply(this, arguments); if (stSeason() && S.entries.length >= 3 && S.set.stHide !== S.ui.year) { const h = $('#view .pagehead'); if (h && !$('#view .st-ban')) { h.insertAdjacentHTML('afterend', stBanner().replace('</section>', '<button type="button" class="st-x" data-act="stdismiss" aria-label="Dismiss">\u00d7</button></section>')); } } return r; }; });
 }
 ACT.stdismiss = () => { S.set.stHide = S.ui.year; save(); document.querySelectorAll('.st-ban').forEach(b => b.remove()); };
+/* ===== Stories: synthesised soundtrack (no audio files) ===== */
+const STM = { bpm: 112, ctx: null, bus: null, timer: 0, step: 0, next: 0, buf: null };
+const stMf = n => 440 * Math.pow(2, (n - 69) / 12);
+const STM_CH = [[48, 52, 55], [43, 47, 50], [45, 48, 52], [41, 45, 48]];
+const STM_RT = [36, 31, 33, 29];
+const STM_LD = [
+  [76, 0, 0, 79, 0, 76, 0, 72, 0, 0, 74, 0, 76, 0, 0, 0],
+  [74, 0, 0, 79, 0, 74, 0, 71, 0, 0, 74, 0, 79, 0, 0, 0],
+  [72, 0, 0, 76, 0, 72, 0, 69, 0, 0, 72, 0, 76, 0, 81, 0],
+  [77, 0, 0, 81, 0, 77, 0, 72, 0, 0, 74, 0, 77, 0, 76, 0]];
+function stMNoise(ctx) { const n = ctx.sampleRate * 0.5, b = ctx.createBuffer(1, n, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; return b; }
+function stMTone(ctx, dst, type, f, t, dur, vol, o = {}) {
+  const os = ctx.createOscillator(), g = ctx.createGain(); os.type = type; os.frequency.setValueAtTime(f, t);
+  if (o.det) os.detune.value = o.det; if (o.slide) os.frequency.exponentialRampToValueAtTime(o.slide, t + (o.sd || dur));
+  let out = g; if (o.lp) { const fl = ctx.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.setValueAtTime(o.lp, t); if (o.lp2) fl.frequency.exponentialRampToValueAtTime(o.lp2, t + dur); fl.Q.value = o.q || 0.7; g.connect(fl); out = fl; }
+  const a = o.att || 0.005; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  os.connect(g); out.connect(dst); if (o.send) { const s = ctx.createGain(); s.gain.value = o.send; out.connect(s); s.connect(ctx.__fx); }
+  os.start(t); os.stop(t + dur + 0.05);
+}
+function stMHit(ctx, dst, buf, t, dur, vol, hp, type = 'highpass') {
+  const s = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = buf; fl.type = type; fl.frequency.value = hp;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); s.connect(fl); fl.connect(g); g.connect(dst); s.start(t); s.stop(t + dur + 0.02);
+}
+/* level: 0 intro (pad + arp), 1 beat, 2 full, 3 finale */
+function stMStep(ctx, dst, buf, t, step, level) {
+  const sp = 60 / STM.bpm / 4, bar = Math.floor(step / 16) % 4, s = step % 16, ch = STM_CH[bar]; const gn = level === 0 ? 3.2 : 1;
+  if (s === 0) ch.forEach((n, i) => { stMTone(ctx, dst, 'sawtooth', stMf(n + 12), t, sp * 16, 0.028 * gn, { det: i * 6 - 6, lp: 1400, lp2: 700, att: 0.5, send: 0.35 }); });
+  if (s % 2 === 0) { const k = (s / 2) % 6, n = ch[k % 3] + 12 * (1 + (k > 2 ? 1 : 0) + (k === 5 ? 0 : 0)); stMTone(ctx, dst, 'triangle', stMf(n + 12), t, sp * 3.2, (0.07 + (level ? 0.02 : 0)) * gn, { lp: 3200, send: 0.45 }); }
+  if (level >= 1) {
+    if (s % 4 === 0) stMTone(ctx, dst, 'sine', 150, t, 0.32, 0.95, { slide: 42, sd: 0.14 });
+    if (s === 4 || s === 12) { stMHit(ctx, dst, buf, t, 0.16, 0.34, 1400); stMTone(ctx, dst, 'triangle', 190, t, 0.1, 0.22, { slide: 120, sd: 0.08 }); }
+    if (s % 2 === 0) stMHit(ctx, dst, buf, t + (s % 4 === 2 ? 0 : 0), s % 4 === 2 ? 0.07 : 0.035, s % 4 === 2 ? 0.2 : 0.11, 7500);
+    if (s % 2 === 0 || s === 9) stMTone(ctx, dst, 'sawtooth', stMf(STM_RT[bar] + (s === 9 || s === 14 ? 12 : 0)), t, sp * 1.9, 0.22, { lp: 520, lp2: 220, q: 4 });
+  }
+  if (level >= 2) { const m = STM_LD[bar][s]; if (m) { stMTone(ctx, dst, 'square', stMf(m), t, sp * 2.6, 0.045, { lp: 2800, send: 0.5 }); stMTone(ctx, dst, 'sawtooth', stMf(m) * 1.004, t, sp * 2.6, 0.03, { lp: 2400, send: 0.4 }); } if (s % 4 === 2) stMHit(ctx, dst, buf, t, 0.05, 0.07, 9500); }
+  if (level >= 3) { if (s === 0 && bar % 2 === 0) stMHit(ctx, dst, buf, t, 0.9, 0.12, 4000); if (s % 4 === 3) stMHit(ctx, dst, buf, t, 0.05, 0.14, 1800); stMTone(ctx, dst, 'sine', stMf(ch[0] + 24), t, sp * 1.5, s % 2 ? 0.0 : 0.03, { send: 0.5 }); }
+}
+function stMBuild(ctx) {
+  const m = ctx.createGain(); m.gain.value = 0.0001; const cp = ctx.createDynamicsCompressor(); cp.threshold.value = -16; cp.ratio.value = 4; cp.attack.value = 0.005; cp.release.value = 0.2;
+  const fx = ctx.createGain(), dl = ctx.createDelay(1), fb = ctx.createGain(), df = ctx.createBiquadFilter(); dl.delayTime.value = 60 / STM.bpm * 0.75; fb.gain.value = 0.38; df.type = 'lowpass'; df.frequency.value = 2600;
+  fx.connect(dl); dl.connect(df); df.connect(fb); fb.connect(dl); df.connect(m); ctx.__fx = fx; m.connect(cp); cp.connect(ctx.destination); return m;
+}
+const stMLevel = () => { const i = ST.i || 0, n = ST.slides ? ST.slides.length : 12; return i === 0 ? 0 : i >= n - 1 ? 3 : i >= 4 ? 2 : 1; };
+
+function stMStart() {
+  if (STM.ctx || (S.set && S.set.stMute)) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    const ctx = new AC(); STM.ctx = ctx; STM.bus = stMBuild(ctx); STM.buf = stMNoise(ctx); STM.step = 0; STM.next = ctx.currentTime + 0.12;
+    const t = ctx.currentTime; STM.bus.gain.setValueAtTime(0.0001, t); STM.bus.gain.linearRampToValueAtTime(0.55, t + 1.6);
+    STM.timer = setInterval(() => {
+      if (!STM.ctx) return;
+      const hold = ST.paused || document.hidden;
+      if (hold && ctx.state === 'running') ctx.suspend(); else if (!hold && ctx.state === 'suspended') ctx.resume();
+      const sp = 60 / STM.bpm / 4;
+      while (STM.next < ctx.currentTime + 0.18) { stMStep(ctx, STM.bus, STM.buf, STM.next, STM.step, stMLevel()); STM.next += sp; STM.step++; }
+    }, 40);
+    if (ctx.state === 'suspended') ctx.resume();
+  } catch (e) { STM.ctx = null; }
+}
+function stMStop() {
+  const ctx = STM.ctx; if (!ctx) return; STM.ctx = null; clearInterval(STM.timer);
+  try { const t = ctx.currentTime; STM.bus.gain.cancelScheduledValues(t); STM.bus.gain.setValueAtTime(STM.bus.gain.value, t); STM.bus.gain.linearRampToValueAtTime(0.0001, t + 0.35); if (ctx.state === 'suspended') ctx.resume(); } catch (e) { /* closing anyway */ }
+  setTimeout(() => { try { ctx.close(); } catch (e) { /* already closed */ } }, 450);
+}
+const stMIcon = () => S.set.stMute ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m16 9 5 6M21 9l-5 6"/></svg>' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+ACT.stmute = () => { S.set.stMute = !S.set.stMute; save(); const b = stRoot() && stRoot().querySelector('[data-act="stmute"]'); if (b) { b.innerHTML = stMIcon(); b.setAttribute('aria-label', S.set.stMute ? 'Turn music on' : 'Turn music off'); } if (S.set.stMute) stMStop(); else stMStart(); };
 
 
 const FEEDBACK_URL = 'https://formspree.io/f/mgaabzbp';
