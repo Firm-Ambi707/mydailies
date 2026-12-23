@@ -2244,7 +2244,16 @@ body[data-route=doomsday],body[data-route=dune]{--artO:0}
 <script>
 'use strict';
 /* ===== Dailies: core ===== */
-const API = 'https://dailies-api.rehan08087.workers.dev', IMGB = 'https://image.tmdb.org/t/p/';
+const API = 'https://dailies-api.rehan08087.workers.dev', IMGD = 'https://image.tmdb.org/t/p/', IMGP = API + '/img/';
+/* posters: straight from TMDB; if that host is slow or blocked on this network, switch to the Worker proxy (remembered for 3 days) */
+const imgPX = () => { try { return Date.now() - (+localStorage.getItem('dailies.imgx') || 0) < 3 * 864e5; } catch (e) { return false; } };
+let IMGB = imgPX() ? IMGP : IMGD;
+const imgViaPX = u => typeof u === 'string' && u.startsWith(IMGD) ? IMGP + u.slice(IMGD.length) : u;
+const imgUsePX = () => { if (IMGB === IMGP) return; IMGB = IMGP; try { localStorage.setItem('dailies.imgx', String(Date.now())); } catch (e) { /* private mode */ } };
+document.addEventListener('error', e => {
+  const t = e.target; if (!t || t.tagName !== 'IMG' || t.dataset.px || !t.src || !t.src.startsWith(IMGD)) return;
+  t.dataset.px = '1'; t.addEventListener('load', imgUsePX, { once: true }); t.src = imgViaPX(t.src);
+}, true);
 const DEFAULT_KEY = 'proxy';
 const LSK = 'dailies.v1';
 const $ = (s, r = document) => r.querySelector(s);
@@ -4472,7 +4481,8 @@ function dlImg(src) {
   if (dlImgs.has(src)) return dlImgs.get(src);
   const p = dlLimit(async () => {
     for (let n = 0; n < 3; n++) {
-      const im = await dlLoadOnce(src, 12000); if (im) return im;
+      const direct = n === 0 && typeof src === 'string' && src.startsWith(IMGD), u = n > 0 ? imgViaPX(src) : src;
+      const im = await dlLoadOnce(u, direct ? 7000 : 12000); if (im) { if (u !== src) imgUsePX(); return im; }
       await new Promise(r => setTimeout(r, 400 * (n + 1)));
     }
     return null;
