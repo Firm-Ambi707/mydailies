@@ -7018,7 +7018,7 @@ function lstModel() {
 }
 async function lstLoad(f, px) {
   const u = dlPosterURL(f, px); if (!u) return null;
-  return (await dlLoadOnce(u, 12000)) || (await dlLoadOnce(u, 12000));
+  return await dlImg(u);
 }
 function lstStars(c, x, y, size, v, T, al = 'left') {
   const gap = size * .2, tot = size * 5 + gap * 4, x0 = al === 'right' ? x - tot : al === 'center' ? x - tot / 2 : x;
