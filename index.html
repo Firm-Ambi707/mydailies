@@ -693,9 +693,7 @@ img.bad{visibility:hidden}
 .stack .blk-p{width:26px;height:39px;min-width:0}.hr-b .blk-p{width:28px;height:42px;min-width:0}
 .hr-b .blk-n{width:auto;max-width:150px;height:22px;line-height:22px}
 .stack .blk-n{height:20px}
-.face.fav,.tile-po.fav,.spine.fav{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--a) 80%,#fff),0 0 16px 2px color-mix(in srgb,var(--a) 75%,transparent),0 0 44px 6px color-mix(in srgb,var(--a) 40%,transparent);animation:favglow 3.6s ease-in-out infinite alternate}
-@keyframes favglow{to{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--a) 90%,#fff),0 0 22px 4px color-mix(in srgb,var(--a) 85%,transparent),0 0 60px 10px color-mix(in srgb,var(--a) 50%,transparent)}}
-@media (prefers-reduced-motion:reduce){.face.fav,.tile-po.fav,.spine.fav{animation:none}}
+.face.fav,.tile-po.fav,.spine.fav{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--a) 80%,#fff),0 0 16px 2px color-mix(in srgb,var(--a) 75%,transparent),0 0 44px 6px color-mix(in srgb,var(--a) 40%,transparent)}
 #shelfBody .spine[draggable=true],#shelfBody .face[draggable=true]{cursor:grab}
 .spine.dragging,.face.dragging{opacity:.3}
 .spine.drop-b,.face.drop-b{box-shadow:-5px 0 0 var(--ink)}.spine.drop-a,.face.drop-a{box-shadow:5px 0 0 var(--ink)}
@@ -2239,6 +2237,30 @@ body[data-route=doomsday],body[data-route=dune]{--artO:0}
 .st-s.cap,.st-s.cap *{transition:none!important;animation:none!important}.st-s.cap .tilt{transform:none!important}.st-s.cap .shine{background-position:50% 0}
 .st-cf.flat *{transform:none!important}
 @media (prefers-reduced-motion:reduce){.st-s .bgc,.st-s .mqr,.st-s .gt,.st-s .shine,.st-s .tilt{animation:none}.st-s .bw,.st-s .fade,.st-s .sbc i,.st-s .shr u i,.st-s .strp i{transition-duration:.01s}}
+
+/* ===== perf + motion pass ===== */
+.face.fav,.tile-po.fav,.spine.fav{will-change:auto}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes itIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+#view.pg-in{animation:pgIn .28s cubic-bezier(.2,.7,.2,1) both}
+#view.pg-in :is(.scores,.dl-grid,.tn-grid)>*{animation:itIn .4s cubic-bezier(.2,.7,.2,1) backwards}
+#view.pg-in :is(.scores,.dl-grid,.tn-grid)>:nth-child(2){animation-delay:.04s}
+#view.pg-in :is(.scores,.dl-grid,.tn-grid)>:nth-child(3){animation-delay:.08s}
+#view.pg-in :is(.scores,.dl-grid,.tn-grid)>:nth-child(n+4){animation-delay:.12s}
+button,.btn,[data-act],nav a{-webkit-tap-highlight-color:transparent}
+button:not(:disabled):active,.btn:active,nav a:active{transform:scale(.96);transition:transform .08s}
+@media (hover:hover){.face:hover,.spine:hover{transition:transform .2s cubic-bezier(.2,.7,.2,1)}}
+body[data-route=shelf] #view.pg-in,body[data-route=people] #view.pg-in,body[data-route=series] #view.pg-in{animation:none}
+@media (prefers-reduced-motion:reduce){#view.pg-in,#view.pg-in *{animation:none!important}}
+
+.sp-bar{position:fixed;left:0;top:0;right:0;height:2px;background:var(--a);transform:scaleX(0);transform-origin:0 50%;z-index:60;pointer-events:none;opacity:.85}
+.sp-up{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border-radius:50%;border:1px solid var(--line,rgba(255,255,255,.14));background:var(--bg2,#222);color:var(--ink,#fff);display:grid;place-items:center;z-index:55;opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .22s,transform .22s;box-shadow:0 8px 24px -8px rgba(0,0,0,.5)}
+.sp-up svg{width:20px;height:20px}
+.sp-up.on{opacity:1;transform:none;pointer-events:auto}
+@media print{.sp-bar,.sp-up{display:none}}
+
+:root{scrollbar-color:color-mix(in srgb,var(--a) 55%,transparent) transparent;scrollbar-width:thin}
+::selection{background:color-mix(in srgb,var(--a) 45%,transparent)}
 </style></head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -2776,8 +2798,10 @@ ACT.pillx = () => { hy.err = null; pill(); };
 
 /* ---------- mutations ---------- */
 const dockWant = () => route === 'shelf' && innerWidth >= 1180 && S.films.length > 0;
+let _lastRt = '';
 function refresh(opt = {}) {
   document.body.dataset.route = route;
+  if (route !== _lastRt && !opt.noView) { _lastRt = route; const v = document.getElementById('view'); if (v) { v.classList.remove('pg-in'); void v.offsetWidth; v.classList.add('pg-in'); clearTimeout(refresh._t); refresh._t = setTimeout(() => v.classList.remove('pg-in'), 900); } }
   document.body.classList.toggle('dock-on', dockWant());
   renderRail();
   const P = PAGES[route], sy = window.scrollY;
@@ -8040,7 +8064,7 @@ ACT.wlcgo = () => { closeDlg(); setTimeout(() => { try { openOmni('films'); } ca
 ACT.wlcimport = () => { closeDlg(); setTimeout(() => openSettings(), 120); };
 ACT.wlcabout = () => { closeDlg(); setTimeout(() => aboutDlg(), 120); };
 function shortcutsDlg() {
-  const rows = [['/ or Ctrl K', 'Find a film, director, actor or command'], ['n', 'Log a watch'], ['← or →', 'Previous or next film while a film is open'], ['Select (Shelf)', 'Pick many films, then mark, list or remove them at once'], ['g then s', 'Go to Shelf'], ['g then v', 'Go to Series'], ['g then t', 'Go to Tonight'], ['g then e', 'Go to Explore'], ['g then d', 'Go to Diary'], ['g then p', 'Go to People'], ['g then i', 'Go to Insights'], ['g then w', 'Go to Downloadables'], ['Esc', 'Close whatever is open'], ['?', 'Show this list']];
+  const rows = [['/ or Ctrl K', 'Find a film, director, actor or command'], ['n', 'Log a watch'], ['← or →', 'Previous or next film while a film is open'], ['Select (Shelf)', 'Pick many films, then mark, list or remove them at once'], ['g then s', 'Go to Shelf'], ['g then v', 'Go to Series'], ['g then t', 'Go to Tonight'], ['g then e', 'Go to Explore'], ['g then d', 'Go to Diary'], ['g then p', 'Go to People'], ['g then i', 'Go to Insights'], ['g then w', 'Go to Downloadables'], ['r', 'Surprise me: open a random film from your watchlist'], ['Esc', 'Close whatever is open'], ['?', 'Show this list']];
   openDlg('<h2>Keyboard shortcuts</h2><table class="keys">' + rows.map(r => '<tr><td><kbd>' + E(r[0]) + '</kbd></td><td>' + E(r[1]) + '</td></tr>').join('') + '</table><div class="acts"><button class="btn pri" type="button" data-act="dlgx">Done</button></div>', { label: 'Keyboard shortcuts' });
 }
 document.addEventListener('keydown', e => {
@@ -8541,7 +8565,7 @@ TN_WIDE.addEventListener('change', () => { if (route === 'tonight') refresh({ no
 (function () {
   const nav = $('#nav'); if (!nav) return; const ink = document.createElement('i'); ink.className = 'nav-ink nz'; nav.appendChild(ink);
   const place = () => { const a = nav.querySelector('a.on'); if (!a || !a.offsetWidth) { ink.style.width = '0'; return; } ink.style.width = (a.offsetWidth - 26) + 'px'; ink.style.transform = 'translateX(' + (a.offsetLeft + 13) + 'px)'; };
-  const rr = renderRail; renderRail = function () { rr.apply(this, arguments); place(); requestAnimationFrame(() => ink.classList.remove('nz')); };
+  let _pq = 0; const rr = renderRail; renderRail = function () { rr.apply(this, arguments); if (!_pq) _pq = requestAnimationFrame(() => { _pq = 0; place(); requestAnimationFrame(() => ink.classList.remove('nz')); }); };
   addEventListener('resize', () => { ink.classList.add('nz'); place(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { ink.classList.add('nz'); place(); });
   place();
@@ -10036,6 +10060,52 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.g
 
 /* every page module is defined now: draw the page that boot() could not, e.g. a reload straight onto #/series */
 try { if (PAGES[route] && !($('#view') || {}).children.length) refresh(); } catch (err) { console.error(err); }
+
+/* ===== small upgrades: back-to-top, scroll bar, count-up, surprise key ===== */
+(function () {
+  const RM = matchMedia('(prefers-reduced-motion:reduce)');
+  const bar = document.createElement('i'); bar.className = 'sp-bar'; bar.setAttribute('aria-hidden', 'true');
+  const up = document.createElement('button'); up.type = 'button'; up.className = 'sp-up'; up.setAttribute('aria-label', 'Back to top'); up.title = 'Back to top';
+  up.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 6-6 6 6"/></svg>';
+  document.body.append(bar, up);
+  let tk = 0;
+  const upd = () => { tk = 0; const h = document.documentElement, m = h.scrollHeight - innerHeight, y = scrollY; bar.style.transform = 'scaleX(' + (m > 0 ? Math.min(1, y / m) : 0) + ')'; up.classList.toggle('on', y > 900); };
+  addEventListener('scroll', () => { if (!tk) tk = requestAnimationFrame(upd); }, { passive: true });
+  up.addEventListener('click', () => scrollTo({ top: 0, behavior: RM.matches ? 'auto' : 'smooth' }));
+  /* count-up on stat cards */
+  const cnt = b => {
+    if (RM.matches || b.dataset.cu) return; b.dataset.cu = 1;
+    const t = b.textContent, m = t.match(/^(\d[\d,]*(?:\.\d+)?)(.*)$/); if (!m) return;
+    const raw = m[1], to = parseFloat(raw.replace(/,/g, '')), dec = (raw.split('.')[1] || '').length, com = raw.indexOf(',') > -1, suf = m[2];
+    if (!isFinite(to) || to === 0) return;
+    const fmt = v => { let x = v.toFixed(dec); if (com) x = (+x).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }); return x + suf; };
+    const t0 = performance.now(), D = 700;
+    const step = n => { const p = Math.min(1, (n - t0) / D), e = 1 - Math.pow(1 - p, 3); b.textContent = p < 1 ? fmt(to * e) : t; if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const v = document.getElementById('view');
+  if (v) new MutationObserver(() => { v.querySelectorAll('.scores .sc b:not([data-cu])').forEach(cnt); }).observe(v, { childList: true });
+  /* R = surprise me: open a random film from the watchlist */
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'r' && e.key !== 'R') return; if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || (a && a.isContentEditable)) return;
+    if (['cf', 'dlg', 'omni', 'panel', 'srd'].some(id => { const x = document.getElementById(id); return x && !x.hidden; }) || document.getElementById('st')) return;
+    const pool = S.films.filter(f => f.wish && !f.seen && !f.sample && !unrel(f)); if (!pool.length) return;
+    e.preventDefault(); openFilm(pool[Math.floor(Math.random() * pool.length)].id);
+  });
+})();
+
+/* ===== tab title per page, offline notice, accent scrollbar/selection ===== */
+(function () {
+  const NM = { shelf: 'Shelf', series: 'Series', tonight: 'Tonight', explore: 'Explore', diary: 'Diary', people: 'People', insights: 'Insights', badges: 'Badges', downloads: 'Downloads', doomsday: 'Doomsday', dune: 'Dune' };
+  const base = 'Dailies';
+  const t = () => { try { document.title = (NM[route] ? NM[route] + ' · ' : '') + base; } catch (e) { } };
+  const rf = refresh; refresh = function () { const r = rf.apply(this, arguments); t(); return r; };
+  t();
+  let off = false;
+  addEventListener('offline', () => { off = true; try { toast('You are offline. Your journal still works; posters and search need a connection.'); } catch (e) { } });
+  addEventListener('online', () => { if (off) { off = false; try { toast('Back online.'); } catch (e) { } } });
+})();
 </script>
 </body>
 </html>
