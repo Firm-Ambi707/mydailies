@@ -2325,6 +2325,49 @@ html.noaid .sp-bar,html.noaid .sp-up{display:none}
 .srx-sur{border:1px solid var(--line2)!important;border-radius:999px;padding:6px 12px!important;color:var(--ink)!important}
 @media (hover:hover){.srx-sur:hover{background:var(--bg3)!important}.srx-e:hover{background:color-mix(in srgb,var(--a,#888) 38%,transparent)}}
 @media (max-width:760px){.srx-pulse{grid-template-columns:repeat(2,1fr)}.srx-days{display:flex;overflow-x:auto;scrollbar-width:none}.srx-d{flex:0 0 132px}.srx-pc h3{font-size:26px}}
+
+/* series: no background art or doodle */
+body[data-route=series]{--artO:0}
+body[data-route=series] .main::before{display:none!important}
+#toasts{z-index:3100}
+/* New Year theme */
+:root[data-skin=ny]{--bg:#070a1c;--bg2:#0d1230;--bg3:#141a3a;--bg4:#1d2550;--line:#1a2146;--line2:#2f3a6e;--ink:#f4efe0;--ink2:#c3bfd4;--ink3:#8c8aa8;--on:#1a1100;--ac:#ffc94d;--acink:#1a1100;--board:#1b2248;--boardhi:#34417c;--shade:rgba(2,3,14,.65)}
+:root[data-skin=ny],:root[data-skin=ny] body{background:var(--bg)}
+:root[data-skin=ny] body{background:transparent}
+:root[data-skin=ny]::before{content:'';position:fixed;inset:0;pointer-events:none;transform:translateZ(0)}
+:root[data-skin=ny]::before{z-index:-2;background:radial-gradient(70% 40% at 50% 112%,rgba(255,190,90,.12),transparent 70%),#070a1c}
+:root[data-skin=ny] body[data-route]{--artO:0}
+/* greeting */
+#ny{outline:0;position:fixed;inset:0;z-index:3000;overflow-y:auto;background:#030305;color:#ece7da;opacity:0;transition:opacity .9s;overscroll-behavior:contain}
+#ny.in{opacity:1}#ny.out{opacity:0;pointer-events:none;transition-duration:.5s}
+#ny canvas{position:fixed;left:0;top:0;pointer-events:none}
+#ny .ny-vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(90% 70% at 50% 50%,transparent 40%,rgba(0,0,0,.65))}
+#ny .ny-x{position:fixed;top:18px;right:22px;z-index:5;border:0;background:none;color:#8c887c;font:500 13px/1 var(--f-u);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:8px 2px}
+@media (hover:hover){#ny .ny-x:hover{color:#ece7da}}
+#ny button:focus-visible,#ny input:focus-visible{outline:1px solid #ece7da;outline-offset:4px}
+#ny .ny-c{position:relative;z-index:4;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 22px 50px;text-align:center;pointer-events:none}
+#ny .ny-c>*{pointer-events:auto}
+#ny .ny-yr{margin:0;font:700 clamp(96px,24vw,260px)/.95 var(--f-d);letter-spacing:.02em;color:#ece7da;opacity:0;transition:opacity 1.6s .9s}
+#ny.in .ny-yr{opacity:1}
+#ny .ny-r{display:block;height:1em;overflow:hidden}
+#ny .ny-r i{display:block;font-style:normal;height:1em;line-height:1}
+#ny.in .ny-r i{transition:transform 1.4s cubic-bezier(.7,0,.2,1)}
+#ny.roll .ny-r i{transform:translateY(-100%)}
+#ny .ny-t{margin:8px 0 22px;font:400 clamp(20px,3.4vw,30px)/1.2 var(--f-p);font-style:italic;color:#ece7da;opacity:0;transition:opacity 1.4s 2.1s}
+#ny.in .ny-t{opacity:1}
+#ny .ny-p{margin:0 0 6px;font:400 15px/1.6 var(--f-u);color:#9a9588;opacity:0;transition:opacity 1.4s 2.8s}
+#ny.in .ny-p{opacity:1}
+#ny .ny-p em{font-family:var(--f-p);color:#c9c3b3}
+#ny .ny-go{color:#ece7da;margin-top:10px;transition-delay:3.4s}
+#ny .ny-wish{display:flex;gap:14px;align-items:center;margin-top:34px;opacity:0;transition:opacity 1.4s 4.2s}
+#ny.in .ny-wish{opacity:1}
+#ny .ny-wish input{width:min(260px,60vw);border:0;border-bottom:1px solid #4a473f;background:none;color:#ece7da;font:400 15px/1 var(--f-u);padding:8px 2px;text-align:center}
+#ny .ny-wish input::placeholder{color:#6d6a60}
+#ny .ny-wish button{border:0;background:none;color:#9a9588;font:500 13px/1 var(--f-u);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+@media (hover:hover){#ny .ny-wish button:hover{color:#ece7da}}
+#ny.calm,#ny.calm *{transition:none!important}
+#ny.calm .ny-yr,#ny.calm .ny-t,#ny.calm .ny-p,#ny.calm .ny-wish{opacity:1}
+#ny.calm .ny-r i{transform:translateY(-100%)}
 </style></head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -2607,6 +2650,7 @@ function renderLogo() {
 const SKINS = {
   doom: { n: 'Doomsday', g: 'Special', dark: 1, ac: '#7dff6a', ai: '#07120a', meta: '#0b0e0d', sw: ['#0b0e0d', '#171d1a', '#7dff6a'], sub: 'Opens 18 Dec' },
   dune: { n: 'Dune', g: 'Special', dark: 1, ac: '#ee9a3f', ai: '#1a0f05', meta: '#130d08', sw: ['#130d08', '#241a11', '#ee9a3f'], sub: 'Opens 18 Dec' },
+  ny: { n: 'New Year', g: 'Special', dark: 1, ac: '#ffc94d', ai: '#1a1100', meta: '#070a1c', sw: ['#070a1c', '#141a3a', '#ffc94d'], sub: 'Night and amber' },
   noir: { n: 'Noir', g: 'Colour', dark: 1, ac: '#f2f2f2', ai: '#0a0a0a', meta: '#0a0a0a', sw: ['#0a0a0a', '#1a1a1a', '#f2f2f2'], sub: 'Black and silver' },
   midnight: { n: 'Midnight', g: 'Colour', dark: 1, ac: '#6ea8ff', ai: '#07142e', meta: '#0a0e1a', sw: ['#0a0e1a', '#151c30', '#6ea8ff'], sub: 'Deep blue, stars' },
   ember: { n: 'Ember', g: 'Colour', dark: 1, ac: '#ff5a3c', ai: '#1a0502', meta: '#120808', sw: ['#120808', '#231212', '#ff5a3c'], sub: 'Cinema red' },
@@ -2628,11 +2672,12 @@ function thmInner() {
   const grp = (g, ks) => '<div class="thm-g"><h4>' + g + '</h4><div class="thm-grid">' + ks.map(k => card(k, SKINS[k].n, SKINS[k].sw, SKINS[k].sub)).join('') + '</div></div>';
   const cu = cuGet(), cp = cuPalette(cu.bg, cu.ac);
   let h = '<div class="thm-g"><div class="thm-grid">' + card('', 'Standard', ['#262626', '#383838', '#ececec'], 'Dark, light or device') + '</div></div>' +
-    grp('Special', ['doom', 'dune']) + grp('Colour themes', ['noir', 'midnight', 'ember', 'lagoon', 'sakura', 'paper']) +
+    grp('Special', ['doom', 'dune', 'ny']) + grp('Colour themes', ['noir', 'midnight', 'ember', 'lagoon', 'sakura', 'paper']) +
     '<div class="thm-g"><h4>Your own</h4><div class="thm-grid">' + card('custom', 'Custom', [cu.bg, cp.v['--bg3'], cu.ac], 'Pick two colours') + '</div>';
   if (cur === 'custom') h += '<div class="thm-cu"><label>Background<input type="color" id="cuBg" value="' + cu.bg + '" aria-label="Background colour"></label><label>Accent<input type="color" id="cuAc" value="' + cu.ac + '" aria-label="Accent colour"></label><div class="thm-pre" role="group" aria-label="Colour pairs">' + CU_PRE.map(([b, a, n], i) => '<button type="button" class="thm-pb" data-act="cupre" data-i="' + i + '" title="' + n + '" aria-label="' + n + '" style="background:' + b + '"><i style="background:' + a + '"></i></button>').join('') + '</div></div>';
   h += '</div>';
   if (cur === 'doom') h += '<button type="button" class="btn sm" data-act="doomgo" style="margin-top:12px">Open the Doomsday page</button>';
+  if (cur === 'ny') h += '<button type="button" class="btn sm" data-act="nyopen" style="margin-top:12px">Play the New Year screen</button>';
   if (cur === 'dune') h += '<button type="button" class="btn sm" data-act="dunego" style="margin-top:12px">Open the Dune: Part Three page</button>';
   return h;
 }
@@ -10127,7 +10172,7 @@ ACT.ntread = () => { ntList().forEach(n => n.read = true); save(); ntBadge(); nt
 ACT.ntclear = () => { S.set.nt = []; save(); ntBadge(); ntRender(); };
 ACT.ntrw = el => { S.set.ntRw = !!el.checked; save(); if (el.checked) ntCheck(); };
 ACT.ntgo = el => { const n = ntList()[+el.dataset.i]; if (!n || !n.act) return; ntClose(); const a = n.act;
-  if (a.t === 'backup') exportData(); else if (a.t === 'film') openFilm(a.id); else if (a.t === 'route') go(a.r); else if (a.t === 'story') stOpen(); };
+  if (a.t === 'backup') exportData(); else if (a.t === 'film') openFilm(a.id); else if (a.t === 'route') go(a.r); else if (a.t === 'story') stOpen(); else if (a.t === 'ny') nyOpen(); };
 ACT.ntlog = el => { const n = ntList()[+el.dataset.i]; if (!n || !n.act) return; ntClose(); openLog(n.act.id); };
 document.addEventListener('pointerdown', e => { if (document.getElementById('ntPop') && !e.target.closest('#ntPop,.ntbell')) ntClose(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('ntPop')) { const b = document.querySelector('.ntbell[aria-expanded="true"]'); ntClose(); if (b) b.focus(); } });
@@ -10249,6 +10294,104 @@ function srxWeekHTML() {
 function srXHome() { if (!S.series.length) return ''; return srxPulseHTML() + srxPickHTML() + srxWeekHTML(); }
 ACT.srreroll = () => { SR.pk = (SR.pk || 0) + 1; const el = document.getElementById('srxPk'); if (el) { el.outerHTML = srxPickHTML().replace('class="srx-pk"', 'class="srx-pk na"'); } };
 ACT.srsurprise = () => { const p = S.series.filter(s => srPhase(s) === 'plan'); if (!p.length) return; const sr = p[Math.floor(Math.random() * p.length)]; ACT.sropen({ dataset: { id: sr.id } }); };
+
+/* ===== New Year: quiet fireworks greeting ===== */
+const NY = { on: false, raf: 0, ps: [], rk: [], fx: null, W: 0, H: 0, dpr: 1, last: 0, el: null, tm: [], auto: 0, rate: 0, prev: null, year: 0 };
+const nyYear = () => { const d = new Date(); return d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear(); };
+const nyWindow = () => { const d = new Date(), m = d.getMonth(), x = d.getDate(); return (m === 11 && x >= 31) || (m === 0 && x <= 3); };
+const NY_COL = [[255, 232, 190], [255, 196, 110], [255, 255, 255], [255, 170, 90], [160, 195, 255]];
+const nyRM = () => S.set.rm === 'on' || matchMedia('(prefers-reduced-motion:reduce)').matches;
+function nyBurst(x, y, kind, col) {
+  if (NY.ps.length > 1400) return;
+  kind = kind || (Math.random() < .35 ? 'willow' : 'peony'); col = col || NY_COL[Math.floor(Math.random() * NY_COL.length)];
+  const n = kind === 'willow' ? 70 : 95, sp = (NY.H < 600 ? 2.8 : 4.1) * (.85 + Math.random() * .35);
+  for (let i = 0; i < n; i++) {
+    const q = Math.random() * 6.2832, r = sp * Math.sqrt(Math.random()) * (kind === 'willow' ? .8 : 1), w = kind === 'willow';
+    NY.ps.push({ x, y, px: x, py: y, vx: Math.cos(q) * r, vy: Math.sin(q) * r, l: w ? 1.7 : 1, dec: .007 + Math.random() * .006, g: w ? .045 : .03, d: w ? .968 : .984, c: w ? [255, 200, 120] : col, s: .8 + Math.random() * .9 });
+  }
+}
+function nyRocket(x, ty) {
+  const H = NY.H, g = .11, T = typeof ty === 'number' ? ty : H * (.16 + Math.random() * .3);
+  NY.rk.push({ x: x == null ? NY.W * (.15 + Math.random() * .7) : x, y: H + 6, vx: (Math.random() - .5) * .8, vy: -Math.sqrt(2 * g * (H - T)), g });
+}
+function nyFrame(ts) {
+  if (!NY.on) return; NY.raf = requestAnimationFrame(nyFrame);
+  const dt = Math.min(2.5, (ts - NY.last) / 16.67 || 1); NY.last = ts; const c = NY.fx, W = NY.W, H = NY.H;
+  c.globalCompositeOperation = 'destination-out'; c.fillStyle = 'rgba(0,0,0,' + Math.min(.5, .16 * dt) + ')'; c.fillRect(0, 0, W, H); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
+  for (let i = NY.rk.length - 1; i >= 0; i--) {
+    const r = NY.rk[i]; r.vy += r.g * dt; r.x += r.vx * dt; r.y += r.vy * dt;
+    c.strokeStyle = 'rgba(255,225,170,.55)'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(r.x, r.y); c.lineTo(r.x - r.vx * 5, r.y - r.vy * 5); c.stroke();
+    if (r.vy > -.5) { NY.rk.splice(i, 1); nyBurst(r.x, r.y); }
+  }
+  const P = NY.ps;
+  for (let i = P.length - 1; i >= 0; i--) {
+    const p = P[i]; p.px = p.x; p.py = p.y; const dd = Math.pow(p.d, dt); p.vx *= dd; p.vy = p.vy * dd + p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.l -= p.dec * dt;
+    if (p.l <= 0) { P[i] = P[P.length - 1]; P.pop(); continue; }
+    const q = p.c; c.strokeStyle = 'rgba(' + q[0] + ',' + q[1] + ',' + q[2] + ',' + (Math.min(1, p.l) * .8).toFixed(2) + ')'; c.lineWidth = p.s; c.beginPath(); c.moveTo(p.px, p.py); c.lineTo(p.x, p.y); c.stroke();
+  }
+  if (NY.rate && ts - NY.auto > NY.rate) { NY.auto = ts; nyRocket(); }
+}
+function nySize() {
+  if (!NY.el) return; NY.dpr = Math.min(2, window.devicePixelRatio || 1); NY.W = innerWidth; NY.H = innerHeight; const cv = NY.fx.canvas;
+  cv.width = Math.round(NY.W * NY.dpr); cv.height = Math.round(NY.H * NY.dpr); cv.style.width = NY.W + 'px'; cv.style.height = NY.H + 'px'; NY.fx.setTransform(NY.dpr, 0, 0, NY.dpr, 0, 0);
+}
+function nyStats(py) {
+  let films = 0, eps = 0; try { films = new Set(stEntries(py, false).ents.map(e => String(e.fid))).size; const A = srAct(); A.days.forEach((v, d) => { if (+d.slice(0, 4) === py) eps += v.n; }); } catch (e) { }
+  return { films, eps };
+}
+function nyHTML(yr) {
+  const py = yr - 1, st = nyStats(py), parts = [st.films ? plural(st.films, 'film') : '', st.eps ? plural(st.eps, 'episode') : ''].filter(Boolean);
+  const w = S.set.nyWish, last = w && w.y === py && w.t ? '<p class="ny-p">Last year you said: <em>' + E(w.t) + '</em></p>' : '', cur = w && w.y === yr ? w.t : '';
+  return '<canvas id="nyFx" aria-hidden="true"></canvas><div class="ny-vig"></div>' +
+    '<button type="button" class="ny-x" data-nyact="close" aria-label="Close">Close</button>' +
+    '<div class="ny-c"><p class="ny-yr" aria-hidden="true"><span class="ny-r"><i>' + py + '</i><i>' + yr + '</i></span></p>' +
+    '<h2 class="ny-t">Happy New Year.</h2>' +
+    (parts.length ? '<p class="ny-p">' + py + ': ' + E(parts.join(', ')) + '.</p>' : '') + last +
+    '<p class="ny-p ny-go">Now go watch something.</p>' +
+    '<div class="ny-wish"><input id="nyWi" maxlength="90" aria-label="A film you want to see in ' + yr + '" placeholder="First film of ' + yr + '?" value="' + E(cur) + '"><button type="button" data-nyact="wish">Save</button></div></div>';
+}
+function nyOpen() {
+  if (NY.on) return; NY.on = true; NY.prev = document.activeElement; const yr = nyYear(); NY.year = yr; const rm = nyRM();
+  const el = document.createElement('div'); el.id = 'ny'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Happy New Year ' + yr); if (rm) el.className = 'calm'; el.innerHTML = nyHTML(yr);
+  document.body.appendChild(el); document.body.classList.add('noscroll'); NY.el = el; NY.ps = []; NY.rk = []; NY.rate = 0;
+  NY.fx = $('#nyFx', el).getContext('2d'); nySize(); addEventListener('resize', nySize);
+  el.addEventListener('click', nyClick); document.addEventListener('keydown', nyKey, true); document.addEventListener('visibilitychange', nyVis);
+  requestAnimationFrame(() => el.classList.add('in')); el.tabIndex = -1; setTimeout(() => el.focus({ preventScroll: true }), 60);
+  if (rm) return;
+  NY.last = performance.now(); NY.raf = requestAnimationFrame(nyFrame);
+  const T = (fn, ms) => NY.tm.push(setTimeout(fn, ms));
+  T(() => nyRocket(NY.W * .5, NY.H * .3), 900); T(() => nyRocket(NY.W * .3, NY.H * .38), 1900); T(() => nyRocket(NY.W * .72, NY.H * .34), 2600);
+  T(() => { el.classList.add('roll'); }, 1400); T(() => { NY.rate = 2200; }, 3800);
+}
+function nyClick(e) {
+  const b = e.target.closest('[data-nyact]');
+  if (!b) { if (!e.target.closest('input,.ny-wish')) nyRocket(e.clientX, Math.max(NY.H * .12, e.clientY)); return; }
+  const a = b.dataset.nyact;
+  if (a === 'close') nyClose();
+  else if (a === 'wish') { const v = ($('#nyWi', NY.el).value || '').trim().slice(0, 90); if (!v) return; S.set.nyWish = { y: NY.year, t: v }; save(); b.textContent = 'Saved'; }
+}
+function nyKey(e) {
+  if (!NY.on) return; if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); nyClose(); return; }
+  if (e.key === 'Tab') { const f = [...NY.el.querySelectorAll('button,input')].filter(x => x.offsetParent !== null); if (!f.length) return; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+  else e.stopPropagation();
+}
+function nyVis() { if (!NY.on) return; if (document.hidden) { cancelAnimationFrame(NY.raf); NY.raf = 0; } else if (!NY.raf && !NY.el.classList.contains('calm')) { NY.last = performance.now(); NY.raf = requestAnimationFrame(nyFrame); } }
+function nyClose() {
+  if (!NY.on) return; NY.on = false; NY.tm.forEach(clearTimeout); NY.tm = []; cancelAnimationFrame(NY.raf); NY.raf = 0;
+  removeEventListener('resize', nySize); document.removeEventListener('keydown', nyKey, true); document.removeEventListener('visibilitychange', nyVis);
+  const el = NY.el; NY.el = null; if (el) { el.classList.remove('in'); el.classList.add('out'); setTimeout(() => el.remove(), 600); }
+  document.body.classList.remove('noscroll'); try { if (NY.prev && NY.prev.focus) NY.prev.focus({ preventScroll: true }); } catch (e) { }
+}
+ACT.nyopen = () => { const d = document.getElementById('dlg'); if (d && !d.hidden) closeDlg(); setTimeout(() => nyOpen(), 80); };
+(function () {
+  setTimeout(() => {
+    try {
+      const yr = nyYear(), d = new Date();
+      if ((d.getMonth() === 11 && d.getDate() >= 28) || (d.getMonth() === 0 && d.getDate() <= 7)) ntAdd('ny:' + yr, 'news', 'Happy New Year ' + yr, 'Tap to open it.', { t: 'ny' });
+      if (nyWindow() && S.set.nySeen !== yr && !document.querySelector('.wz') && !document.getElementById('st') && (document.getElementById('dlg') || { hidden: true }).hidden && S.films.length) { S.set.nySeen = yr; save(); nyOpen(); }
+    } catch (e) { }
+  }, 2600);
+})();
 </script>
 </body>
 </html>
