@@ -2253,14 +2253,78 @@ button:not(:disabled):active,.btn:active,nav a:active{transform:scale(.96);trans
 body[data-route=shelf] #view.pg-in,body[data-route=people] #view.pg-in,body[data-route=series] #view.pg-in{animation:none}
 @media (prefers-reduced-motion:reduce){#view.pg-in,#view.pg-in *{animation:none!important}}
 
-.sp-bar{position:fixed;left:0;top:0;right:0;height:2px;background:var(--a);transform:scaleX(0);transform-origin:0 50%;z-index:60;pointer-events:none;opacity:.85}
+.sp-bar{position:fixed;left:0;top:0;right:0;height:2px;background:var(--ac);transform:scaleX(0);transform-origin:0 50%;z-index:60;pointer-events:none;opacity:.85}
 .sp-up{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border-radius:50%;border:1px solid var(--line,rgba(255,255,255,.14));background:var(--bg2,#222);color:var(--ink,#fff);display:grid;place-items:center;z-index:55;opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;transition:opacity .22s,transform .22s;box-shadow:0 8px 24px -8px rgba(0,0,0,.5)}
 .sp-up svg{width:20px;height:20px}
 .sp-up.on{opacity:1;transform:none;pointer-events:auto}
 @media print{.sp-bar,.sp-up{display:none}}
 
-:root{scrollbar-color:color-mix(in srgb,var(--a) 55%,transparent) transparent;scrollbar-width:thin}
-::selection{background:color-mix(in srgb,var(--a) 45%,transparent)}
+:root{scrollbar-color:color-mix(in srgb,var(--ac) 45%,transparent) transparent;scrollbar-width:thin}
+::selection{background:color-mix(in srgb,var(--ac) 40%,transparent)}
+
+/* about button + dialog: smaller */
+.aboutbtn,.topbar .aboutbtn{width:20px;height:20px;margin:3px 0 0 8px;align-self:center}
+.aboutbtn svg{width:10px;height:10px}
+:root[data-skin=doom] .aboutbtn svg,:root[data-skin=dune] .aboutbtn svg{width:9px;height:9px}
+@media (hover:hover){.aboutbtn:hover{box-shadow:0 0 0 3px rgba(233,180,76,.18)}}
+.ab h2{font-size:28px;margin-bottom:4px}
+.ab .lead{font-size:15px;line-height:1.5}
+.ab h3{font-size:16px;margin:18px 0 6px;gap:8px}
+.ab p,.ab li{font-size:13px;line-height:1.5;margin:0 0 5px}
+.ab li{margin-bottom:3px}
+.ab ul{padding-left:16px}
+.ab .fine{font-size:11.5px}
+.ab .sig{margin-top:16px;padding-top:10px;font-size:13.5px}
+.ab .acts{margin-top:14px}
+.ab li:has(>.tmdb-r){list-style:none;margin-left:-16px}
+.ab .tmdb-r{display:block;margin:2px 0 6px}
+.ab .tmdb-r svg,.ab .tmdb-r img{height:38px;width:auto;max-width:150px;display:block}
+.ab .lead{margin-top:2px}
+
+.sk-row{display:flex;flex-wrap:wrap;gap:12px 38px;margin:4px 0 16px}
+.sk-row b{display:block;font:700 40px/1 var(--f-d)}
+.sk-row span{display:block;margin-top:4px;font-size:12px;color:var(--ink3);letter-spacing:.04em}
+.sk-g{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:4px;max-width:560px}
+.sk-d{aspect-ratio:1;border-radius:3px;background:var(--bg3);min-width:0}
+.sk-d.l1{background:color-mix(in srgb,var(--ac) 45%,var(--bg3))}
+.sk-d.l2{background:color-mix(in srgb,var(--ac) 72%,var(--bg3))}
+.sk-d.l3{background:var(--ac)}
+.sk-d.td{outline:1.5px solid var(--ink2);outline-offset:1px}
+.sk-m{margin:12px 0 0;font-size:13px;color:var(--ink2)}
+
+.st-q{position:relative;margin:0 0 10px}.st-q svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink3);pointer-events:none}
+.st-q .inp{width:100%;padding-left:34px}
+.st-hide{display:none!important}
+.st-none{margin:14px 0}
+html.noanim #view.pg-in,html.noanim #view.pg-in *{animation:none!important}
+html.noaid .sp-bar,html.noaid .sp-up{display:none}
+
+.srx-pulse{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 26px}
+.srx-t{padding:14px 16px;border:1px solid var(--line2);border-radius:var(--r3);background:var(--bg2);display:flex;flex-direction:column;gap:2px;min-width:0}
+.srx-t span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.srx-t b{font:700 38px/1.05 var(--f-d)}
+.srx-t small{font-size:12px;color:var(--ink2)}
+.srx-pk{position:relative;display:flex;min-height:150px;margin:0 0 30px;border-radius:var(--r3);overflow:hidden;background:linear-gradient(135deg,var(--a,#3a3a3a),var(--b,#1c1c1c));border:1px solid var(--line2)}
+.srx-pk:not(.na){animation:itIn .45s cubic-bezier(.2,.7,.2,1) backwards}
+.srx-pi{position:absolute;inset:0;opacity:.55}.srx-pi img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.srx-pk::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,8,8,.88) 10%,rgba(8,8,8,.45) 70%,rgba(8,8,8,.2))}
+.srx-pc{position:relative;z-index:2;padding:20px 24px;display:flex;flex-direction:column;gap:6px;justify-content:center;color:#f2f2f2;max-width:640px}
+.srx-k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#f0c35c}
+.srx-pc h3{font:700 32px/1.05 var(--f-d);margin:0}
+.srx-pc p{margin:0;font-size:14px;color:#d8d8d8}
+.srx-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.srx-wk{margin:0 0 34px}
+.srx-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.srx-d{display:flex;flex-direction:column;gap:5px;padding:10px;min-height:112px;border:1px solid var(--line);border-radius:var(--r3);background:var(--bg2);min-width:0}
+.srx-d.today{border-color:#f0c35c}.srx-d.has{background:var(--bg3)}
+.srx-d b{font:700 15px/1 var(--f-d);letter-spacing:.04em;text-transform:uppercase}.srx-d>small{font-size:11px;color:var(--ink3)}
+.srx-d>i{color:var(--ink3);font-style:normal;margin-top:auto}
+.srx-e{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;padding:6px 8px;border:0;border-left:3px solid var(--a,#888);border-radius:4px;background:color-mix(in srgb,var(--a,#888) 22%,transparent);color:var(--ink);text-align:left;cursor:pointer;min-width:0}
+.srx-e span{font-size:12px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.srx-e em{font-style:normal;font-size:11px;color:var(--ink2)}
+.srx-sur{border:1px solid var(--line2)!important;border-radius:999px;padding:6px 12px!important;color:var(--ink)!important}
+@media (hover:hover){.srx-sur:hover{background:var(--bg3)!important}.srx-e:hover{background:color-mix(in srgb,var(--a,#888) 38%,transparent)}}
+@media (max-width:760px){.srx-pulse{grid-template-columns:repeat(2,1fr)}.srx-days{display:flex;overflow-x:auto;scrollbar-width:none}.srx-d{flex:0 0 132px}.srx-pc h3{font-size:26px}}
 </style></head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -2358,7 +2422,7 @@ let IMGB = imgPX() ? IMGP : IMGD;
 const imgViaPX = u => typeof u === 'string' && u.startsWith(IMGD) ? IMGP + u.slice(IMGD.length) : u;
 const imgUsePX = () => { if (IMGB === IMGP) return; IMGB = IMGP; try { localStorage.setItem('dailies.imgx', String(Date.now())); } catch (e) { /* private mode */ } };
 document.addEventListener('error', e => {
-  const t = e.target; if (!t || t.tagName !== 'IMG' || t.dataset.px || !t.src || !t.src.startsWith(IMGD)) return;
+  const t = e.target; if (!t || t.tagName !== 'IMG' || t.dataset.px || !t.src || !t.src.startsWith(IMGD) || (typeof S !== 'undefined' && S && S.set && S.set.imgsrc === 'direct')) return;
   t.dataset.px = '1'; t.addEventListener('load', imgUsePX, { once: true }); t.src = imgViaPX(t.src);
 }, true);
 const DEFAULT_KEY = 'proxy';
@@ -4274,7 +4338,7 @@ PAGES.insights = {
     const sup = (l, f, s) => f ? '<button type="button" class="sp-i" data-act="film" data-id="' + f.id + '" style="' + palStyle(f) + '"><span>' + l + '</span><b>' + E(f.title) + '</b><small>' + E(s) + '</small></button>' : '';
     $('#view').innerHTML = '<div class="pagehead"><h1>Insights</h1><span class="sub">Each block is a film, showing your highest rated. Tap +more to see the rest on the shelf.</span><span class="sp"></span><div class="seg" role="group" aria-label="Blocks show">' + [['colour', 'Colour'], ['poster', 'Poster'], ['name', 'Name']].map(([v, l]) => '<button type="button" data-act="blkmode" data-v="' + v + '" class="' + (blkMode() === v ? 'on' : '') + '" aria-pressed="' + (blkMode() === v) + '">' + l + '</button>').join('') + '</div><div class="yr"><button type="button" class="btn sm ico" data-act="dyear" data-v="-1" aria-label="Previous year">‹</button><b>' + yr + '</b><button type="button" class="btn sm ico" data-act="dyear" data-v="1" aria-label="Next year" ' + (yr >= new Date().getFullYear() ? 'disabled' : '') + '>›</button></div></div>' +
       '<div class="scores">' + sc(seen.length, 'films seen') + sc(Math.round(minutes / 60), 'hours watched') + sc(rated.length ? mean.toFixed(2) : '–', 'average rating') + sc(km.toFixed(1) + ' km', 'of 35mm film', 'End to end, that is ' + Math.round(km * 1000 / 400).toLocaleString() + ' laps of a running track.') + '</div>' +
-      flagship + '<section class="ins"><div class="ins-h"><h2>Watches by month, ' + yr + '</h2><div class="seg" role="group" aria-label="Chart style">' + [['bars', 'Bars'], ['grid', 'Grid']].map(([v, l]) => '<button type="button" data-act="mview" data-v="' + v + '" class="' + (mview === v ? 'on' : '') + '" aria-pressed="' + (mview === v) + '">' + l + '</button>').join('') + '</div></div>' + (mview === 'grid' ? grid : months) + '<p class="note">' + (ents.length ? 'Busiest month: ' + new Date(2000, busiest[1], 1).toLocaleDateString(undefined, { month: 'long' }) + ' with ' + plural(busiest[0], 'watch', 'watches') + '.' : 'No watches logged in ' + yr + '.') + '</p></section>' +
+      flagship + insStreakHTML() + '<section class="ins"><div class="ins-h"><h2>Watches by month, ' + yr + '</h2><div class="seg" role="group" aria-label="Chart style">' + [['bars', 'Bars'], ['grid', 'Grid']].map(([v, l]) => '<button type="button" data-act="mview" data-v="' + v + '" class="' + (mview === v ? 'on' : '') + '" aria-pressed="' + (mview === v) + '">' + l + '</button>').join('') + '</div></div>' + (mview === 'grid' ? grid : months) + '<p class="note">' + (ents.length ? 'Busiest month: ' + new Date(2000, busiest[1], 1).toLocaleDateString(undefined, { month: 'long' }) + ' with ' + plural(busiest[0], 'watch', 'watches') + '.' : 'No watches logged in ' + yr + '.') + '</p></section>' +
       '<div class="ins2"><section class="ins"><h2>How you rate</h2>' + ratings + '<p class="note">' + (rated.length ? 'You rate ' + rated.length + ' films, averaging ' + mean.toFixed(2) + ' out of 5. Most common: ' + (modeI + 1) / 2 + ' stars (' + bmax + '). ' + Math.round(rated.filter(f => f.rating >= 4).length / rated.length * 100) + '% are 4 or higher. Tap a bar to see them.' : 'Rate a film to start this chart.') + '</p></section>' +
       '<section class="ins"><h2>By decade</h2><div class="hrs">' + decades + '</div></section></div>' +
       '<div class="ins2"><section class="ins"><h2>Genres you watch</h2><div class="hrs">' + genres + '</div></section><section class="ins"><h2>Directors you return to</h2><div class="drs">' + dirs + '</div><p class="note">The ring is your average rating for each director out of 5.</p></section></div>' +
@@ -4285,8 +4349,12 @@ PAGES.insights = {
 };
 /* ===== Dailies: settings, import, export ===== */
 const REGIONS = [['US', 'United States'], ['GB', 'United Kingdom'], ['CA', 'Canada'], ['AU', 'Australia'], ['IN', 'India'], ['BD', 'Bangladesh'], ['PK', 'Pakistan'], ['DE', 'Germany'], ['FR', 'France'], ['ES', 'Spain'], ['IT', 'Italy'], ['NL', 'Netherlands'], ['SE', 'Sweden'], ['IE', 'Ireland'], ['JP', 'Japan'], ['KR', 'South Korea'], ['BR', 'Brazil'], ['MX', 'Mexico'], ['NZ', 'New Zealand'], ['ZA', 'South Africa'], ['SG', 'Singapore'], ['AE', 'United Arab Emirates'], ['TR', 'Türkiye']];
-const stDefaults = () => { const s = S.set; if (!['auto', 'on'].includes(s.rm)) s.rm = 'auto'; if (!['std', 'low'].includes(s.dq)) s.dq = 'std'; if (!['auto', '12', '24'].includes(s.clock)) s.clock = 'auto'; s.keys = s.keys !== false; s.autoLog = s.autoLog !== false; if (!['off', '14', '21', '30', '90'].includes(String(s.bk))) s.bk = '21'; s.bk = String(s.bk); };
-function applySet() { stDefaults(); document.documentElement.classList.toggle('rm', S.set.rm === 'on'); }
+const stDefaults = () => { const s = S.set; if (!['auto', 'on'].includes(s.rm)) s.rm = 'auto'; if (!['std', 'low'].includes(s.dq)) s.dq = 'std'; if (!['auto', '12', '24'].includes(s.clock)) s.clock = 'auto'; s.keys = s.keys !== false; s.autoLog = s.autoLog !== false; if (!['off', '14', '21', '30', '90'].includes(String(s.bk))) s.bk = '21'; s.bk = String(s.bk); s.anim = s.anim !== 'off' ? 'on' : 'off'; s.cntUp = s.cntUp !== false; s.scrollAid = s.scrollAid !== false; if (!['0', '5', '8', '12'].includes(String(s.bulk))) s.bulk = '8'; s.bulk = String(s.bulk); if (!['auto', 'direct', 'proxy'].includes(s.imgsrc)) s.imgsrc = 'auto'; };
+function applySet() {
+  stDefaults(); const h = document.documentElement; h.classList.toggle('rm', S.set.rm === 'on'); h.classList.toggle('noanim', S.set.anim === 'off'); h.classList.toggle('noaid', !S.set.scrollAid);
+  ST_BULK = S.set.bulk === '0' ? 1e9 : +S.set.bulk;
+  if (S.set.imgsrc === 'proxy') IMGB = IMGP; else if (S.set.imgsrc === 'direct') IMGB = IMGD; else IMGB = imgPX() ? IMGP : IMGD;
+}
 let stTab = 'look';
 const csvCell = v => { v = String(v ?? ''); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
 function dlText(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); }
@@ -4313,12 +4381,17 @@ function openSettings() {
     row('Interface size', 'Compact is slightly smaller, so more fits on screen. Computers only.', seg('uiz', s.uiz === '1' ? '1' : 'auto', [['auto', 'Compact'], ['1', 'Standard']])) +
     row('Reduce motion', 'Turns off animations. Auto follows your device setting.', so('rm', s.rm, [['auto', 'Auto'], ['on', 'Always']])) +
     row('Poster quality', 'Data saver loads smaller images, which helps on slow or metered connections.', so('dq', s.dq, [['std', 'Standard'], ['low', 'Data saver']])) +
+    row('Page animations', 'The soft fade and slide when you switch pages. Off is a little faster on older devices.', sw('stog', 'anim', s.anim === 'on', 'Page animations').replace('data-k="anim"', 'data-k="anim" data-onoff="1"')) +
+    row('Count-up numbers', 'Stat cards count up from zero when a page opens.', sw('stog', 'cntUp', s.cntUp, 'Count-up numbers')) +
+    row('Back to top and scroll line', 'The round button and thin progress line while you scroll.', sw('stog', 'scrollAid', s.scrollAid, 'Back to top and scroll line')) +
     row('Time format', 'Used for Tonight start and end times.', so('clock', s.clock, [['auto', 'Device'], ['12', '12-hour'], ['24', '24-hour']]));
   const lib = row('Watch goals', 'Set a yearly or monthly target, in films or hours.', '<button type="button" class="btn sm" data-act="gdopen">Set goals</button>') +
     row('Shelf view', 'What the Shelf opens with.', so('view', u.view, [['spines', 'Spines'], ['posters', 'Posters'], ['carousel', 'Carousel'], ['list', 'List']])) +
     row('Poster size', 'Applies to the Posters view.', so('psz', ['s', 'm', 'l'].includes(u.psz) ? u.psz : 'm', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']])) +
     row('Marking seen adds a diary entry', 'Dated today. Turn off if you would rather log watches yourself.', sw('stog', 'autoLog', s.autoLog, 'Marking seen adds a diary entry')) +
     row('Keyboard shortcuts', 'Single-key shortcuts such as n, g then s, and /. Ctrl K always works.', sw('stog', 'keys', s.keys, 'Keyboard shortcuts') + '<button type="button" class="btn sm" data-act="stkeys">See list</button>') +
+    row('Bulk-import days', 'A day with this many watches or more counts as a catalogue day, so it is left out of streaks and your year stories.', so('bulk', s.bulk, [['5', '5+'], ['8', '8+'], ['12', '12+'], ['0', 'Never']])) +
+    row('Poster source', 'Auto tries TMDB, then switches to the relay if TMDB is blocked on your network. Pick one to force it.', so('imgsrc', s.imgsrc, [['auto', 'Auto'], ['direct', 'TMDB'], ['proxy', 'Relay']])) +
     row('Streaming region', 'Where "where to watch" looks.', '<select class="sel" id="stReg" data-ctl="region" aria-label="Streaming region">' + REGIONS.map(([c, n]) => '<option value="' + c + '"' + (s.region === c ? ' selected' : '') + '>' + n + '</option>').join('') + '</select>');
   const data = '<div class="row"><div class="field"><label for="stKey">TMDB key</label><input class="inp" id="stKey" type="password" autocomplete="off" spellcheck="false" placeholder="' + (s.key ? '' : 'Using the built-in key') + '" value="' + E(s.key) + '"></div></div>' +
     '<p class="note" style="margin:8px 0 4px"><button type="button" class="btn sm" data-act="testkey">Test and save key</button> <span id="stMsg" role="status"></span></p>' +
@@ -4349,8 +4422,18 @@ function openSettings() {
     '<p class="note">Set in Big Shoulders Display, Instrument Sans and Newsreader, all under the SIL Open Font License. Every poster, still and title belongs to its owners and is shown here for personal use.</p>' +
     '<p class="note abt-f">Dailies · mydailies.me · Last updated November 2026</p></div>';
   const b = openDlg('<h2>Settings</h2><div class="st-tabs seg" role="tablist" aria-label="Settings sections">' + tabs.map(([k, l]) => '<button type="button" role="tab" data-act="sttab" data-v="' + k + '" class="' + (stTab === k ? 'on' : '') + '" aria-selected="' + (stTab === k) + '">' + l + '</button>').join('') + '</div>' +
+    '<div class="st-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="stQ" type="search" class="inp" placeholder="Search settings" autocomplete="off" aria-label="Search settings"></div><p class="note st-none" hidden>No setting matches that.</p>' +
     [['look', look], ['lib', lib], ['data', data], ['about', about]].map(([k, h]) => '<section class="st-p" data-tab="' + k + '" role="tabpanel"' + (stTab === k ? '' : ' hidden') + '>' + h + '</section>').join('') +
     '<div class="acts"><button type="button" class="btn pri" data-act="dlgx">Done</button></div>', { wide: true, label: 'Settings' });
+  const q = $('#stQ', b); if (q) q.addEventListener('input', () => {
+    const v = q.value.trim().toLowerCase(), ps = $$('.st-p', b); let any = false;
+    ps.forEach(p => {
+      const rows = $$('.st-r,.thm-wrap', p); let m = 0;
+      rows.forEach(r => { const ok = !v || r.textContent.toLowerCase().includes(v); r.classList.toggle('st-hide', !ok); if (ok) m++; });
+      p.hidden = v ? !m : p.dataset.tab !== stTab; if (v && m) any = true;
+    });
+    $$('.st-tabs', b).forEach(t => t.style.display = v ? 'none' : ''); const nn = $('.st-none', b); if (nn) nn.hidden = !v || any;
+  });
   $('#stJ', b).onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) importJSON(f); };
   $('#stL', b).onchange = e => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) importLetterboxd(fs); };
   $$('label.btn[tabindex]', b).forEach(l => l.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); l.querySelector('input').click(); } }));
@@ -4361,7 +4444,7 @@ ACT.sopt = a => {
   $$('button', a.parentNode).forEach(x => { const on = x === a; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
   applySet(); save(); refresh();
 };
-ACT.stog = a => { const k = a.dataset.k; if (k === 'rrsound') { rrUI().mute = !a.checked; } else S.set[k] = a.checked; applySet(); save(); };
+ACT.stog = a => { const k = a.dataset.k; if (k === 'rrsound') { rrUI().mute = !a.checked; } else if (k === 'anim') S.set.anim = a.checked ? 'on' : 'off'; else S.set[k] = a.checked; applySet(); save(); };
 ACT.stkeys = () => { closeDlg(); shortcutsDlg(); };
 ACT.stcsvf = () => { dlText('dailies-films-' + today() + '.csv', csvFilms(), 'text/csv'); toast('Films exported'); };
 ACT.stcsvd = () => { dlText('dailies-diary-' + today() + '.csv', csvDiary(), 'text/csv'); toast('Diary exported'); };
@@ -7544,7 +7627,7 @@ swipeClose($('.omni-box'), () => closeOmni(), '.omni-in');
 const ST = { open: false, i: 0, m: null, slides: [], el: 0, dur: 6500, paused: false, holding: false, raf: 0, last: 0, tm: [], fr: null, rx: 0, ry: 0, bg: 0, tok: 0, imgs: new Map(), top: 0, incl: false, yr: 0 };
 const ST_MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const ST_DAY = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-const ST_BULK = 8; /* this many watches logged on a single day is treated as a catalogue day, not real viewing */
+let ST_BULK = 8; /* this many watches logged on a single day is treated as a catalogue day, not real viewing */
 const stNum = n => Math.round(n).toLocaleString();
 const stSleep = ms => new Promise(r => setTimeout(r, ms));
 const stSeasonYear = () => { const d = new Date(); return d.getMonth() === 0 ? d.getFullYear() - 1 : d.getFullYear(); };
@@ -8832,13 +8915,13 @@ function srObserve() {
 /* tabs: home */
 function srHomeHTML() {
   const lib = S.series, t = today(), ph = new Map(lib.map(s => [s.id, srPhase(s)])), by = p => lib.filter(s => ph.get(s.id) === p);
-  let h = SR.blocked ? srNote() : ''; h += srHeroHTML();
+  let h = SR.blocked ? srNote() : ''; h += srHeroHTML(); h += srXHome();
   const cont = by('watch').filter(s => srNext(s)).sort((a, b) => b.lwt - a.lwt || b.added - a.added);
   const soon = lib.filter(s => ph.get(s.id) !== 'drop' && ph.get(s.id) !== 'done' && s.nxt && s.nxt.date && s.nxt.date >= t).sort((a, b) => a.nxt.date.localeCompare(b.nxt.date));
   const caught = by('caught').filter(s => !soon.includes(s)).sort((a, b) => b.lwt - a.lwt);
   if (cont.length) h += srRow('cont', 'Continue watching', cont.length + ' in progress', cont.map(srLand).join(''), { all: 'watch' });
   if (soon.length) h += srRow('soon', 'Coming up', 'New episodes on the way', soon.map(s => srPoster(s, { date: s.nxt.date, meta: srEpCode(s.nxt.s, s.nxt.e) })).join(''), { all: 'caught' });
-  const plan = by('plan').sort((a, b) => b.added - a.added); if (plan.length) h += srRow('plan', 'Your watchlist', plural(plan.length, 'series', 'series'), plan.map(s => srPoster(s)).join(''), { all: 'plan' });
+  const plan = by('plan').sort((a, b) => b.added - a.added); if (plan.length) h += srRow('plan', 'Your watchlist', plural(plan.length, 'series', 'series'), plan.map(s => srPoster(s)).join(''), { all: 'plan' }).replace('<i class="sp"></i>', '<i class="sp"></i>' + (plan.length > 1 ? '<button type="button" class="srx-sur" data-act="srsurprise">Surprise me</button>' : ''));
   if (caught.length) h += srRow('caught', 'Caught up', 'Waiting for new episodes', caught.map(s => srPoster(s)).join(''), { all: 'caught' });
   const fav = lib.filter(s => s.fav).sort((a, b) => b.rating - a.rating); if (fav.length) h += srRow('fav', 'Favourites', '', fav.map(s => srPoster(s)).join(''), { all: 'fav' });
   const done = by('done').sort((a, b) => b.lwt - a.lwt); if (done.length) h += srRow('done', 'Finished', plural(done.length, 'series', 'series'), done.map(s => srPoster(s)).join(''), { all: 'done' });
@@ -10074,7 +10157,7 @@ try { if (PAGES[route] && !($('#view') || {}).children.length) refresh(); } catc
   up.addEventListener('click', () => scrollTo({ top: 0, behavior: RM.matches ? 'auto' : 'smooth' }));
   /* count-up on stat cards */
   const cnt = b => {
-    if (RM.matches || b.dataset.cu) return; b.dataset.cu = 1;
+    if (RM.matches || b.dataset.cu || S.set.cntUp === false) return; b.dataset.cu = 1;
     const t = b.textContent, m = t.match(/^(\d[\d,]*(?:\.\d+)?)(.*)$/); if (!m) return;
     const raw = m[1], to = parseFloat(raw.replace(/,/g, '')), dec = (raw.split('.')[1] || '').length, com = raw.indexOf(',') > -1, suf = m[2];
     if (!isFinite(to) || to === 0) return;
@@ -10087,7 +10170,7 @@ try { if (PAGES[route] && !($('#view') || {}).children.length) refresh(); } catc
   if (v) new MutationObserver(() => { v.querySelectorAll('.scores .sc b:not([data-cu])').forEach(cnt); }).observe(v, { childList: true });
   /* R = surprise me: open a random film from the watchlist */
   document.addEventListener('keydown', e => {
-    if (e.key !== 'r' && e.key !== 'R') return; if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    if (e.key !== 'r' && e.key !== 'R') return; if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || S.set.keys === false) return;
     const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || (a && a.isContentEditable)) return;
     if (['cf', 'dlg', 'omni', 'panel', 'srd'].some(id => { const x = document.getElementById(id); return x && !x.hidden; }) || document.getElementById('st')) return;
     const pool = S.films.filter(f => f.wish && !f.seen && !f.sample && !unrel(f)); if (!pool.length) return;
@@ -10106,6 +10189,66 @@ try { if (PAGES[route] && !($('#view') || {}).children.length) refresh(); } catc
   addEventListener('offline', () => { off = true; try { toast('You are offline. Your journal still works; posters and search need a connection.'); } catch (e) { } });
   addEventListener('online', () => { if (off) { off = false; try { toast('Back online.'); } catch (e) { } } });
 })();
+
+/* ===== film watch streak (Insights) ===== */
+function insStreakHTML() {
+  const t = today(), dc = new Map();
+  S.entries.forEach(e => { const f = byId(e.fid); if (!f || f.sample || !/^\d{4}-\d{2}-\d{2}$/.test(e.date || '') || e.date > t) return; dc.set(e.date, (dc.get(e.date) || 0) + 1); });
+  for (const [d, n] of [...dc]) if (n >= ST_BULK) dc.delete(d);
+  if (!dc.size) return '';
+  const has = d => dc.has(d);
+  let cur = 0, d = has(t) ? t : addDays(t, -1); while (has(d)) { cur++; d = addDays(d, -1); }
+  const days = [...dc.keys()].sort(); let best = 0, run = 0, prev = '', bEnd = '';
+  for (const x of days) { run = prev && addDays(prev, 1) === x ? run + 1 : 1; if (run > best) { best = run; bEnd = x; } prev = x; }
+  const l30 = days.filter(x => x >= addDays(t, -29)).length;
+  const fmt = k => new Date(k + 'T12:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  const W = 20, start = (() => { let x = addDays(t, -(W * 7 - 1)); const wd = (new Date(x + 'T12:00:00').getDay() + 6) % 7; return addDays(x, -wd); })();
+  let cells = '', x = start; const end = addDays(t, 0);
+  while (x <= end) { const n = dc.get(x) || 0; cells += '<i class="sk-d' + (n ? ' l' + Math.min(3, n) : '') + (x === t ? ' td' : '') + '" title="' + E(fmt(x)) + (n ? ': ' + plural(n, 'film', 'films') : '') + '"></i>'; x = addDays(x, 1); }
+  const msg = cur >= 2 ? (cur >= best && cur > 1 ? 'You are on your longest run ever. Keep it going.' : 'Watch tonight to make it ' + (cur + 1) + '.') : (has(t) ? 'You watched today. One more day starts a run.' : 'Watch something today to start a new run.');
+  return '<section class="ins sk"><h2>Watch streak</h2><div class="sk-row"><div><b>' + cur + '</b><span>Current run</span></div><div><b>' + best + '</b><span>Longest run' + (best > 1 ? ', ended ' + E(fmt(bEnd)) : '') + '</span></div><div><b>' + l30 + '</b><span>Days watched, last 30</span></div><div><b>' + days.length + '</b><span>Days watched, ever</span></div></div><div class="sk-g" role="img" aria-label="Last 20 weeks of watching">' + cells + '</div><p class="sk-m">' + E(msg) + ' Days with a bulk import are not counted.</p></section>';
+}
+
+/* ===== Series home: pulse, this week, tonight's pick, surprise ===== */
+const srxHrs = m => { m = Math.round(m); if (m < 60) return m + ' min'; const h = Math.floor(m / 60), r = m % 60; return h + ' h' + (r ? ' ' + r + ' min' : ''); };
+function srxPicks() {
+  const L = S.series.filter(s => srPhase(s) === 'watch' && srNext(s)).map(s => { const k = srStats(s), left = k.aired - k.seen; return { sr: s, left, mins: left * (s.rt || 45) }; }).filter(x => x.left > 0);
+  const quick = L.filter(x => x.left <= 4).sort((a, b) => a.left - b.left || b.sr.lwt - a.sr.lwt), rest = L.filter(x => x.left > 4).sort((a, b) => b.sr.lwt - a.sr.lwt);
+  return quick.concat(rest);
+}
+function srxPickHTML() {
+  let P = srxPicks(); const hl = srHeroList(), hs = hl.length ? hl[clamp(SR.hero, 0, hl.length - 1)].sr : null; if (hs && P.length > 1) P = P.filter(x => x.sr.id !== hs.id); if (!P.length) return '';
+  SR.pk = (SR.pk || 0) % P.length; const { sr, left, mins } = P[SR.pk], n = srNext(sr), id = E(sr.id);
+  const fin = left <= 4 ? 'Finish it tonight' : 'Pick up where you left off';
+  return '<section class="srx-pk" id="srxPk" style="' + srPS(sr) + '"><div class="srx-pi">' + srImgTag(sr.backdrop || sr.poster, 'land') + '</div><div class="srx-pc"><span class="srx-k">' + fin + '</span><h3>' + E(sr.name) + '</h3><p>' + srEpCode(n.s, n.e) + ' is next. ' + plural(left, 'episode') + ' left, about ' + srxHrs(mins) + '.</p><div class="srx-a"><button type="button" class="btn pri sm" data-act="srnext" data-id="' + id + '">Watched ' + srEpCode(n.s, n.e) + '</button><button type="button" class="btn sm" data-act="sropen" data-id="' + id + '">Details</button>' + (P.length > 1 ? '<button type="button" class="btn sm" data-act="srreroll">Another pick</button>' : '') + '</div></div></section>';
+}
+function srxPulseHTML() {
+  const A = srAct(), t = today(), tiles = [];
+  const wk = [...A.days].filter(([d]) => d > addDays(t, -7) && d <= t).reduce((a, [, v]) => ({ n: a.n + v.n, m: a.m + v.mins }), { n: 0, m: 0 });
+  const d30 = [...A.days].filter(([d]) => d > addDays(t, -30) && d <= t).reduce((a, [, v]) => a + v.n, 0);
+  const has = new Set([...A.days.keys()]); let cur = 0, d = has.has(t) ? t : addDays(t, -1); while (has.has(d)) { cur++; d = addDays(d, -1); }
+  const act = S.series.filter(s => srPhase(s) === 'watch'); let left = 0, lm = 0; act.forEach(s => { const k = srStats(s), l = Math.max(0, k.aired - k.seen); left += l; lm += l * (s.rt || 45); });
+  const pace = d30 / 30, eta = left && pace > 0 ? Math.ceil(left / pace) : 0;
+  tiles.push(['This week', wk.n, wk.n === 1 ? 'episode, ' + srxHrs(wk.m) : 'episodes, ' + srxHrs(wk.m)]);
+  tiles.push(['Streak', cur, cur === 1 ? 'day in a row' : 'days in a row']);
+  tiles.push(['To catch up', left, left ? 'episodes, ' + srxHrs(lm) : 'nothing waiting']);
+  tiles.push(['Finish line', eta ? (eta > 365 ? '1y+' : eta) : '–', eta ? (eta > 365 ? 'at your current pace' : eta === 1 ? 'day at your pace' : 'days at your pace') : 'needs a few more watches']);
+  return '<div class="srx-pulse" role="list">' + tiles.map(([k, v, s]) => '<div class="srx-t" role="listitem"><span>' + k + '</span><b>' + v + '</b><small>' + E(s) + '</small></div>').join('') + '</div>';
+}
+function srxWeekHTML() {
+  const t = today(), days = []; for (let i = 0; i < 7; i++) days.push(addDays(t, i));
+  const ev = new Map(days.map(d => [d, []])); let any = 0;
+  S.series.forEach(s => { const p = srPhase(s); if (p === 'drop' || p === 'done') return; if (s.nxt && s.nxt.date && ev.has(s.nxt.date)) { ev.get(s.nxt.date).push(s); any++; } });
+  if (!any) return '';
+  return '<section class="srx-wk"><div class="sr-rh"><h2>This week</h2><span>Episodes airing in the next 7 days</span></div><div class="srx-days">' + days.map((d, i) => {
+    const dt = new Date(d + 'T12:00:00'), L = ev.get(d);
+    return '<div class="srx-d' + (i === 0 ? ' today' : '') + (L.length ? ' has' : '') + '"><b>' + (i === 0 ? 'Today' : dt.toLocaleDateString(undefined, { weekday: 'short' })) + '</b><small>' + dt.getDate() + ' ' + dt.toLocaleDateString(undefined, { month: 'short' }) + '</small>' +
+      (L.length ? L.slice(0, 3).map(s => '<button type="button" class="srx-e" data-act="sropen" data-id="' + E(s.id) + '" style="' + srPS(s) + '"><span>' + E(s.name) + '</span><em>' + srEpCode(s.nxt.s, s.nxt.e) + '</em></button>').join('') + (L.length > 3 ? '<small>+' + (L.length - 3) + ' more</small>' : '') : '<i>–</i>') + '</div>';
+  }).join('') + '</div></section>';
+}
+function srXHome() { if (!S.series.length) return ''; return srxPulseHTML() + srxPickHTML() + srxWeekHTML(); }
+ACT.srreroll = () => { SR.pk = (SR.pk || 0) + 1; const el = document.getElementById('srxPk'); if (el) { el.outerHTML = srxPickHTML().replace('class="srx-pk"', 'class="srx-pk na"'); } };
+ACT.srsurprise = () => { const p = S.series.filter(s => srPhase(s) === 'plan'); if (!p.length) return; const sr = p[Math.floor(Math.random() * p.length)]; ACT.sropen({ dataset: { id: sr.id } }); };
 </script>
 </body>
 </html>
