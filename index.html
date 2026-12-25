@@ -10527,7 +10527,13 @@ async function nmFull(id) {
   let c = S.cache.people[id]; if (c && c.died && c.acted) return c;
   const d = await tmdb('/person/' + id, { append_to_response: PERSON_APPEND }); c = normPerson(d); S.cache.people[id] = c; save(); return c;
 }
+function nmPurge() {
+  const K = S.set.nmK || {}, old = id => { const d = K[id]; return d && d !== '0' && (Date.now() - new Date(d + 'T12:00:00').getTime()) > 10 * 864e5; };
+  if (Array.isArray(S.set.nmQ)) S.set.nmQ = S.set.nmQ.filter(id => !old(id));
+  if (Array.isArray(S.set.nt)) S.set.nt = S.set.nt.filter(n => !(n && n.act && n.act.t === 'nm' && old(n.act.id)));
+}
 async function nmCheck() {
+  nmPurge();
   if (NM.busy || S.set.nm === false || !S.films.length || navigator.onLine === false) return;
   if (S.set.nmAt && Date.now() - S.set.nmAt < (S.set.nmBack ? 3 : 6) * 36e5) { nmShowQueued(); return; } S.set.nmAt = Date.now(); NM.busy = true;
   try {
@@ -10540,8 +10546,8 @@ async function nmCheck() {
       for (const { w, d, err } of res) {
         if (err) continue; T[w.id] = now;
         if (!d || !d.deathday) { K[w.id] = '0'; continue; }
-        const recent = (now - new Date(d.deathday + 'T12:00:00').getTime()) < 45 * NM_DAY; K[w.id] = d.deathday;
-        if (first && !recent) continue; if (S.set.nmS && S.set.nmS[w.id]) continue;
+        const recent = (now - new Date(d.deathday + 'T12:00:00').getTime()) < 10 * NM_DAY; K[w.id] = d.deathday;
+        if (!recent) continue; if (S.set.nmS && S.set.nmS[w.id]) continue;
         try { await nmFull(w.id); } catch (e) { }
         (S.set.nmS || (S.set.nmS = {}))[w.id] = 1; Q.push(w.id);
         const p = S.cache.people[w.id], yrs = (p && p.birthday ? p.birthday.slice(0, 4) : '') + (p && p.died ? ' – ' + p.died.slice(0, 4) : '');
