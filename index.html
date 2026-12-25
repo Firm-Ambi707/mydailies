@@ -7820,7 +7820,7 @@ const stOD = n => '<span class="od" aria-label="' + n + '">' + String(Math.round
 const stPURL = (f, px = 330) => f && f.poster ? dlPosterURL(f, px) : '';
 function stPost(f, cls = '') {
   if (!f) return ''; const u = stPURL(f), im = u && ST.imgs.get(u);
-  return '<div class="pst ' + cls + '">' + (im ? '<img src="' + E(im.src) + '" data-u="' + E(u) + '" alt="' + E(f.title) + '" draggable="false">' : '<span class="nf"><b>' + E(f.title) + '</b><small>' + (f.year || '') + '</small></span>') + '</div>';
+  return '<div class="pst ' + cls + '" data-fid="' + E(f.id) + '">' + (im ? '<img src="' + E(im.src) + '" data-u="' + E(u) + '" alt="' + E(f.title) + '" draggable="false">' : '<span class="nf"><b>' + E(f.title) + '</b><small>' + (f.year || '') + '</small></span>') + '</div>';
 }
 const stStars = v => { const full = Math.floor(v); return '★'.repeat(full) + (v - full >= .5 ? '½' : ''); };
 function stWall(m) {
@@ -7832,8 +7832,8 @@ function stWall(m) {
 }
 const stWallAll = m => { const w = stWall({ ...m, fs: m.fs }); const loved = m.fs.filter(f => f.fav || f.rating >= 4); return [...new Map(m.best.concat(loved, m.fs).filter(f => f.poster).map(f => [f.id, f])).values()].slice(0, 36); };
 function stMarquee(fs, rows = 3, p = null, cap = 15) {
-  const a = fs.filter(f => f && ST.imgs.get(stPURL(f))).slice(0, cap); if (a.length < 3) return ''; let h = '<div class="mq' + (cap > 15 ? ' mqe' : '') + '" aria-hidden="true">';
-  for (let r = 0; r < rows; r++) { const part = a.filter((_, i) => i % rows === r); if (!part.length) continue; const sp = 46 + r * 9, row = part.concat(part, part, part).map(f => { const u = stPURL(f); return '<img src="' + E(ST.imgs.get(u).src) + '" data-u="' + E(u) + '" alt="" draggable="false">'; }).join(''); h += '<div class="mqr" style="--s:' + sp + 's;--dir:' + (r % 2 ? -1 : 1) + (p != null ? ';animation-play-state:paused;animation-delay:' + (-p * sp).toFixed(2) + 's' : '') + '">' + row + '</div>'; }
+  const px = cap > 15 ? 130 : 330, a = fs.filter(f => f && ST.imgs.get(stPURL(f, px))).slice(0, cap); if (a.length < 3) return ''; let h = '<div class="mq' + (cap > 15 ? ' mqe' : '') + '" aria-hidden="true">';
+  for (let r = 0; r < rows; r++) { const part = a.filter((_, i) => i % rows === r); if (!part.length) continue; const sp = 46 + r * 9, row = part.concat(part, part, part).map(f => { const u = stPURL(f, px); return '<img src="' + E(ST.imgs.get(u).src) + '" data-u="' + E(u) + '" alt="" draggable="false">'; }).join(''); h += '<div class="mqr" style="--s:' + sp + 's;--dir:' + (r % 2 ? -1 : 1) + (p != null ? ';animation-play-state:paused;animation-delay:' + (-p * sp).toFixed(2) + 's' : '') + '">' + row + '</div>'; }
   return h + '</div>';
 }
 function stWallCtl(m) {
@@ -7887,7 +7887,7 @@ function stSlides(m) {
     html: () => '<div class="ctr"><p class="kick">' + stBlur('The colour of your year', 0) + '</p><div class="strp">' + m.stripes.slice(0, 80).map((c, i) => '<i style="background:' + c + ';--d:' + (i * .018).toFixed(2) + 's"></i>').join('') + '</div><h1 class="big lg" style="color:' + m.hueHex + '">' + stBlur(m.hue, 1.1, .12) + '</h1><p class="sub fade" style="--d:1.9s">' + m.huePct + '% of your films, painted by their posters.</p></div>' });
   add({ id: 'persona', c: ['#a07cff', '#ff4f8b', '#2fd0c0'], dur: 7200, fs: [],
     html: () => '<div class="ctr"><p class="kick">' + stBlur('This year, you were', 0) + '</p><h1 class="big xl gt dec" data-t="' + E(m.persona.n) + '">' + E(m.persona.n) + '</h1><p class="sub fade" style="--d:1.6s">' + E(m.persona.w) + '</p></div>' });
-  add({ id: 'end', c: ['#ff9d3c', '#ff4f8b', '#6c5cff'], dur: 0, fs: stWallAll(m),
+  add({ id: 'end', c: ['#ff9d3c', '#ff4f8b', '#6c5cff'], dur: 0, fs: Object.assign(stWallAll(m), { px: 130 }),
     html: () => stMarquee(stWall(m), 3, (ST.wall || {}).p == null ? null : ST.wall.p, 24) + '<div class="ctr fin"><p class="kick">' + stBlur('Your ' + yr + ', in one frame', 0) + '</p><div class="sum">' + [[stNum(m.n), 'films'], [stNum(m.hours), 'hours'], [m.ratedN ? m.avg.toFixed(1) : '-', 'avg stars'], [m.genres[0] ? E(m.genres[0].g) : '-', 'top genre']].map(([a, b], i) => '<div class="fade" style="--d:' + (.4 + i * .12).toFixed(2) + 's"><b>' + a + '</b><span>' + b + '</span></div>').join('') + '</div>' + stWallCtl(m) + '<div class="acts2 nocap fade" style="--d:1s"><button type="button" class="btn pri" data-act="stshare">Share this</button><button type="button" class="btn" data-act="stall">Save all slides</button><button type="button" class="btn" data-act="streplay">Replay</button></div>' + (m.skipped ? '<button type="button" class="sbulk nocap" data-act="stbulk">' + (ST.incl ? 'Hide' : 'Include') + ' ' + plural(m.skipped, 'bulk-logged watch', 'bulk-logged watches') + '</button>' : '') + '</div>' });
   return L;
 }
@@ -7918,7 +7918,8 @@ function stFit() {
   const r = stRoot(); if (!r || !ST.fr) return; const k = Math.min(r.clientWidth / 360, r.clientHeight / 640, 2.4); ST.fr.style.setProperty('--k', k.toFixed(4));
 }
 async function stLoadFilms(fs) {
-  await Promise.all((fs || []).map(async f => { const u = stPURL(f); if (!u || ST.imgs.has(u)) return; const im = await dlImg(u); if (im) ST.imgs.set(u, im); }));
+  const px = (fs && fs.px) || 330;
+  await Promise.all((fs || []).map(async f => { const u = stPURL(f, px); if (!u || ST.imgs.has(u)) return; const im = await dlImg(u); if (im) ST.imgs.set(u, im); }));
 }
 async function stOpen(yr) {
   if (ST.open) return; yr = +yr || S.ui.year; ST.incl = false; ST.yr = yr; const m = stModel(yr, false);
@@ -7957,6 +7958,11 @@ async function stGo(i) {
   stRoot().querySelector('.st-bd').style.setProperty('--a', sl.c[0]); ST.fr.style.setProperty('--a', sl.c[0]);
   ST.dur = sl.dur || 0; stRoot().dataset.last = i === ST.slides.length - 1 ? '1' : '';
   requestAnimationFrame(() => { s.classList.add('on'); stEnter(s, sl); });
+  stLoadFilms(sl.fs).then(() => {
+    if (tok !== ST.tok || !ST.open) return;
+    s.querySelectorAll('.pst[data-fid] .nf').forEach(nf => { const d = nf.parentNode, f = (sl.fs || []).find(x => String(x.id) === d.dataset.fid), u = f && stPURL(f), im = u && ST.imgs.get(u); if (im) { d.innerHTML = '<img src="' + E(im.src) + '" data-u="' + E(u) + '" alt="' + E(f.title) + '" draggable="false">'; } });
+    if (sl.id === 'end' || sl.id === 'intro') { const mq = s.querySelector('.mq'), have = mq ? mq.querySelectorAll('.mqr:first-child img').length : 0; const t = document.createElement('div'); t.innerHTML = sl.id === 'end' ? stMarquee(stWall(ST.m), 3, ST.wall.p, 24) : stMarquee(ST.m.best.concat(ST.m.fs), 3); const nm = t.firstChild; if (nm && (!mq || nm.querySelectorAll('.mqr:first-child img').length > have)) { if (mq) mq.replaceWith(nm); else s.insertBefore(nm, s.firstChild); } }
+  });
 }
 function stCUFinal(b) { const to = +b.dataset.to, dec = +b.dataset.dec || 0; b.textContent = to.toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (b.dataset.suf || ''); }
 function stEnter(root, sl) {
@@ -8025,6 +8031,9 @@ const stRGBA0 = v => !v || v === 'transparent' || /rgba\(.*,\s*0\)$/.test(v);
 async function stCard(i) {
   await stFonts(); const sl = ST.slides[i], W = 1080, H = 1920, K = 3, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
   await stLoadFilms(sl.fs);
+  const px0 = (sl.fs && sl.fs.px) || 330, lack = () => (sl.fs || []).filter(f => { const u = stPURL(f, px0); return u && !ST.imgs.has(u); });
+  for (let tr = 0; tr < 3 && lack().length; tr++) { await stSleep(700 * (tr + 1)); await stLoadFilms(lack().concat([]).reduce((a, f) => (a.push(f), a), Object.assign([], { px: px0 }))); }
+  const missing = lack().length;
   const host = document.createElement('div'); host.className = 'st-cf'; host.setAttribute('aria-hidden', 'true');
   const sec = document.createElement('section'); sec.className = 'st-s on cap'; sl.c.forEach((v, k) => sec.style.setProperty('--' + 'abc'[k], v)); sec.dataset.id = sl.id; sec.innerHTML = stInner(sl, false); host.appendChild(sec); document.body.appendChild(host);
   try {
@@ -8074,14 +8083,14 @@ async function stCard(i) {
     };
     sec.childNodes.forEach(ch => walk(ch, 1, null));
   } finally { host.remove(); }
-  return new Promise(res => cv.toBlob(res, 'image/png'));
+  return new Promise(res => cv.toBlob(b => { if (b) b.miss = missing; res(b); }, 'image/png'));
 }
 const stName = i => 'dailies-' + ST.m.yr + '-' + String(i + 1).padStart(2, '0') + '-' + ST.slides[i].id + '.png';
 function stDownload(b, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
 async function stBusy(fn) { const was = ST.paused; ST.paused = true; try { toast('Preparing image…'); await fn(); } catch (e) { if (e && e.name !== 'AbortError') toast('Could not make that image.'); } finally { ST.paused = was; } }
 ACT.stsave = () => stBusy(async () => { const b = await stCard(ST.i); stDownload(b, stName(ST.i)); });
 ACT.stshare = () => stBusy(async () => { const b = await stCard(ST.i), f = new File([b], stName(ST.i), { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], title: 'My ' + ST.m.yr + ' in film' }); else stDownload(b, stName(ST.i)); });
-ACT.stall = () => stBusy(async () => { const files = []; for (let i = 0; i < ST.slides.length; i++) { const b = await stCard(i); files.push({ name: stName(i), bytes: new Uint8Array(await b.arrayBuffer()) }); } stDownload(lstZip(files), 'dailies-' + ST.m.yr + '-stories.zip'); toast('Saved ' + files.length + ' images in one zip'); });
+ACT.stall = () => stBusy(async () => { const files = []; let miss = 0; for (let i = 0; i < ST.slides.length; i++) { toast('Preparing image ' + (i + 1) + ' of ' + ST.slides.length + '…'); const b = await stCard(i); miss += b.miss || 0; files.push({ name: stName(i), bytes: new Uint8Array(await b.arrayBuffer()) }); } stDownload(lstZip(files), 'dailies-' + ST.m.yr + '-stories.zip'); toast(miss ? 'Saved ' + files.length + ' images, but ' + plural(miss, 'poster') + ' would not load. Try again on a better connection.' : 'Saved ' + files.length + ' images in one zip'); });
 
 /* ---- where it shows up ---- */
 const stSeason = () => { const mo = new Date().getMonth(); return mo === 11 || mo === 0; };
@@ -10523,19 +10532,23 @@ async function nmCheck() {
   if (S.set.nmAt && Date.now() - S.set.nmAt < (S.set.nmBack ? 3 : 6) * 36e5) { nmShowQueued(); return; } S.set.nmAt = Date.now(); NM.busy = true;
   try {
     const now = Date.now(), K = S.set.nmK || (S.set.nmK = {}), T = S.set.nmT || (S.set.nmT = {}), first = !Object.keys(K).length, Q = S.set.nmQ || (S.set.nmQ = []);
-    const due = nmWatch().filter(w => !K[w.id] || K[w.id] === '0').filter(w => !T[w.id] || now - T[w.id] > 3 * NM_DAY).sort((a, b) => (T[a.id] || 0) - (T[b.id] || 0) || (b.s - a.s) || (b.n - a.n));
-    const todo = due.slice(0, 60); S.set.nmBack = due.length > 60;
-    for (const w of todo) {
-      let d; try { d = await tmdb('/person/' + w.id); } catch (e) { if (e.code === 'NO_KEY' || e.status === 401 || e instanceof TypeError) break; continue; }
-      T[w.id] = now;
-      if (!d || !d.deathday) { K[w.id] = '0'; continue; }
-      const recent = (now - new Date(d.deathday + 'T12:00:00').getTime()) < 45 * NM_DAY; K[w.id] = d.deathday;
-      if (first && !recent) continue; if (S.set.nmS && S.set.nmS[w.id]) continue;
-      try { await nmFull(w.id); } catch (e) { }
-      (S.set.nmS || (S.set.nmS = {}))[w.id] = 1; Q.push(w.id);
-      const p = S.cache.people[w.id], yrs = (p && p.birthday ? p.birthday.slice(0, 4) : '') + (p && p.died ? ' – ' + p.died.slice(0, 4) : '');
-      ntAdd('nm:' + w.id, 'news', 'Remembering ' + d.name, (yrs ? yrs + '. ' : '') + 'Tap to read a tribute.', { t: 'nm', id: w.id });
-      await new Promise(r => setTimeout(r, 120));
+    const due = nmWatch().filter(w => !K[w.id] || K[w.id] === '0').filter(w => !T[w.id] || now - T[w.id] > 3 * NM_DAY).sort((a, b) => (b.s - a.s) || (b.n - a.n));
+    S.set.nmBack = false; let stop = false, chunks = 0;
+    for (let i = 0; i < due.length && !stop; i += 8) {
+      const part = due.slice(i, i + 8);
+      const res = await Promise.all(part.map(async w => { try { return { w, d: await tmdb('/person/' + w.id) }; } catch (e) { if (e.code === 'NO_KEY' || e.status === 401 || e instanceof TypeError) stop = true; return { w, d: null, err: true }; } }));
+      for (const { w, d, err } of res) {
+        if (err) continue; T[w.id] = now;
+        if (!d || !d.deathday) { K[w.id] = '0'; continue; }
+        const recent = (now - new Date(d.deathday + 'T12:00:00').getTime()) < 45 * NM_DAY; K[w.id] = d.deathday;
+        if (first && !recent) continue; if (S.set.nmS && S.set.nmS[w.id]) continue;
+        try { await nmFull(w.id); } catch (e) { }
+        (S.set.nmS || (S.set.nmS = {}))[w.id] = 1; Q.push(w.id);
+        const p = S.cache.people[w.id], yrs = (p && p.birthday ? p.birthday.slice(0, 4) : '') + (p && p.died ? ' – ' + p.died.slice(0, 4) : '');
+        ntAdd('nm:' + w.id, 'news', 'Remembering ' + d.name, (yrs ? yrs + '. ' : '') + 'Tap to read a tribute.', { t: 'nm', id: w.id });
+      }
+      if (++chunks % 12 === 0) save();
+      await new Promise(r => setTimeout(r, 160));
     }
     save();
   } catch (e) { } finally { NM.busy = false; }
