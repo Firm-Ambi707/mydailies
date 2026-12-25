@@ -2422,6 +2422,14 @@ body.nm-on #toasts{display:none}
 #nm button:focus-visible{outline:1px solid #e9e4d8;outline-offset:4px}
 @media (prefers-reduced-motion:reduce){#nm,#nm .nm-in>*{transition:none!important;transition-delay:0s!important}}
 html.rm #nm,html.rm #nm .nm-in>*{transition:none!important;transition-delay:0s!important}
+
+.st-s .mqe{opacity:.42}
+.st-s .wallc{width:100%;max-width:250px;margin:12px 0 2px;display:flex;flex-direction:column;gap:8px;pointer-events:auto}
+.st-s .wallc label span{display:block;margin-bottom:5px;font:600 10.5px var(--f-u);letter-spacing:.16em;text-transform:uppercase;opacity:.78}
+.st-s .wallc input{width:100%;accent-color:#fff;margin:0}
+.st-s .wallc .wr{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.st-s .wb{border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.09);color:#fff;border-radius:999px;padding:5px 11px;font:500 11px var(--f-u);cursor:pointer}
+.st-s .wb.on{background:#fff;color:#111;border-color:#fff}
 </style></head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -7815,11 +7823,34 @@ function stPost(f, cls = '') {
   return '<div class="pst ' + cls + '">' + (im ? '<img src="' + E(im.src) + '" data-u="' + E(u) + '" alt="' + E(f.title) + '" draggable="false">' : '<span class="nf"><b>' + E(f.title) + '</b><small>' + (f.year || '') + '</small></span>') + '</div>';
 }
 const stStars = v => { const full = Math.floor(v); return '★'.repeat(full) + (v - full >= .5 ? '½' : ''); };
-function stMarquee(fs, rows = 3) {
-  const a = fs.filter(f => f && ST.imgs.get(stPURL(f))).slice(0, 15); if (a.length < 3) return ''; let h = '<div class="mq" aria-hidden="true">';
-  for (let r = 0; r < rows; r++) { const part = a.filter((_, i) => i % rows === r); if (!part.length) continue; const row = part.concat(part, part, part).map(f => { const u = stPURL(f); return '<img src="' + E(ST.imgs.get(u).src) + '" data-u="' + E(u) + '" alt="" draggable="false">'; }).join(''); h += '<div class="mqr" style="--s:' + (46 + r * 9) + 's;--dir:' + (r % 2 ? -1 : 1) + '">' + row + '</div>'; }
+function stWall(m) {
+  const w = ST.wall || (ST.wall = { fav: false, seed: 0, p: null });
+  const loved = m.fs.filter(f => f.fav || f.rating >= 4).sort((a, b) => (b.fav ? 1 : 0) - (a.fav ? 1 : 0) || b.rating - a.rating), favs = m.fs.filter(f => f.fav).sort((a, b) => b.rating - a.rating);
+  const rest = m.fs.filter(f => !loved.includes(f)); let pool = (w.fav && favs.length >= 6 ? favs : [...new Map(m.best.concat(loved, rest).map(f => [f.id, f])).values()]).filter(f => f.poster).slice(0, 24);
+  if (w.seed) { let x = w.seed * 7919 + 13; const r = () => (x = (x * 9301 + 49297) % 233280) / 233280; pool = pool.map(f => [r(), f]).sort((a, b) => a[0] - b[0]).map(a => a[1]); }
+  return pool;
+}
+const stWallAll = m => { const w = stWall({ ...m, fs: m.fs }); const loved = m.fs.filter(f => f.fav || f.rating >= 4); return [...new Map(m.best.concat(loved, m.fs).filter(f => f.poster).map(f => [f.id, f])).values()].slice(0, 36); };
+function stMarquee(fs, rows = 3, p = null, cap = 15) {
+  const a = fs.filter(f => f && ST.imgs.get(stPURL(f))).slice(0, cap); if (a.length < 3) return ''; let h = '<div class="mq' + (cap > 15 ? ' mqe' : '') + '" aria-hidden="true">';
+  for (let r = 0; r < rows; r++) { const part = a.filter((_, i) => i % rows === r); if (!part.length) continue; const sp = 46 + r * 9, row = part.concat(part, part, part).map(f => { const u = stPURL(f); return '<img src="' + E(ST.imgs.get(u).src) + '" data-u="' + E(u) + '" alt="" draggable="false">'; }).join(''); h += '<div class="mqr" style="--s:' + sp + 's;--dir:' + (r % 2 ? -1 : 1) + (p != null ? ';animation-play-state:paused;animation-delay:' + (-p * sp).toFixed(2) + 's' : '') + '">' + row + '</div>'; }
   return h + '</div>';
 }
+function stWallCtl(m) {
+  const w = ST.wall || (ST.wall = { fav: false, seed: 0, p: null }), nf = m.fs.filter(f => f.fav).length;
+  return '<div class="wallc nocap fade" style="--d:.9s"><label><span>Slide the posters</span><input type="range" id="stWs" min="0" max="1000" value="' + (w.p != null ? Math.round(w.p * 1000) : 0) + '" aria-label="Slide the poster wall"></label><div class="wr"><button type="button" class="wb" data-act="stwshuf">Shuffle</button>' + (nf >= 6 ? '<button type="button" class="wb' + (w.fav ? ' on' : '') + '" data-act="stwfav">Only favourites</button>' : '') + '<button type="button" class="wb" data-act="stwauto">Auto</button></div></div>';
+}
+function stWallRefresh() {
+  const r = stRoot(), mq = r && r.querySelector('.st-s .mq'); if (!mq) return; const t = document.createElement('div'); t.innerHTML = stMarquee(stWall(ST.m), 3, ST.wall.p, 24); if (t.firstChild) mq.replaceWith(t.firstChild);
+  const fb = r.querySelector('[data-act=stwfav]'); if (fb) fb.classList.toggle('on', !!ST.wall.fav); const sl = r.querySelector('#stWs'); if (sl) sl.value = ST.wall.p != null ? Math.round(ST.wall.p * 1000) : 0;
+}
+ACT.stwshuf = () => { ST.wall.seed = (ST.wall.seed || 0) + 1; stWallRefresh(); };
+ACT.stwfav = () => { ST.wall.fav = !ST.wall.fav; stWallRefresh(); };
+ACT.stwauto = () => { ST.wall.p = null; stWallRefresh(); };
+document.addEventListener('input', e => {
+  const t = e.target; if (!t || t.id !== 'stWs' || !ST.open) return; const p = (+t.value) / 1000; ST.wall.p = p;
+  stRoot().querySelectorAll('.st-s .mqr').forEach(r => { const sp = parseFloat(getComputedStyle(r).getPropertyValue('--s')) || 50; r.style.animationPlayState = 'paused'; r.style.animationDelay = (-p * sp).toFixed(2) + 's'; });
+});
 function stBars(vals, labels, pk, h = 150) {
   const mx = Math.max(1, ...vals); return '<div class="bars" style="--h:' + h + 'px">' + vals.map((v, i) => '<div class="sbc' + (i === pk ? ' hi' : '') + '"><i style="--v:' + (v / mx).toFixed(3) + ';--d:' + (.25 + i * .045).toFixed(2) + 's"></i><span>' + E(labels[i]) + '</span></div>').join('') + '</div>';
 }
@@ -7856,8 +7887,8 @@ function stSlides(m) {
     html: () => '<div class="ctr"><p class="kick">' + stBlur('The colour of your year', 0) + '</p><div class="strp">' + m.stripes.slice(0, 80).map((c, i) => '<i style="background:' + c + ';--d:' + (i * .018).toFixed(2) + 's"></i>').join('') + '</div><h1 class="big lg" style="color:' + m.hueHex + '">' + stBlur(m.hue, 1.1, .12) + '</h1><p class="sub fade" style="--d:1.9s">' + m.huePct + '% of your films, painted by their posters.</p></div>' });
   add({ id: 'persona', c: ['#a07cff', '#ff4f8b', '#2fd0c0'], dur: 7200, fs: [],
     html: () => '<div class="ctr"><p class="kick">' + stBlur('This year, you were', 0) + '</p><h1 class="big xl gt dec" data-t="' + E(m.persona.n) + '">' + E(m.persona.n) + '</h1><p class="sub fade" style="--d:1.6s">' + E(m.persona.w) + '</p></div>' });
-  add({ id: 'end', c: ['#ff9d3c', '#ff4f8b', '#6c5cff'], dur: 0, fs: m.fs.concat(m.best).slice(0, 15),
-    html: () => stMarquee(m.fs.concat(m.best), 3) + '<div class="ctr fin"><p class="kick">' + stBlur('Your ' + yr + ', in one frame', 0) + '</p><div class="sum">' + [[stNum(m.n), 'films'], [stNum(m.hours), 'hours'], [m.ratedN ? m.avg.toFixed(1) : '-', 'avg stars'], [m.genres[0] ? E(m.genres[0].g) : '-', 'top genre']].map(([a, b], i) => '<div class="fade" style="--d:' + (.4 + i * .12).toFixed(2) + 's"><b>' + a + '</b><span>' + b + '</span></div>').join('') + '</div><div class="acts2 nocap fade" style="--d:1s"><button type="button" class="btn pri" data-act="stshare">Share this</button><button type="button" class="btn" data-act="stall">Save all slides</button><button type="button" class="btn" data-act="streplay">Replay</button></div>' + (m.skipped ? '<button type="button" class="sbulk nocap" data-act="stbulk">' + (ST.incl ? 'Hide' : 'Include') + ' ' + plural(m.skipped, 'bulk-logged watch', 'bulk-logged watches') + '</button>' : '') + '</div>' });
+  add({ id: 'end', c: ['#ff9d3c', '#ff4f8b', '#6c5cff'], dur: 0, fs: stWallAll(m),
+    html: () => stMarquee(stWall(m), 3, (ST.wall || {}).p == null ? null : ST.wall.p, 24) + '<div class="ctr fin"><p class="kick">' + stBlur('Your ' + yr + ', in one frame', 0) + '</p><div class="sum">' + [[stNum(m.n), 'films'], [stNum(m.hours), 'hours'], [m.ratedN ? m.avg.toFixed(1) : '-', 'avg stars'], [m.genres[0] ? E(m.genres[0].g) : '-', 'top genre']].map(([a, b], i) => '<div class="fade" style="--d:' + (.4 + i * .12).toFixed(2) + 's"><b>' + a + '</b><span>' + b + '</span></div>').join('') + '</div>' + stWallCtl(m) + '<div class="acts2 nocap fade" style="--d:1s"><button type="button" class="btn pri" data-act="stshare">Share this</button><button type="button" class="btn" data-act="stall">Save all slides</button><button type="button" class="btn" data-act="streplay">Replay</button></div>' + (m.skipped ? '<button type="button" class="sbulk nocap" data-act="stbulk">' + (ST.incl ? 'Hide' : 'Include') + ' ' + plural(m.skipped, 'bulk-logged watch', 'bulk-logged watches') + '</button>' : '') + '</div>' });
   return L;
 }
 const stBestSub = f => (f.rating ? '<span class="stars">' + stStars(f.rating) + '</span> ' : '') + (f.year || '');
@@ -7892,7 +7923,7 @@ async function stLoadFilms(fs) {
 async function stOpen(yr) {
   if (ST.open) return; yr = +yr || S.ui.year; ST.incl = false; ST.yr = yr; const m = stModel(yr, false);
   if (m.w < 3) { toast(m.skipped ? 'Those ' + yr + ' watches look bulk-logged. Log a few real ones first.' : 'Log at least 3 films in ' + yr + ' first'); return; }
-  ST.m = m; ST.slides = stSlides(m); ST.i = 0; ST.open = true; ST.paused = false; ST.top = 0; ST.tok++;
+  ST.wall = { fav: false, seed: 0, p: null }; ST.m = m; ST.slides = stSlides(m); ST.i = 0; ST.open = true; ST.paused = false; ST.top = 0; ST.tok++;
   const el = document.createElement('div'); el.id = 'st'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Your ' + m.yr + ' in film');
   const ic = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
   el.innerHTML = '<div class="st-bd"></div><div class="st-fr"><div class="st-sl"></div><div class="st-hd"><div class="st-pr">' + ST.slides.map(() => '<i><b></b></i>').join('') + '</div><div class="st-tp"><span class="st-bt">' +
@@ -7945,7 +7976,7 @@ function stTick(t) {
 }
 let stP = null;
 function stDown(e) {
-  if (e.target.closest('button,a')) return; stP = { x: e.clientX, y: e.clientY, moved: false, hold: setTimeout(() => { ST.holding = true; stRoot().classList.add('hold'); }, 230) };
+  if (e.target.closest('button,a,input,.wallc')) return; stP = { x: e.clientX, y: e.clientY, moved: false, hold: setTimeout(() => { ST.holding = true; stRoot().classList.add('hold'); }, 230) };
   try { ST.fr.setPointerCapture(e.pointerId); } catch (x) { /* not supported */ }
 }
 function stMove(e) {
@@ -7961,7 +7992,7 @@ function stUp(e) {
 function stNext() { if (ST.i < ST.slides.length - 1) stGo(ST.i + 1); }
 function stPrev() { if (ST.el > 1200 || ST.i === 0) stGo(ST.i); else stGo(ST.i - 1); }
 function stKey(e) {
-  if (!ST.open) return; const k = e.key;
+  if (!ST.open) return; const k = e.key; if (k !== 'Escape' && e.target && e.target.matches && e.target.matches('input')) return;
   if (k === 'Escape') { e.preventDefault(); e.stopPropagation(); stClose(); } else if (k === 'ArrowRight' || k === 'ArrowDown') { e.preventDefault(); stNext(); } else if (k === 'ArrowLeft' || k === 'ArrowUp') { e.preventDefault(); stPrev(); }
   else if (k === ' ') { e.preventDefault(); ACT.stpause(); }
 }
