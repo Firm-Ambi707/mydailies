@@ -2430,6 +2430,14 @@ html.rm #nm,html.rm #nm .nm-in>*{transition:none!important;transition-delay:0s!i
 .st-s .wallc .wr{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .st-s .wb{border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.09);color:#fff;border-radius:999px;padding:5px 11px;font:500 11px var(--f-u);cursor:pointer}
 .st-s .wb.on{background:#fff;color:#111;border-color:#fff}
+
+.ud-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 8px}.ud-top input[type=search]{flex:1 1 140px;min-width:0;height:34px;padding:0 12px;border:1px solid var(--line2);border-radius:999px;background:var(--bg);color:var(--ink);font:500 13px var(--f-u)}
+.ud-list{max-height:min(46vh,380px);overflow:auto;border:1px solid var(--line);border-radius:var(--r2);margin:6px 0 12px}
+.ud-r{display:flex;align-items:center;gap:10px;padding:7px 10px;border-bottom:1px solid var(--line);cursor:pointer;font:500 13px var(--f-u)}.ud-r:last-child{border-bottom:0}.ud-r:hover{background:var(--bg3)}
+.ud-r input{accent-color:var(--ac);width:17px;height:17px;flex:none;margin:0}.ud-r img{width:26px;height:39px;object-fit:cover;border-radius:3px;flex:none;background:var(--bg3)}
+.ud-r b{font-weight:600;display:block;line-height:1.25}.ud-r small{color:var(--ink3);font-size:11.5px}
+.ud-rng{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font:500 12.5px var(--f-u);color:var(--ink2);margin-bottom:14px}.ud-rng input{height:34px;padding:0 8px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);font:500 13px var(--f-u)}
+.ud-ban{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 18px;margin:0 0 18px;border:1px dashed var(--line2);border-radius:var(--r2);font:500 13.5px var(--f-u);color:var(--ink2)}.ud-ban b{color:var(--ink)}
 </style></head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -10606,6 +10614,42 @@ function nmClose() {
   setTimeout(nmShowQueued, 900);
 }
 setTimeout(() => { try { nmCheck(); } catch (e) { } }, 6000);
+
+/* ===== date the undated: pick films that have no diary date, give them random days ===== */
+const udPool = () => S.films.filter(f => !f.sample && !unrel(f) && !f.wish && !S.entries.some(e => String(e.fid) === String(f.id))).sort((a, b) => a.title.localeCompare(b.title));
+const UD = { sel: new Set(), q: '' };
+function udRows() {
+  const q = UD.q.trim().toLowerCase();
+  return udPool().filter(f => !q || f.title.toLowerCase().includes(q)).map(f => '<label class="ud-r"><input type="checkbox" data-uid="' + E(f.id) + '"' + (UD.sel.has(String(f.id)) ? ' checked' : '') + '><img src="' + E(img('thumb', f.poster)) + '" alt="" loading="lazy"><span><b>' + E(f.title) + '</b><small>' + (f.year || '') + (f.seen ? ' · marked as seen' : ' · in library') + '</small></span></label>').join('') || '<p class="note" style="padding:14px">Nothing here.</p>';
+}
+function udCount() { const b = document.getElementById('udGo'), n = UD.sel.size; if (b) { b.disabled = !n; b.textContent = n ? 'Give ' + plural(n, 'film') + ' random dates' : 'Select films first'; } }
+ACT.udopen = () => {
+  const pool = udPool(); if (!pool.length) { toast('Every film already has a date'); return; }
+  UD.sel = new Set(); UD.q = ''; const t = today(), y = new Date().getFullYear(), hi = t.slice(0, 4) === '2026' ? t : '2026-12-31';
+  openDlg('<h2 style="margin:0 0 4px">Date my undated films</h2><p class="note" style="margin:0">' + plural(pool.length, 'film') + ' with no diary date. Tick the ones you watched earlier, and each gets a random day.</p>' +
+    '<div class="ud-top"><input type="search" id="udQ" placeholder="Search…" aria-label="Search films"><button type="button" class="btn" data-act="udall">Select all</button><button type="button" class="btn" data-act="udnone">None</button></div>' +
+    '<div class="ud-list" id="udList">' + udRows() + '</div>' +
+    '<div class="ud-rng"><span>Pick days between</span><input type="date" id="udA" value="2026-01-01" aria-label="From"><span>and</span><input type="date" id="udB" value="' + hi + '" max="' + t + '" aria-label="To"></div>' +
+    '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="btn" data-act="closedlg">Cancel</button><button type="button" class="btn pri" id="udGo" data-act="udgo" disabled>Select films first</button></div>', { wide: true, label: 'Date my undated films' });
+};
+ACT.udall = () => { const q = UD.q.trim().toLowerCase(); udPool().filter(f => !q || f.title.toLowerCase().includes(q)).forEach(f => UD.sel.add(String(f.id))); document.querySelectorAll('#udList input').forEach(c => { c.checked = true; }); udCount(); };
+ACT.udnone = () => { UD.sel.clear(); document.querySelectorAll('#udList input').forEach(c => { c.checked = false; }); udCount(); };
+document.addEventListener('change', e => { const c = e.target; if (c && c.dataset && c.dataset.uid != null && c.closest('#udList')) { c.checked ? UD.sel.add(String(c.dataset.uid)) : UD.sel.delete(String(c.dataset.uid)); udCount(); } });
+document.addEventListener('input', e => { if (e.target && e.target.id === 'udQ') { UD.q = e.target.value; const l = document.getElementById('udList'); if (l) l.innerHTML = udRows(); } });
+ACT.udgo = () => {
+  const a = (document.getElementById('udA') || {}).value, b = (document.getElementById('udB') || {}).value, t = today();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(a) || !/^\d{4}-\d{2}-\d{2}$/.test(b) || a > b) { toast('Pick a valid range'); return; }
+  const hi = b > t ? t : b; if (a > hi) { toast('That range is in the future'); return; }
+  const days = []; for (let d = a; d <= hi; d = addDays(d, 1)) days.push(d); if (!days.length) return;
+  for (let i = days.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [days[i], days[j]] = [days[j], days[i]]; }
+  const ids = [...UD.sel], made = [], now = Date.now();
+  ids.forEach((id, k) => { const f = byId(id); if (!f) return; touch(f); const e = { id: uid() + k, fid: f.id, date: days[k % days.length], note: '', rewatch: false, ts: now + k }; S.entries.push(e); made.push(e.id); f.seen = true; f.wish = false; });
+  closeDlg(); commit(); toast('Dated ' + plural(made.length, 'film') + ' between ' + a + ' and ' + hi, { label: 'Undo', fn: () => { const set = new Set(made); S.entries = S.entries.filter(x => !set.has(x.id)); commit(); } });
+};
+{
+  const bd = PAGES.diary.render;
+  PAGES.diary.render = function () { const r = bd.apply(this, arguments), n = udPool().length; if (n) { const h = $('#view .pagehead'); if (h && !$('#view .ud-ban')) h.insertAdjacentHTML('afterend', '<div class="ud-ban"><span><b>' + plural(n, 'film') + '</b> in your library have no diary date.</span><button type="button" class="btn" data-act="udopen">Date them…</button></div>'); } return r; };
+}
 </script>
 </body>
 </html>
