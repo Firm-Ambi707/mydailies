@@ -2438,6 +2438,7 @@ html.rm #nm,html.rm #nm .nm-in>*{transition:none!important;transition-delay:0s!i
 .ud-r b{font-weight:600;display:block;line-height:1.25}.ud-r small{color:var(--ink3);font-size:11.5px}
 .ud-rng{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font:500 12.5px var(--f-u);color:var(--ink2);margin-bottom:14px}.ud-rng input{height:34px;padding:0 8px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);font:500 13px var(--f-u)}
 .ud-ban{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 18px;margin:0 0 18px;border:1px dashed var(--line2);border-radius:var(--r2);font:500 13.5px var(--f-u);color:var(--ink2)}.ud-ban b{color:var(--ink)}
+.lz{height:1px;width:100%;pointer-events:none}.pgrid+.lz,.tbl+.lz{margin-top:0}
 </style></head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -2543,7 +2544,8 @@ const LSK = 'dailies.v1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const E = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
+const _nmC = new Map();
+const norm = s => { const k = String(s || ''); let r = _nmC.get(k); if (r === undefined) { r = k.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim(); if (_nmC.size > 30000) _nmC.clear(); _nmC.set(k, r); } return r; };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
 const hash = s => { let h = 2166136261; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
@@ -2600,7 +2602,13 @@ addEventListener('pagehide', saveNow);
 const bump = () => { ver++; };
 
 /* ---------- selectors ---------- */
-const byId = id => S.films.find(f => String(f.id) === String(id));
+let _bi = null, _ba = null, _bn = -1;
+const byId = id => {
+  const k = String(id), A = S.films;
+  if (!_bi || _ba !== A || _bn !== A.length) { _bi = new Map(); for (let i = A.length - 1; i >= 0; i--) _bi.set(String(A[i].id), i); _ba = A; _bn = A.length; }
+  const i = _bi.get(k), f = i != null ? A[i] : undefined; if (f && String(f.id) === k) return f;
+  return A.find(x => String(x.id) === k);
+};
 function entryMap() { const m = new Map(); for (const e of S.entries) { const k = String(e.fid); if (!m.has(k)) m.set(k, []); m.get(k).push(e); } for (const a of m.values()) a.sort((x, y) => y.date.localeCompare(x.date) || y.ts - x.ts); return m; }
 const entriesOf = fid => S.entries.filter(e => String(e.fid) === String(fid)).sort((x, y) => y.date.localeCompare(x.date) || y.ts - x.ts);
 const lastWatch = fid => { const a = entriesOf(fid); return a.length ? a[0].date : ''; };
@@ -2985,7 +2993,7 @@ const dockWant = () => route === 'shelf' && innerWidth >= 1180 && S.films.length
 let _lastRt = '';
 function refresh(opt = {}) {
   document.body.dataset.route = route;
-  if (route !== _lastRt && !opt.noView) { _lastRt = route; const v = document.getElementById('view'); if (v) { v.classList.remove('pg-in'); void v.offsetWidth; v.classList.add('pg-in'); clearTimeout(refresh._t); refresh._t = setTimeout(() => v.classList.remove('pg-in'), 900); } }
+  if (route !== _lastRt && !opt.noView) { _lastRt = route; const v = document.getElementById('view'); if (v) { if (v.classList.contains('pg-in')) { v.classList.remove('pg-in'); void v.offsetWidth; } v.classList.add('pg-in'); clearTimeout(refresh._t); refresh._t = setTimeout(() => v.classList.remove('pg-in'), 900); } }
   document.body.classList.toggle('dock-on', dockWant());
   renderRail();
   const P = PAGES[route], sy = window.scrollY;
@@ -3262,13 +3270,14 @@ function packRows(items, W) {
   for (const it of items) { const w = it.w + it.gap; if (row.length && used + w > W) { rows.push(row); row = []; used = 0; } row.push(it); used += w; }
   if (row.length) rows.push(row); return rows;
 }
-function shelfRows(films, W, H) {
+function shelfRowsA(films, W, H) {
   const items = films.map(f => {
     if (f.fav && f.poster) { const h = Math.round(H * .93); return { f, face: true, w: Math.round(h * 2 / 3), h, gap: 11 }; }
     const d = dimsOf(f, H); return { f, face: false, w: d.w, h: d.h, gap: 3 };
   });
-  return packRows(items, W).map(r => '<div class="shr"><div class="books"' + (innerWidth < 1000 ? ' style="height:' + (Math.max(...r.map(it => it.h)) + 26) + 'px"' : '') + '>' + r.map(it => (it.face ? faceHTML(it.f, it) : spineHTML(it.f, it)).replace('<button type="button"', '<button type="button" draggable="true"')).join('') + '</div><div class="board"></div></div>').join('');
+  return packRows(items, W).map(r => '<div class="shr"><div class="books"' + (innerWidth < 1000 ? ' style="height:' + (Math.max(...r.map(it => it.h)) + 26) + 'px"' : '') + '>' + r.map(it => (it.face ? faceHTML(it.f, it) : spineHTML(it.f, it)).replace('<button type="button"', '<button type="button" draggable="true"')).join('') + '</div><div class="board"></div></div>');
 }
+const shelfRows = (films, W, H) => shelfRowsA(films, W, H).join('');
 function tileHTML(f) {
   const first = f.directors[0], meta = [f.year || '', first ? first.name : ''].filter(Boolean).join(' · ');
   const st = f.seen ? (f.rating ? '<span class="tp"><i>★</i>' + f.rating + '</span>' : '<span class="tp">Seen</span>') : (f.wish ? '<span class="tp w">Wishlist</span>' : '');
@@ -3277,24 +3286,52 @@ function tileHTML(f) {
     '<div class="tile-q"><button type="button" data-act="tg" data-k="seen" data-id="' + f.id + '" class="' + (f.seen ? 'on' : '') + '">Seen</button><button type="button" data-act="tg" data-k="wish" data-id="' + f.id + '" class="' + (f.wish ? 'on' : '') + '">Wishlist</button></div>' +
     '<div class="tile-in"><b>' + E(f.title) + '</b><span>' + E(meta) + '</span></div></div>';
 }
-function listHTML(films) {
-  const th = (k, l, cls = '') => '<th class="' + cls + (S.ui.sort === k ? ' on' : '') + '"><button type="button" data-act="sortby" data-k="' + k + '">' + l + (S.ui.sort === k ? (S.ui.rev ? ' ↑' : ' ↓') : '') + '</button></th>';
-  return '<table class="tbl"><thead><tr><th></th>' + th('title', 'Film') + th('year', 'Year', 'num') + th('runtime', 'Length', 'num hm') + '<th class="hm">Genres</th>' + th('crowd', 'TMDB', 'num hm') + th('rating', 'You', 'num') + '<th>Status</th></tr></thead><tbody>' +
-    films.map(f => '<tr class="r" tabindex="0" data-f="' + f.id + '" data-act="film" data-id="' + f.id + '" style="' + palStyle(f) + '"><td>' + (f.poster ? '<img class="po" src="' + img('thumb', f.poster) + '" alt="" loading="lazy">' : '<div class="po"></div>') + '</td>' +
+function listRowsA(films) {
+  return films.map(f => '<tr class="r" tabindex="0" data-f="' + f.id + '" data-act="film" data-id="' + f.id + '" style="' + palStyle(f) + '"><td>' + (f.poster ? '<img class="po" src="' + img('thumb', f.poster) + '" alt="" loading="lazy">' : '<div class="po"></div>') + '</td>' +
       '<td><div class="ti">' + E(f.title) + '<small>' + E(directorNames(f) || 'Director unknown') + '</small></div></td><td class="num">' + (f.year || '') + '</td><td class="num hm">' + fmtRt(f.runtime) + '</td><td class="hm">' + E(f.genres.slice(0, 3).join(', ')) + '</td>' +
-      '<td class="num hm">' + (f.vote ? f.vote.toFixed(1) : '') + '</td><td class="num">' + (f.seen && f.rating ? stars(f.rating, { sm: true }) : '') + '</td><td><span class="st' + (f.seen ? ' seen' : '') + '">' + (f.seen ? 'Seen' : f.wish ? 'Wishlist' : 'On shelf') + '</span></td></tr>').join('') + '</tbody></table>';
+      '<td class="num hm">' + (f.vote ? f.vote.toFixed(1) : '') + '</td><td class="num">' + (f.seen && f.rating ? stars(f.rating, { sm: true }) : '') + '</td><td><span class="st' + (f.seen ? ' seen' : '') + '">' + (f.seen ? 'Seen' : f.wish ? 'Wishlist' : 'On shelf') + '</span></td></tr>');
+}
+function listHTML(films, pre) {
+  const th = (k, l, cls = '') => '<th class="' + cls + (S.ui.sort === k ? ' on' : '') + '"><button type="button" data-act="sortby" data-k="' + k + '">' + l + (S.ui.sort === k ? (S.ui.rev ? ' ↑' : ' ↓') : '') + '</button></th>';
+  return '<table class="tbl"><thead><tr><th></th>' + th('title', 'Film') + th('year', 'Year', 'num') + th('runtime', 'Length', 'num hm') + '<th class="hm">Genres</th>' + th('crowd', 'TMDB', 'num hm') + th('rating', 'You', 'num') + '<th>Status</th></tr></thead><tbody>' + (pre != null ? pre : listRowsA(films).join('')) + '</tbody></table>';
+}
+/* long shelves are drawn in slices: the first screens at once, the rest as you scroll */
+const SHLZ = { items: [], keep: new Map(), sig: '', io: null };
+function lzPack(pieces, first, step, gi) {
+  const n = Math.max(first, SHLZ.keep.get(gi) || 0);
+  if (pieces.length <= n + Math.ceil(first * .4)) return { head: pieces.join(''), tail: '' };
+  const id = SHLZ.items.push({ p: pieces, i: n, step, gi }) - 1;
+  return { head: pieces.slice(0, n).join(''), tail: '<div class="lz" data-lz="' + id + '"></div>' };
+}
+function lzMore(el) {
+  const it = SHLZ.items[+el.dataset.lz]; if (!it) { el.remove(); return; }
+  const chunk = it.p.slice(it.i, it.i + it.step).join(''); it.i += it.step; SHLZ.keep.set(it.gi, Math.min(it.i, it.p.length));
+  const prev = el.previousElementSibling;
+  if (prev && (prev.classList.contains('pgrid') || prev.classList.contains('pgrid2'))) prev.insertAdjacentHTML('beforeend', chunk);
+  else if (prev && prev.tagName === 'TABLE') prev.tBodies[0].insertAdjacentHTML('beforeend', chunk);
+  else el.insertAdjacentHTML('beforebegin', chunk);
+  SHLZ.io.unobserve(el); if (it.i >= it.p.length) el.remove(); else SHLZ.io.observe(el);
+}
+function lzWatch(root) {
+  if (!SHLZ.io) SHLZ.io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.target.isConnected) lzMore(e.target); }), { rootMargin: '1000px 0px' });
+  SHLZ.io.disconnect(); root.querySelectorAll('.lz').forEach(e => SHLZ.io.observe(e));
 }
 function shelfBodyHTML() {
   const films = visibleFilms(), box = $('#shelfBody');
   if (!S.films.length) return '<div class="empty"><h3>Your shelf is empty</h3><p>Search for any film, director or actor and add what you love or want to see.</p><button class="btn pri" type="button" data-act="find">Find films</button> <button class="btn" type="button" data-act="settings">Import a list</button></div>';
   if (!films.length) return '<div class="empty"><h3>Nothing matches</h3><p>No film on your shelf fits those filters.</p><button class="btn" type="button" data-act="clearf">Clear filters</button></div>';
-  const groups = groupFilms(films), v = S.ui.view, H = shelfH(), W = Math.max(240, (box ? box.clientWidth : innerWidth - 300) - 28);
-  return groups.map(g => '<section class="grp"' + (g.label ? '' : ' style="margin-top:8px"') + '>' + (g.label ? '<h2>' + E(g.label) + '<small>' + plural(g.items.length, 'film') + '</small></h2>' : '') +
-    (v === 'spines' ? shelfRows(g.items, W, H) : v === 'posters' ? '<div class="pgrid">' + g.items.map(tileHTML).join('') + '</div>' : listHTML(g.items)) + '</section>').join('');
+  const groups = groupFilms(films), v = S.ui.view, H = shelfH(), W = Math.max(240, (box ? box.clientWidth : innerWidth - 300) - 28), u = S.ui;
+  const sig = [v, u.filter, u.list, u.sort, u.rev, u.group, u.genre, u.decade, u.director, u.rate, shelfQ].join('|'); if (sig !== SHLZ.sig) { SHLZ.sig = sig; SHLZ.keep.clear(); } SHLZ.items = [];
+  return groups.map((g, gi) => '<section class="grp"' + (g.label ? '' : ' style="margin-top:8px"') + '>' + (g.label ? '<h2>' + E(g.label) + '<small>' + plural(g.items.length, 'film') + '</small></h2>' : '') +
+    (() => {
+      if (v === 'spines') { const r = lzPack(shelfRowsA(g.items, W, H), 7, 6, gi); return r.head + r.tail; }
+      if (v === 'posters') { const r = lzPack(g.items.map(tileHTML), 72, 72, gi); return '<div class="pgrid">' + r.head + '</div>' + r.tail; }
+      const r = lzPack(listRowsA(g.items), 70, 80, gi); return listHTML(g.items, r.head) + r.tail;
+    })() + '</section>').join('');
 }
 function renderShelfBody() {
   const b = $('#shelfBody'); if (!b) return;
-  b.style.setProperty('--H', shelfH() + 'px'); b.innerHTML = shelfBodyHTML();
+  b.style.setProperty('--H', shelfH() + 'px'); b.innerHTML = shelfBodyHTML(); lzWatch(b);
   const n = visibleFilms().length, c = $('#shelfCount'); if (c) c.textContent = n === S.films.length ? '' : n + ' shown';
   if (S.ui.view === 'spines') ensurePals();
 }
@@ -4188,9 +4225,9 @@ PAGES.diary = {
       '<button type="button" class="btn pri" data-act="logw">Log a watch</button></div>' +
       '<section class="heat-box" aria-label="Year calendar">' + heatHTML(yr, byDate) + '<p class="legend" style="margin-top:12px">Each square is a day. Its colour is the film you watched, and two colours means two films.</p></section>' +
       '<div class="scores">' + sc(ents.length, 'watches') + sc(films.size, 'different films') + sc(re, 'rewatches') + sc(Math.round(mins / 60), 'hours in the dark') + '</div>' +
-      (ents.length ? [...mo].map(([k, a]) => '<section class="dm"><h2>' + E(fmtDate(k + '-01', 'month')) + '<small>' + plural(a.length, 'watch', 'watches') + '</small></h2>' + a.map(row).join('') + '</section>').join('') :
+      (ents.length ? (() => { const sg = 'dy|' + yr; if (SHLZ.sig !== sg) { SHLZ.sig = sg; SHLZ.keep.clear(); } SHLZ.items = []; const r = lzPack([...mo].map(([k, a]) => '<section class="dm"><h2>' + E(fmtDate(k + '-01', 'month')) + '<small>' + plural(a.length, 'watch', 'watches') + '</small></h2>' + a.map(row).join('') + '</section>'), 2, 3, 0); return r.head + r.tail; })() :
         '<div class="empty"><h3>Nothing logged in ' + yr + '</h3><p>Log what you watch and this calendar fills with the colours of your year.</p><button class="btn pri" type="button" data-act="logw">Log a watch</button></div>');
-    heatFocus(yr, byDate);
+    heatFocus(yr, byDate); lzWatch($('#view'));
   }
 };
 /* on narrow screens the year calendar scrolls; start it at the latest activity, not January */
@@ -4204,7 +4241,9 @@ function heatFocus(yr, byDate) {
 }
 ACT.dyear = a => { S.ui.year = clamp(S.ui.year + +a.dataset.v, 1900, new Date().getFullYear()); upd(); };
 ACT.dday = a => {
-  const el = $('.de[data-d="' + a.dataset.d + '"]'); if (!el) return;
+  let el = $('.de[data-d="' + a.dataset.d + '"]');
+  for (let g = 0; !el && g < 30; g++) { const z = $('#view .lz'); if (!z) break; lzMore(z); el = $('.de[data-d="' + a.dataset.d + '"]'); }
+  if (!el) return;
   el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
   el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
 };
@@ -4311,20 +4350,22 @@ PAGES.people = {
       '<div class="fb-q pp-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input class="inp" type="search" data-ctl="pq" placeholder="Search people" aria-label="Search people" value="' + E(S.ui.pq || '') + '"></div>' +
       '<label class="fb-grp psw"><span>Sort by</span><select class="sel" data-ctl="psort" aria-label="Sort people">' + PSORTS.map(([k, l]) => '<option value="' + k + '"' + (sort === k ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></label></div>' +
       (a.length ? '<p class="note" style="margin-bottom:14px">Showing ' + ((page - 1) * PER + 1) + '–' + Math.min(page * PER, a.length) + ' of ' + plural(a.length, PKS[kind]) + (pages > 1 ? ', page ' + page + ' of ' + pages : '') + '.</p>' +
-        '<div class="pgrid2">' + slice.map(p => pcard(p, kind)).join('') + '</div>' + pagerHTML(a.length, PER, page) :
+        (() => { const sg = 'pp|' + [kind, page, q, sort, all].join('|'); if (SHLZ.sig !== sg) { SHLZ.sig = sg; SHLZ.keep.clear(); } SHLZ.items = []; const r = lzPack(slice.map(p => pcard(p, kind)), 24, 24, 0); return '<div class="pgrid2">' + r.head + '</div>' + r.tail; })() + pagerHTML(a.length, PER, page) :
         '<div class="empty"><h3>' + (q ? 'No match' : total ? 'Nobody repeats yet' : 'No ' + kind + ' yet') + '</h3><p>' + (q ? 'Nobody called “' + E(S.ui.pq) + '” in your ' + kind + '.' : total ? 'Add more films and the people who appear more than once will gather here.' : 'Add films to your shelf and their ' + kind + ' will show up here.') + '</p>' + (q ? '<button class="btn" type="button" data-act="ppqx">Clear search</button>' : total ? '<button class="btn" type="button" data-act="ppall">Include everyone</button>' : '<button class="btn pri" type="button" data-act="find">Find films</button>') + '</div>');
   },
-  after() { if (S.ui.pp === 'directors') prefetchPeople(); }
+  after() { lzWatch($('#view')); if (S.ui.pp === 'directors') prefetchPeople(); }
 };
 const ppF = new Set();
 async function prefetchPeople() {
   const todo = peopleAgg('directors').sort((x, y) => y.films.length - x.films.length).slice(0, 10).filter(p => !S.cache.people[p.id] && !ppF.has(p.id));
-  for (const p of todo) {
-    ppF.add(p.id);
-    try { const d = await tmdb('/person/' + p.id, { append_to_response: PERSON_APPEND }); S.cache.people[p.id] = normPerson(d); save(); if (route === 'people' && !PS.open) refresh({ noPanel: true }); }
-    catch (e) { if (e.code === 'NO_KEY' || e.status === 401 || e instanceof TypeError) return; }
-    await new Promise(r => setTimeout(r, 120));
-  }
+  if (!todo.length) return; todo.forEach(p => ppF.add(p.id)); let ch = false;
+  await Promise.all(todo.map(async (p, i) => {
+    await new Promise(r => setTimeout(r, i * 90));
+    try { const d = await tmdb('/person/' + p.id, { append_to_response: PERSON_APPEND }); S.cache.people[p.id] = normPerson(d); ch = true; }
+    catch (e) { /* offline or no key: leave it */ }
+  }));
+  /* one redraw for the whole batch, and never while you are typing */
+  if (ch) { save(); const ae = document.activeElement; if (route === 'people' && !PS.open && !(ae && ae.matches && ae.matches('input,select,textarea'))) refresh({ noPanel: true }); }
 }
 ACT.ppk = a => { S.ui.pp = a.dataset.v; S.ui.ppage = 1; upd(); };
 ACT.pwriter = a => {
@@ -8800,10 +8841,11 @@ TN_WIDE.addEventListener('change', () => { if (route === 'tonight') refresh({ no
 /* ===== Nav: gliding indicator ===== */
 (function () {
   const nav = $('#nav'); if (!nav) return; const ink = document.createElement('i'); ink.className = 'nav-ink nz'; nav.appendChild(ink);
-  const place = () => { const a = nav.querySelector('a.on'); if (!a || !a.offsetWidth) { ink.style.width = '0'; return; } ink.style.width = (a.offsetWidth - 26) + 'px'; ink.style.transform = 'translateX(' + (a.offsetLeft + 13) + 'px)'; };
+  let _pk = '';
+  const place = force => { const a = nav.querySelector('a.on'), key = (a ? a.dataset.r : '') + '|' + innerWidth; if (!force && key === _pk && a) return; _pk = key; if (!a || !a.offsetWidth) { ink.style.width = '0'; _pk = ''; return; } ink.style.width = (a.offsetWidth - 26) + 'px'; ink.style.transform = 'translateX(' + (a.offsetLeft + 13) + 'px)'; };
   let _pq = 0; const rr = renderRail; renderRail = function () { rr.apply(this, arguments); if (!_pq) _pq = requestAnimationFrame(() => { _pq = 0; place(); requestAnimationFrame(() => ink.classList.remove('nz')); }); };
-  addEventListener('resize', () => { ink.classList.add('nz'); place(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { ink.classList.add('nz'); place(); });
+  addEventListener('resize', () => { ink.classList.add('nz'); place(true); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { ink.classList.add('nz'); place(true); });
   place();
 })();
 
