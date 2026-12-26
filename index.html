@@ -2442,22 +2442,37 @@ html.rm #nm,html.rm #nm .nm-in>*{transition:none!important;transition-delay:0s!i
 .lz{height:1px;width:100%;pointer-events:none}.pgrid+.lz,.tbl+.lz{margin-top:0}
 
 html.locked body>*:not(#lockscr){visibility:hidden!important}
-#lockscr{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--ink);overflow:auto}
+#lockscr{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:24px;color:var(--ink);overflow:auto;background:radial-gradient(70% 55% at 50% 36%,color-mix(in srgb,var(--ac) 10%,transparent),transparent 72%),radial-gradient(120% 90% at 50% 120%,rgba(0,0,0,.28),transparent 60%),var(--bg)}
 html.locked #lockscr{display:flex;visibility:visible}
-.lk-b{width:min(320px,100%);text-align:center}
-.lk-k{margin:0 0 16px;font:700 11.5px var(--f-u);letter-spacing:.22em;text-transform:uppercase;color:var(--ink3)}
-.lk-b h2{margin:0;font:600 22px/1.2 var(--f-u);color:var(--ink)}
-.lk-d{display:flex;gap:14px;justify-content:center;margin:24px 0 10px;min-height:14px}.lk-d i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--ink3);transition:background .12s,border-color .12s}.lk-d i.on{background:var(--ac);border-color:var(--ac)}
-.lk-m{min-height:20px;margin:6px 0 14px;font:500 13px/1.45 var(--f-u);color:var(--ink2)}.lk-m.bad{color:#ff7b7b}
-.lk-pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center;margin:6px 0 16px}
-.lk-pad button{height:72px;border-radius:50%;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);font:500 24px var(--f-u);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .1s,transform .1s}
-.lk-pad button:active{background:var(--bg3);transform:scale(.94)}.lk-pad button.sm{font-size:13px;border-color:transparent;background:transparent;color:var(--ink3)}
-.lk-f{border:0;background:none;color:var(--ink3);font:500 13px var(--f-u);cursor:pointer;text-decoration:underline;padding:8px}
-.lk-in{width:100%;text-align:center;letter-spacing:.12em;font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase}
-.lk-row{display:flex;gap:10px;justify-content:center}
+#lockscr.lk-out{opacity:0;transition:opacity .3s ease;pointer-events:none}
+.lk-b{width:min(330px,100%);text-align:center;margin:auto;animation:lkIn .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes lkIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.lk-logo{width:46px;height:46px;object-fit:contain;display:block;margin:0 auto 22px;opacity:.92}
+.lk-k{margin:0 0 8px;font:600 10.5px var(--f-u);letter-spacing:.3em;text-transform:uppercase;color:var(--ink3)}
+.lk-h{margin:0;font:italic 400 31px/1.15 var(--f-p);letter-spacing:-.005em;color:var(--ink)}
+.lk-s{margin:8px 0 0;font:500 13px/1.5 var(--f-u);color:var(--ink3)}
+.lk-d{display:flex;gap:16px;justify-content:center;margin:30px 0 8px;min-height:12px}
+.lk-d i{width:11px;height:11px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 38%,transparent);transition:background .14s,border-color .14s,box-shadow .14s,transform .14s}
+.lk-d i.on{background:var(--ac);border-color:var(--ac);box-shadow:0 0 14px color-mix(in srgb,var(--ac) 70%,transparent);transform:scale(1.08)}
+.lk-m{min-height:20px;margin:6px 0 16px;font:500 13px/1.5 var(--f-u);color:var(--ink2)}.lk-m.bad{color:#ff8d8d}
+.lk-pad{display:grid;grid-template-columns:repeat(3,70px);gap:14px 18px;justify-content:center;margin:4px 0 18px}
+.lk-pad button{height:70px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 13%,transparent);background:transparent;color:var(--ink);font:300 27px var(--f-u);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s,transform .1s}
+.lk-pad button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);border-color:color-mix(in srgb,var(--ink) 26%,transparent)}
+.lk-pad button:active{background:color-mix(in srgb,var(--ac) 22%,transparent);border-color:var(--ac);transform:scale(.94)}
+.lk-pad button.sm{border-color:transparent;font-size:17px;color:var(--ink3)}.lk-pad button.sm:hover{background:none;color:var(--ink)}
+.lk-f{border:0;background:none;color:var(--ink3);font:500 12.5px var(--f-u);letter-spacing:.02em;cursor:pointer;padding:8px 10px;border-radius:8px}.lk-f:hover{color:var(--ink)}
+.lk-foot{margin:18px 0 0;font:500 11px var(--f-u);letter-spacing:.08em;color:color-mix(in srgb,var(--ink3) 80%,transparent)}
+.lk-opts{display:flex;flex-direction:column;gap:10px;margin:22px 0 10px}
+.lk-opts button{padding:14px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:transparent;color:var(--ink);font:500 14px var(--f-u);cursor:pointer;text-align:left;transition:background .12s,border-color .12s}
+.lk-opts button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);border-color:var(--ac)}.lk-opts small{display:block;margin-top:3px;font:400 12px var(--f-u);color:var(--ink3)}
+.lk-q{text-align:left;margin:0 0 14px}.lk-q label{display:block;margin:0 0 6px;font:500 13px/1.4 var(--f-p);font-style:italic;color:var(--ink2)}
+.lk-q .inp,.lk-in{width:100%}.lk-in{text-align:center;letter-spacing:.12em;font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase}
+.lk-row{display:flex;gap:10px;justify-content:center;margin-top:6px}
 .lk-sh{animation:lkSh .38s}@keyframes lkSh{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
 .lk-code{display:block;margin:14px 0;padding:14px;border:1px dashed var(--line2);border-radius:var(--r2);font:600 22px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-align:center;color:var(--ink);user-select:all}
-@media (prefers-reduced-motion:reduce){.lk-sh{animation:none}}
+.lk-sec{margin:16px 0 6px;padding-top:14px;border-top:1px solid var(--line);font:600 13px var(--f-u);color:var(--ink)}.lk-sec+.note{margin:0 0 10px}
+.lk-qd .field{margin-bottom:8px}.lk-qd select.sel{width:100%}
+@media (prefers-reduced-motion:reduce){.lk-sh,.lk-b{animation:none}}
 </style></head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -10715,6 +10730,7 @@ ACT.udgo = () => {
 
 /* ===== App lock: a PIN asked on open (a privacy screen, not encryption) ===== */
 const LKK = 'dailies.lock', LK = { buf: '', busy: false, rec: false, tm: 0, away: 0 };
+const LKQ = ['What was the first film you ever saw in a cinema?', 'Which film do you secretly love but rarely admit to?', 'What was your childhood nickname?', 'What was the name of your first school?', 'Which street did you grow up on?', 'What is the first song you remember loving?', 'Who was your best friend as a child?', 'What was your favourite toy when you were small?', 'What food did you refuse to eat as a child?', 'What did you want to be when you grew up?', 'What smell takes you straight back to childhood?', 'Where would you travel first, if you could go anywhere?'];
 const lkCfg = () => { try { return JSON.parse(localStorage.getItem(LKK) || 'null'); } catch (e) { return null; } };
 const lkStore = c => { try { c ? localStorage.setItem(LKK, JSON.stringify(c)) : localStorage.removeItem(LKK); } catch (e) { /* private mode */ } };
 const lkHex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
@@ -10727,55 +10743,93 @@ async function lkHash(txt, salt, m) {
   return { m: 'f', h: (a >>> 0).toString(16) + (b >>> 0).toString(16) };
 }
 const lkRand = n => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = new Uint8Array(n); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(r) : r.forEach((_, i) => { r[i] = Math.random() * 256; }); return [...r].map(x => A[x % A.length]).join(''); };
+const lkNorm = t => String(t || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{M}\p{N}]+/gu, '');
 const lkPinOK = async (c, pin) => (await lkHash(pin, c.s, c.m)).h === c.h;
 const lkRecOK = async (c, code) => (await lkHash(code.toUpperCase().replace(/[^A-Z0-9]/g, ''), c.s + 'r', c.m)).h === c.r;
+const lkQOK = async (c, ans) => { for (let i = 0; i < c.q.length; i++) if ((await lkHash(lkNorm(ans[i]), c.s + 'q' + i, c.m)).h !== c.q[i].h) return false; return true; };
 function lkEl() { let el = document.getElementById('lockscr'); if (!el) { el = document.createElement('div'); el.id = 'lockscr'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Dailies is locked'); document.body.appendChild(el); } return el; }
 const lkLeft = c => Math.max(0, Math.ceil(((c && c.u) - Date.now()) / 1000));
 function lkMsg(t, bad) { const m = document.getElementById('lkM'); if (m) { m.textContent = t || ''; m.classList.toggle('bad', !!bad); } }
-function lkDots() { const c = lkCfg(); document.querySelectorAll('#lkD i').forEach((d, i) => d.classList.toggle('on', i < LK.buf.length)); }
+function lkDots() { document.querySelectorAll('#lkD i').forEach((d, i) => d.classList.toggle('on', i < LK.buf.length)); }
+function lkShake() { const b = document.querySelector('#lockscr .lk-b'); if (b) { b.style.animation = 'none'; b.classList.remove('lk-sh'); void b.offsetWidth; b.classList.add('lk-sh'); } }
 function lkTick() {
   clearInterval(LK.tm); const c = lkCfg(); if (!c || !lkLeft(c)) return;
   const f = () => { const l = lkLeft(lkCfg()); if (!l) { clearInterval(LK.tm); lkMsg(''); } else lkMsg('Too many tries. Wait ' + l + 's.', true); }; f(); LK.tm = setInterval(f, 1000);
 }
+function lkFail(c) { c.f = (c.f || 0) + 1; if (c.f % 5 === 0) c.u = Date.now() + Math.min(900, 30 * Math.pow(2, c.f / 5 - 1)) * 1000; lkStore(c); }
+const lkHello = () => { const h = new Date().getHours(); return h >= 5 && h < 12 ? 'Good morning' : h >= 12 && h < 17 ? 'Good afternoon' : h >= 17 && h < 22 ? 'Good evening' : 'Welcome back'; };
+const lkLogo = () => { const i = document.querySelector('.brand .logo'); return i && i.src ? '<img class="lk-logo" alt="" src="' + i.src + '">' : ''; };
 function lkDraw() {
-  const c = lkCfg(), el = lkEl(); if (!c) return; clearInterval(LK.tm);
-  if (LK.rec) {
-    el.innerHTML = '<div class="lk-b"><p class="lk-k">Dailies</p><h2>Recovery code</h2><p class="lk-m">Type the code you saved when you set your PIN. It turns the lock off.</p><input class="inp lk-in" id="lkR" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="16" aria-label="Recovery code"><p class="lk-m" id="lkM" role="alert"></p><div class="lk-row"><button type="button" class="btn" data-k="back">Back</button><button type="button" class="btn pri" data-k="rec">Turn lock off</button></div></div>';
-    setTimeout(() => { const i = document.getElementById('lkR'); if (i) i.focus(); }, 30); return;
+  const c = lkCfg(), el = lkEl(); if (!c) return; clearInterval(LK.tm); el.classList.remove('lk-out'); const m = LK.rec;
+  const wrap = h => { el.innerHTML = '<div class="lk-b">' + lkLogo() + h + '</div>'; };
+  if (m === 'menu') {
+    wrap('<p class="lk-k">Dailies</p><h2 class="lk-h">Reset your PIN</h2><p class="lk-s">Prove it is you, then choose a new one.</p><div class="lk-opts">' +
+      (c.q && c.q.length ? '<button type="button" data-k="mq">Answer my security questions<small>The ones you chose when you set the PIN</small></button>' : '') +
+      '<button type="button" data-k="mc">Use my recovery code<small>The 12-character code you saved</small></button></div><button type="button" class="lk-f" data-k="back">Back</button>');
+  } else if (m === 'q') {
+    wrap('<p class="lk-k">Dailies</p><h2 class="lk-h">Security questions</h2><p class="lk-s">Answers are not case sensitive.</p><div style="margin-top:20px">' +
+      c.q.map((q, i) => '<div class="lk-q"><label for="lkQ' + i + '">' + E(q.t) + '</label><input class="inp" id="lkQ' + i + '" autocomplete="off" spellcheck="false"></div>').join('') + '</div><p class="lk-m" id="lkM" role="alert"></p><div class="lk-row"><button type="button" class="btn" data-k="menu">Back</button><button type="button" class="btn pri" data-k="go">Continue</button></div>');
+    setTimeout(() => { const i = document.getElementById('lkQ0'); if (i) i.focus(); }, 40); lkTick();
+  } else if (m === 'code') {
+    wrap('<p class="lk-k">Dailies</p><h2 class="lk-h">Recovery code</h2><p class="lk-s">Type the code you saved when you set your PIN.</p><div style="margin-top:22px"><input class="inp lk-in" id="lkR" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="16" aria-label="Recovery code"></div><p class="lk-m" id="lkM" role="alert"></p><div class="lk-row"><button type="button" class="btn" data-k="menu">Back</button><button type="button" class="btn pri" data-k="go">Continue</button></div>');
+    setTimeout(() => { const i = document.getElementById('lkR'); if (i) i.focus(); }, 40); lkTick();
+  } else if (m === 'new') {
+    wrap('<p class="lk-k">Dailies</p><h2 class="lk-h">Choose a new PIN</h2><p class="lk-s">4 to 8 digits.</p><div style="margin-top:22px;display:flex;flex-direction:column;gap:10px"><input class="inp lk-in" id="lkP1" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="New PIN" aria-label="New PIN" style="text-transform:none"><input class="inp lk-in" id="lkP2" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Repeat" aria-label="Repeat new PIN" style="text-transform:none"></div><p class="lk-m" id="lkM" role="alert"></p><div class="lk-row"><button type="button" class="btn pri" data-k="go">Save and open</button></div><button type="button" class="lk-f" data-k="off" style="margin-top:8px">Turn the lock off instead</button>');
+    setTimeout(() => { const i = document.getElementById('lkP1'); if (i) i.focus(); }, 40);
+  } else {
+    wrap('<p class="lk-k">Dailies</p><h2 class="lk-h">' + lkHello() + '</h2><p class="lk-s">Enter your PIN to continue</p><div class="lk-d" id="lkD" aria-hidden="true">' + '<i></i>'.repeat(c.n || 4) + '</div><p class="lk-m" id="lkM" role="alert"></p>' +
+      '<div class="lk-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => '<button type="button" data-k="' + n + '" aria-label="' + n + '">' + n + '</button>').join('') + '<span></span><button type="button" data-k="0" aria-label="0">0</button><button type="button" class="sm" data-k="del" aria-label="Delete">⌫</button></div>' +
+      '<button type="button" class="lk-f" data-k="forgot">Forgot your PIN?</button><p class="lk-foot">Locked · Shift L</p>');
+    lkDots(); lkTick();
   }
-  el.innerHTML = '<div class="lk-b"><p class="lk-k">Dailies</p><h2>Enter your PIN</h2><div class="lk-d" id="lkD" aria-hidden="true">' + '<i></i>'.repeat(c.n || 4) + '</div><p class="lk-m" id="lkM" role="alert"></p>' +
-    '<div class="lk-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => '<button type="button" data-k="' + n + '" aria-label="' + n + '">' + n + '</button>').join('') + '<span></span><button type="button" data-k="0" aria-label="0">0</button><button type="button" class="sm" data-k="del" aria-label="Delete">⌫</button></div>' +
-    '<button type="button" class="lk-f" data-k="forgot">Forgot PIN?</button></div>';
-  lkDots(); lkTick();
 }
 async function lkKey(d) {
-  const c = lkCfg(); if (!c || LK.busy || lkLeft(c) || LK.buf.length >= (c.n || 4)) return;
+  const c = lkCfg(); if (!c || LK.busy || LK.rec || lkLeft(c) || LK.buf.length >= (c.n || 4)) return;
   LK.buf += d; lkDots(); if (LK.buf.length < (c.n || 4)) return;
   LK.busy = true; const ok = await lkPinOK(c, LK.buf); LK.busy = false;
   if (ok) { c.f = 0; c.u = 0; lkStore(c); lkOpen(); return; }
-  c.f = (c.f || 0) + 1; if (c.f % 5 === 0) c.u = Date.now() + Math.min(900, 30 * Math.pow(2, c.f / 5 - 1)) * 1000; lkStore(c);
-  LK.buf = ''; const b = document.querySelector('#lockscr .lk-b'); if (b) { b.classList.remove('lk-sh'); void b.offsetWidth; b.classList.add('lk-sh'); } lkDots();
-  if (lkLeft(c)) lkTick(); else lkMsg('Wrong PIN.', true);
+  lkFail(c); LK.buf = ''; lkShake(); lkDots();
+  if (lkLeft(c)) lkTick(); else lkMsg('That is not the right PIN.', true);
 }
-function lkOpen() { clearInterval(LK.tm); LK.buf = ''; LK.rec = false; document.documentElement.classList.remove('locked'); const el = document.getElementById('lockscr'); if (el) el.innerHTML = ''; }
+function lkOpen() {
+  clearInterval(LK.tm); LK.buf = ''; LK.rec = false; const el = document.getElementById('lockscr'), h = document.documentElement;
+  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) { el.classList.add('lk-out'); setTimeout(() => { h.classList.remove('locked'); el.innerHTML = ''; el.classList.remove('lk-out'); }, 300); }
+  else { h.classList.remove('locked'); if (el) el.innerHTML = ''; }
+}
 function lkLock() {
   if (!lkCfg()) return false; try { if (typeof ST !== 'undefined' && ST.open) stClose(); } catch (e) { }
   LK.buf = ''; LK.rec = false; document.documentElement.classList.add('locked'); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); lkDraw(); return true;
 }
+async function lkGo() {
+  const c = lkCfg(), m = LK.rec; if (!c || LK.busy) return; const v = id => (document.getElementById(id) || {}).value || '';
+  if (m === 'q' || m === 'code') {
+    if (lkLeft(c)) return lkTick();
+    LK.busy = true; const ok = m === 'q' ? await lkQOK(c, c.q.map((_, i) => v('lkQ' + i))) : await lkRecOK(c, v('lkR')); LK.busy = false;
+    if (ok) { c.f = 0; c.u = 0; lkStore(c); LK.rec = 'new'; lkDraw(); return; }
+    lkFail(c); lkShake(); if (lkLeft(c)) lkTick(); else lkMsg(m === 'q' ? 'Those answers do not match.' : 'That code does not match.', true);
+  } else if (m === 'new') {
+    const p = v('lkP1'); if (!/^\d{4,8}$/.test(p)) return lkMsg('Use 4 to 8 digits.', true); if (p !== v('lkP2')) return lkMsg('The two PINs do not match.', true);
+    LK.busy = true; c.h = (await lkHash(p, c.s, c.m)).h; LK.busy = false; c.n = p.length; c.f = 0; c.u = 0; lkStore(c); toast('New PIN set'); lkOpen();
+  }
+}
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('#lockscr [data-k]'); if (!b) return; const k = b.dataset.k;
   if (k === 'del') { LK.buf = LK.buf.slice(0, -1); lkDots(); }
-  else if (k === 'forgot') { LK.rec = true; lkDraw(); }
+  else if (k === 'forgot') { LK.rec = 'menu'; lkDraw(); }
   else if (k === 'back') { LK.rec = false; lkDraw(); }
-  else if (k === 'rec') (async () => { const c = lkCfg(), v = (document.getElementById('lkR') || {}).value || ''; if (!c) return; if (await lkRecOK(c, v)) { lkStore(null); lkOpen(); toast('Lock turned off. Set a new PIN in Settings, Data.', { ms: 6000 }); } else { lkMsg('That code does not match.', true); } })();
+  else if (k === 'menu') { LK.rec = 'menu'; lkDraw(); }
+  else if (k === 'mq') { LK.rec = 'q'; lkDraw(); }
+  else if (k === 'mc') { LK.rec = 'code'; lkDraw(); }
+  else if (k === 'go') lkGo();
+  else if (k === 'off') { lkStore(null); lkOpen(); toast('Lock turned off. Set a new PIN in Settings, Data.', { ms: 6000 }); }
   else if (/^\d$/.test(k)) lkKey(k);
 });
 window.addEventListener('keydown', e => {
   const h = document.documentElement;
   if (h.classList.contains('locked')) {
-    const rec = e.target && e.target.id === 'lkR';
-    if (!rec) { if (!LK.rec && /^\d$/.test(e.key)) lkKey(e.key); else if (!LK.rec && e.key === 'Backspace') { LK.buf = LK.buf.slice(0, -1); lkDots(); } e.preventDefault(); }
-    else if (e.key === 'Enter') { e.preventDefault(); const b = document.querySelector('#lockscr [data-k=rec]'); if (b) b.click(); }
+    const inp = e.target && e.target.matches && e.target.matches('#lockscr input');
+    if (!inp) { if (!LK.rec && /^\d$/.test(e.key)) lkKey(e.key); else if (!LK.rec && e.key === 'Backspace') { LK.buf = LK.buf.slice(0, -1); lkDots(); } if (e.key !== 'Tab') e.preventDefault(); }
+    else if (e.key === 'Enter') { e.preventDefault(); lkGo(); }
     e.stopImmediatePropagation(); return;
   }
   if (e.key === 'L' && e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && S.set.keys !== false && !(e.target.matches && e.target.matches('input,textarea,select,[contenteditable]')) && lkCfg()) { e.preventDefault(); lkLock(); }
@@ -10787,27 +10841,46 @@ document.addEventListener('visibilitychange', () => {
 });
 function lkRows(row, so, s) {
   const c = lkCfg();
-  return row('App lock', c ? 'A PIN is asked whenever Dailies opens. It keeps casual eyes out. Your data still sits in this browser, so it is a privacy screen, not encryption. Shift L locks it quickly.' : 'Ask for a PIN when Dailies opens. A privacy screen for a personal diary.',
+  return row('App lock', c ? 'A PIN is asked whenever Dailies opens' + (c.q && c.q.length ? ', with security questions if you forget it' : '') + '. It keeps casual eyes out. Your data still sits in this browser, so it is a privacy screen, not encryption. Shift L locks it quickly.' : 'Ask for a PIN when Dailies opens, with security questions only you can answer. A privacy screen for a personal diary.',
     c ? '<button type="button" class="btn sm" data-act="lknow">Lock now</button><button type="button" class="btn sm" data-act="lkset">Change PIN</button><button type="button" class="btn sm danger" data-act="lkoff">Turn off</button>' : '<button type="button" class="btn sm" data-act="lkset">Set a PIN</button>') +
     (c ? row('Ask again after', 'When you leave Dailies and come back.', so('lkMin', s.lkMin, [['0', 'At once'], ['1', '1 min'], ['5', '5 min'], ['30', '30 min'], ['never', 'Only on open']])) : '');
 }
 const lkBack = () => { stTab = 'data'; openSettings(); };
 const lkField = (id, lab) => '<div class="field" style="margin-bottom:10px"><label for="' + id + '">' + lab + '</label><input class="inp" id="' + id + '" type="password" inputmode="numeric" autocomplete="off" maxlength="8" pattern="[0-9]*"></div>';
+const lkQBox = i => '<div class="field"><label for="lkQ' + i + '">Question ' + (i + 1) + '</label><select class="sel lk-qs" id="lkQ' + i + '" data-i="' + i + '">' + LKQ.map((q, j) => '<option value="' + j + '"' + (j === i ? ' selected' : '') + '>' + E(q) + '</option>').join('') + '<option value="c">Write my own question…</option></select></div>' +
+  '<div class="field" id="lkQCw' + i + '" hidden><input class="inp" id="lkQC' + i + '" placeholder="Your question" autocomplete="off" maxlength="120"></div><div class="field"><input class="inp" id="lkQA' + i + '" placeholder="Your answer" autocomplete="off" spellcheck="false" aria-label="Answer to question ' + (i + 1) + '"></div>';
+document.addEventListener('change', e => {
+  const t = e.target; if (!t || !t.matches) return;
+  if (t.matches('.lk-qs')) { const w = document.getElementById('lkQCw' + t.dataset.i); if (w) { w.hidden = t.value !== 'c'; if (!w.hidden) w.querySelector('input').focus(); } }
+  if (t.id === 'lkKeep') { const b = document.getElementById('lkQD'); if (b) b.hidden = t.checked; }
+});
 ACT.lknow = () => { closeDlg(); lkLock(); };
 ACT.lkset = () => {
-  const c = lkCfg();
-  openDlg('<h2>' + (c ? 'Change PIN' : 'Set a PIN') + '</h2><p class="note" style="margin:0 0 12px">4 to 8 digits. You will get a recovery code to keep, in case you forget the PIN.</p>' + (c ? lkField('lkA', 'Current PIN') : '') + lkField('lkN', 'New PIN') + lkField('lkN2', 'Repeat new PIN') +
-    '<p class="note" id="lkE" role="alert" style="color:#ff7b7b;min-height:18px"></p><div class="acts"><button type="button" class="btn" data-act="closedlg">Cancel</button><button type="button" class="btn pri" data-act="lksave">Save PIN</button></div>', { label: c ? 'Change PIN' : 'Set a PIN' });
+  const c = lkCfg(), hasQ = !!(c && c.q && c.q.length);
+  openDlg('<h2>' + (c ? 'Change PIN' : 'Set a PIN') + '</h2><p class="note" style="margin:0 0 12px">4 to 8 digits.</p>' + (c ? lkField('lkA', 'Current PIN') : '') + lkField('lkN', 'New PIN') + lkField('lkN2', 'Repeat new PIN') +
+    '<div class="lk-sec">If you forget your PIN</div><p class="note">Pick two questions only you can answer. They let you set a new PIN later. Spelling has to match, capitals do not matter.</p>' +
+    (hasQ ? '<label class="st-sw-l" style="display:flex;gap:8px;align-items:center;margin:0 0 10px;font:500 13px var(--f-u)"><input type="checkbox" id="lkKeep" checked> Keep my current questions</label>' : '') +
+    '<div class="lk-qd" id="lkQD"' + (hasQ ? ' hidden' : '') + '>' + lkQBox(0) + lkQBox(1) + '</div>' +
+    '<p class="note" id="lkE" role="alert" style="color:#ff7b7b;min-height:18px"></p><div class="acts"><button type="button" class="btn" data-act="closedlg">Cancel</button><button type="button" class="btn pri" data-act="lksave">Save</button></div>', { label: c ? 'Change PIN' : 'Set a PIN' });
   setTimeout(() => { const i = document.querySelector('#lkA,#lkN'); if (i) i.focus(); }, 60);
 };
 ACT.lksave = async () => {
   const c = lkCfg(), g = id => (document.getElementById(id) || {}).value || '', err = t => { const e = document.getElementById('lkE'); if (e) e.textContent = t; };
   if (c && !(await lkPinOK(c, g('lkA')))) return err('The current PIN is not right.');
   const p = g('lkN'); if (!/^\d{4,8}$/.test(p)) return err('Use 4 to 8 digits.'); if (p !== g('lkN2')) return err('The two PINs do not match.');
-  const salt = lkRand(16), code = lkRand(12), h = await lkHash(p, salt), r = await lkHash(code, salt + 'r', h.m);
-  lkStore({ v: 1, s: salt, m: h.m, h: h.h, r: r.h, n: p.length, f: 0, u: 0 });
+  const keep = !!(c && c.q && c.q.length && document.getElementById('lkKeep') && document.getElementById('lkKeep').checked), raw = [];
+  if (!keep) {
+    for (let i = 0; i < 2; i++) {
+      const sel = g('lkQ' + i), t = (sel === 'c' ? g('lkQC' + i) : LKQ[+sel] || '').trim(), a = g('lkQA' + i);
+      if (t.length < 6) return err('Write question ' + (i + 1) + ' out in full.'); if (lkNorm(a).length < 2) return err('Give an answer for question ' + (i + 1) + '.'); raw.push({ t, a });
+    }
+    if (raw[0].t.toLowerCase() === raw[1].t.toLowerCase()) return err('Pick two different questions.');
+  }
+  const salt = c ? c.s : lkRand(16), code = lkRand(12), h = await lkHash(p, salt, c && c.m), r = await lkHash(code, salt + 'r', h.m);
+  const q = keep ? c.q : await Promise.all(raw.map(async (x, i) => ({ t: x.t, h: (await lkHash(lkNorm(x.a), salt + 'q' + i, h.m)).h })));
+  lkStore({ v: 2, s: salt, m: h.m, h: h.h, r: r.h, q, n: p.length, f: 0, u: 0 });
   const pretty = code.replace(/(.{4})(?=.)/g, '$1-');
-  openDlg('<h2>Keep this recovery code</h2><p class="note" style="margin:0">If you forget your PIN, this code turns the lock off. It is shown only once, so write it down or copy it somewhere safe.</p><code class="lk-code" id="lkC">' + pretty + '</code>' +
+  openDlg('<h2>Keep this recovery code</h2><p class="note" style="margin:0">If you forget your PIN and the questions, this code lets you set a new one. It is shown only once, so write it down or copy it somewhere safe.</p><code class="lk-code" id="lkC">' + pretty + '</code>' +
     '<div class="acts"><button type="button" class="btn" data-act="lkcopy">Copy code</button><button type="button" class="btn pri" data-act="lkdone">I have saved it</button></div>', { label: 'Recovery code' });
 };
 ACT.lkcopy = () => { const t = (document.getElementById('lkC') || {}).textContent || ''; try { navigator.clipboard.writeText(t).then(() => toast('Code copied'), () => toast('Select the code and copy it')); } catch (e) { toast('Select the code and copy it'); } };
