@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#262626">
+<script>try{if(localStorage.getItem("dailies.lock"))document.documentElement.classList.add("locked")}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2439,6 +2440,24 @@ html.rm #nm,html.rm #nm .nm-in>*{transition:none!important;transition-delay:0s!i
 .ud-rng{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font:500 12.5px var(--f-u);color:var(--ink2);margin-bottom:14px}.ud-rng input{height:34px;padding:0 8px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink);font:500 13px var(--f-u)}
 .ud-ban{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 18px;margin:0 0 18px;border:1px dashed var(--line2);border-radius:var(--r2);font:500 13.5px var(--f-u);color:var(--ink2)}.ud-ban b{color:var(--ink)}
 .lz{height:1px;width:100%;pointer-events:none}.pgrid+.lz,.tbl+.lz{margin-top:0}
+
+html.locked body>*:not(#lockscr){visibility:hidden!important}
+#lockscr{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--ink);overflow:auto}
+html.locked #lockscr{display:flex;visibility:visible}
+.lk-b{width:min(320px,100%);text-align:center}
+.lk-k{margin:0 0 16px;font:700 11.5px var(--f-u);letter-spacing:.22em;text-transform:uppercase;color:var(--ink3)}
+.lk-b h2{margin:0;font:600 22px/1.2 var(--f-u);color:var(--ink)}
+.lk-d{display:flex;gap:14px;justify-content:center;margin:24px 0 10px;min-height:14px}.lk-d i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--ink3);transition:background .12s,border-color .12s}.lk-d i.on{background:var(--ac);border-color:var(--ac)}
+.lk-m{min-height:20px;margin:6px 0 14px;font:500 13px/1.45 var(--f-u);color:var(--ink2)}.lk-m.bad{color:#ff7b7b}
+.lk-pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center;margin:6px 0 16px}
+.lk-pad button{height:72px;border-radius:50%;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);font:500 24px var(--f-u);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .1s,transform .1s}
+.lk-pad button:active{background:var(--bg3);transform:scale(.94)}.lk-pad button.sm{font-size:13px;border-color:transparent;background:transparent;color:var(--ink3)}
+.lk-f{border:0;background:none;color:var(--ink3);font:500 13px var(--f-u);cursor:pointer;text-decoration:underline;padding:8px}
+.lk-in{width:100%;text-align:center;letter-spacing:.12em;font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase}
+.lk-row{display:flex;gap:10px;justify-content:center}
+.lk-sh{animation:lkSh .38s}@keyframes lkSh{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.lk-code{display:block;margin:14px 0;padding:14px;border:1px dashed var(--line2);border-radius:var(--r2);font:600 22px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-align:center;color:var(--ink);user-select:all}
+@media (prefers-reduced-motion:reduce){.lk-sh{animation:none}}
 </style></head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -4510,7 +4529,7 @@ PAGES.insights = {
 };
 /* ===== Dailies: settings, import, export ===== */
 const REGIONS = [['US', 'United States'], ['GB', 'United Kingdom'], ['CA', 'Canada'], ['AU', 'Australia'], ['IN', 'India'], ['BD', 'Bangladesh'], ['PK', 'Pakistan'], ['DE', 'Germany'], ['FR', 'France'], ['ES', 'Spain'], ['IT', 'Italy'], ['NL', 'Netherlands'], ['SE', 'Sweden'], ['IE', 'Ireland'], ['JP', 'Japan'], ['KR', 'South Korea'], ['BR', 'Brazil'], ['MX', 'Mexico'], ['NZ', 'New Zealand'], ['ZA', 'South Africa'], ['SG', 'Singapore'], ['AE', 'United Arab Emirates'], ['TR', 'Türkiye']];
-const stDefaults = () => { const s = S.set; if (!['auto', 'on'].includes(s.rm)) s.rm = 'auto'; if (!['std', 'low'].includes(s.dq)) s.dq = 'std'; if (!['auto', '12', '24'].includes(s.clock)) s.clock = 'auto'; s.keys = s.keys !== false; s.autoLog = s.autoLog !== false; if (!['off', '14', '21', '30', '90'].includes(String(s.bk))) s.bk = '21'; s.bk = String(s.bk); s.anim = s.anim !== 'off' ? 'on' : 'off'; s.nm = s.nm !== false; s.cntUp = s.cntUp !== false; s.scrollAid = s.scrollAid !== false; if (!['0', '5', '8', '12'].includes(String(s.bulk))) s.bulk = '8'; s.bulk = String(s.bulk); if (!['auto', 'direct', 'proxy'].includes(s.imgsrc)) s.imgsrc = 'auto'; };
+const stDefaults = () => { const s = S.set; if (!['auto', 'on'].includes(s.rm)) s.rm = 'auto'; if (!['std', 'low'].includes(s.dq)) s.dq = 'std'; if (!['auto', '12', '24'].includes(s.clock)) s.clock = 'auto'; s.keys = s.keys !== false; s.autoLog = s.autoLog !== false; if (!['off', '14', '21', '30', '90'].includes(String(s.bk))) s.bk = '21'; s.bk = String(s.bk); s.anim = s.anim !== 'off' ? 'on' : 'off'; s.nm = s.nm !== false; s.cntUp = s.cntUp !== false; s.scrollAid = s.scrollAid !== false; if (!['0', '5', '8', '12'].includes(String(s.bulk))) s.bulk = '8'; s.bulk = String(s.bulk); if (!['auto', 'direct', 'proxy'].includes(s.imgsrc)) s.imgsrc = 'auto'; if (!['0', '1', '5', '30', 'never'].includes(String(s.lkMin))) s.lkMin = '5'; s.lkMin = String(s.lkMin); };
 function applySet() {
   stDefaults(); const h = document.documentElement; h.classList.toggle('rm', S.set.rm === 'on'); h.classList.toggle('noanim', S.set.anim === 'off'); h.classList.toggle('noaid', !S.set.scrollAid);
   ST_BULK = S.set.bulk === '0' ? 1e9 : +S.set.bulk;
@@ -4563,6 +4582,7 @@ function openSettings() {
     '<div class="st-sep"></div><div class="row" style="gap:8px"><label class="btn" tabindex="0">Import export file<input id="stJ" type="file" accept=".json,application/json" hidden></label>' +
     '<label class="btn" tabindex="0">Import Letterboxd CSV<input id="stL" type="file" accept=".csv,text/csv" multiple hidden></label><button type="button" class="btn" data-act="manual">Add a film by hand</button></div>' +
     '<p class="note" style="margin-top:8px">Letterboxd: export from its settings, then pick watched.csv, ratings.csv, diary.csv or watchlist.csv. Several files at once is fine.</p>' +
+    '<div class="st-sep"></div>' + lkRows(row, so, s) + offRows(row) +
     '<div class="st-sep"></div><p class="note">Stored here: ' + plural(own, 'film') + ', ' + plural(ent, 'diary entry', 'diary entries') + ', about ' + stUsage() + '.</p>' +
     '<div class="row" style="gap:8px;margin-top:12px">' + (S.films.some(f => f.sample) ? '<button type="button" class="btn" data-act="rmsamples">Remove sample films</button>' : '') + '<button type="button" class="btn danger" data-act="resetall">Reset everything</button></div>';
   const about = '<div class="abt">' +
@@ -8341,7 +8361,7 @@ ACT.wlcgo = () => { closeDlg(); setTimeout(() => { try { openOmni('films'); } ca
 ACT.wlcimport = () => { closeDlg(); setTimeout(() => openSettings(), 120); };
 ACT.wlcabout = () => { closeDlg(); setTimeout(() => aboutDlg(), 120); };
 function shortcutsDlg() {
-  const rows = [['/ or Ctrl K', 'Find a film, director, actor or command'], ['n', 'Log a watch'], ['← or →', 'Previous or next film while a film is open'], ['Select (Shelf)', 'Pick many films, then mark, list or remove them at once'], ['g then s', 'Go to Shelf'], ['g then v', 'Go to Series'], ['g then t', 'Go to Tonight'], ['g then e', 'Go to Explore'], ['g then d', 'Go to Diary'], ['g then p', 'Go to People'], ['g then i', 'Go to Insights'], ['g then w', 'Go to Downloadables'], ['r', 'Surprise me: open a random film from your watchlist'], ['Esc', 'Close whatever is open'], ['?', 'Show this list']];
+  const rows = [['/ or Ctrl K', 'Find a film, director, actor or command'], ['n', 'Log a watch'], ['Shift L', 'Lock the app, when a PIN is set'], ['← or →', 'Previous or next film while a film is open'], ['Select (Shelf)', 'Pick many films, then mark, list or remove them at once'], ['g then s', 'Go to Shelf'], ['g then v', 'Go to Series'], ['g then t', 'Go to Tonight'], ['g then e', 'Go to Explore'], ['g then d', 'Go to Diary'], ['g then p', 'Go to People'], ['g then i', 'Go to Insights'], ['g then w', 'Go to Downloadables'], ['r', 'Surprise me: open a random film from your watchlist'], ['Esc', 'Close whatever is open'], ['?', 'Show this list']];
   openDlg('<h2>Keyboard shortcuts</h2><table class="keys">' + rows.map(r => '<tr><td><kbd>' + E(r[0]) + '</kbd></td><td>' + E(r[1]) + '</td></tr>').join('') + '</table><div class="acts"><button class="btn pri" type="button" data-act="dlgx">Done</button></div>', { label: 'Keyboard shortcuts' });
 }
 document.addEventListener('keydown', e => {
@@ -10692,6 +10712,134 @@ ACT.udgo = () => {
   const bd = PAGES.diary.render;
   PAGES.diary.render = function () { const r = bd.apply(this, arguments), n = udPool().length; if (n) { const h = $('#view .pagehead'); if (h && !$('#view .ud-ban')) h.insertAdjacentHTML('afterend', '<div class="ud-ban"><span><b>' + plural(n, 'film') + '</b> in your library have no diary date.</span><button type="button" class="btn" data-act="udopen">Date them…</button></div>'); } return r; };
 }
+
+/* ===== App lock: a PIN asked on open (a privacy screen, not encryption) ===== */
+const LKK = 'dailies.lock', LK = { buf: '', busy: false, rec: false, tm: 0, away: 0 };
+const lkCfg = () => { try { return JSON.parse(localStorage.getItem(LKK) || 'null'); } catch (e) { return null; } };
+const lkStore = c => { try { c ? localStorage.setItem(LKK, JSON.stringify(c)) : localStorage.removeItem(LKK); } catch (e) { /* private mode */ } };
+const lkHex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+async function lkHash(txt, salt, m) {
+  if (m !== 'f' && window.crypto && crypto.subtle) {
+    try { const enc = new TextEncoder(), k = await crypto.subtle.importKey('raw', enc.encode(txt), 'PBKDF2', false, ['deriveBits']); return { m: 's', h: lkHex(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(salt), iterations: 150000, hash: 'SHA-256' }, k, 256)) }; } catch (e) { /* fall through */ }
+  }
+  let a = 0xdeadbeef, b = 0x41c6ce57; const str = salt + '|' + txt;
+  for (let r = 0; r < 20000; r++) for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); a ^= b >>> 13; }
+  return { m: 'f', h: (a >>> 0).toString(16) + (b >>> 0).toString(16) };
+}
+const lkRand = n => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = new Uint8Array(n); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(r) : r.forEach((_, i) => { r[i] = Math.random() * 256; }); return [...r].map(x => A[x % A.length]).join(''); };
+const lkPinOK = async (c, pin) => (await lkHash(pin, c.s, c.m)).h === c.h;
+const lkRecOK = async (c, code) => (await lkHash(code.toUpperCase().replace(/[^A-Z0-9]/g, ''), c.s + 'r', c.m)).h === c.r;
+function lkEl() { let el = document.getElementById('lockscr'); if (!el) { el = document.createElement('div'); el.id = 'lockscr'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Dailies is locked'); document.body.appendChild(el); } return el; }
+const lkLeft = c => Math.max(0, Math.ceil(((c && c.u) - Date.now()) / 1000));
+function lkMsg(t, bad) { const m = document.getElementById('lkM'); if (m) { m.textContent = t || ''; m.classList.toggle('bad', !!bad); } }
+function lkDots() { const c = lkCfg(); document.querySelectorAll('#lkD i').forEach((d, i) => d.classList.toggle('on', i < LK.buf.length)); }
+function lkTick() {
+  clearInterval(LK.tm); const c = lkCfg(); if (!c || !lkLeft(c)) return;
+  const f = () => { const l = lkLeft(lkCfg()); if (!l) { clearInterval(LK.tm); lkMsg(''); } else lkMsg('Too many tries. Wait ' + l + 's.', true); }; f(); LK.tm = setInterval(f, 1000);
+}
+function lkDraw() {
+  const c = lkCfg(), el = lkEl(); if (!c) return; clearInterval(LK.tm);
+  if (LK.rec) {
+    el.innerHTML = '<div class="lk-b"><p class="lk-k">Dailies</p><h2>Recovery code</h2><p class="lk-m">Type the code you saved when you set your PIN. It turns the lock off.</p><input class="inp lk-in" id="lkR" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="16" aria-label="Recovery code"><p class="lk-m" id="lkM" role="alert"></p><div class="lk-row"><button type="button" class="btn" data-k="back">Back</button><button type="button" class="btn pri" data-k="rec">Turn lock off</button></div></div>';
+    setTimeout(() => { const i = document.getElementById('lkR'); if (i) i.focus(); }, 30); return;
+  }
+  el.innerHTML = '<div class="lk-b"><p class="lk-k">Dailies</p><h2>Enter your PIN</h2><div class="lk-d" id="lkD" aria-hidden="true">' + '<i></i>'.repeat(c.n || 4) + '</div><p class="lk-m" id="lkM" role="alert"></p>' +
+    '<div class="lk-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => '<button type="button" data-k="' + n + '" aria-label="' + n + '">' + n + '</button>').join('') + '<span></span><button type="button" data-k="0" aria-label="0">0</button><button type="button" class="sm" data-k="del" aria-label="Delete">⌫</button></div>' +
+    '<button type="button" class="lk-f" data-k="forgot">Forgot PIN?</button></div>';
+  lkDots(); lkTick();
+}
+async function lkKey(d) {
+  const c = lkCfg(); if (!c || LK.busy || lkLeft(c) || LK.buf.length >= (c.n || 4)) return;
+  LK.buf += d; lkDots(); if (LK.buf.length < (c.n || 4)) return;
+  LK.busy = true; const ok = await lkPinOK(c, LK.buf); LK.busy = false;
+  if (ok) { c.f = 0; c.u = 0; lkStore(c); lkOpen(); return; }
+  c.f = (c.f || 0) + 1; if (c.f % 5 === 0) c.u = Date.now() + Math.min(900, 30 * Math.pow(2, c.f / 5 - 1)) * 1000; lkStore(c);
+  LK.buf = ''; const b = document.querySelector('#lockscr .lk-b'); if (b) { b.classList.remove('lk-sh'); void b.offsetWidth; b.classList.add('lk-sh'); } lkDots();
+  if (lkLeft(c)) lkTick(); else lkMsg('Wrong PIN.', true);
+}
+function lkOpen() { clearInterval(LK.tm); LK.buf = ''; LK.rec = false; document.documentElement.classList.remove('locked'); const el = document.getElementById('lockscr'); if (el) el.innerHTML = ''; }
+function lkLock() {
+  if (!lkCfg()) return false; try { if (typeof ST !== 'undefined' && ST.open) stClose(); } catch (e) { }
+  LK.buf = ''; LK.rec = false; document.documentElement.classList.add('locked'); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); lkDraw(); return true;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('#lockscr [data-k]'); if (!b) return; const k = b.dataset.k;
+  if (k === 'del') { LK.buf = LK.buf.slice(0, -1); lkDots(); }
+  else if (k === 'forgot') { LK.rec = true; lkDraw(); }
+  else if (k === 'back') { LK.rec = false; lkDraw(); }
+  else if (k === 'rec') (async () => { const c = lkCfg(), v = (document.getElementById('lkR') || {}).value || ''; if (!c) return; if (await lkRecOK(c, v)) { lkStore(null); lkOpen(); toast('Lock turned off. Set a new PIN in Settings, Data.', { ms: 6000 }); } else { lkMsg('That code does not match.', true); } })();
+  else if (/^\d$/.test(k)) lkKey(k);
+});
+window.addEventListener('keydown', e => {
+  const h = document.documentElement;
+  if (h.classList.contains('locked')) {
+    const rec = e.target && e.target.id === 'lkR';
+    if (!rec) { if (!LK.rec && /^\d$/.test(e.key)) lkKey(e.key); else if (!LK.rec && e.key === 'Backspace') { LK.buf = LK.buf.slice(0, -1); lkDots(); } e.preventDefault(); }
+    else if (e.key === 'Enter') { e.preventDefault(); const b = document.querySelector('#lockscr [data-k=rec]'); if (b) b.click(); }
+    e.stopImmediatePropagation(); return;
+  }
+  if (e.key === 'L' && e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && S.set.keys !== false && !(e.target.matches && e.target.matches('input,textarea,select,[contenteditable]')) && lkCfg()) { e.preventDefault(); lkLock(); }
+}, true);
+document.addEventListener('visibilitychange', () => {
+  if (!lkCfg()) return; const m = S.set.lkMin;
+  if (document.hidden) { LK.away = Date.now(); if (m === '0') lkLock(); }
+  else if (LK.away && m !== 'never' && m !== '0' && Date.now() - LK.away >= (+m) * 60000) lkLock();
+});
+function lkRows(row, so, s) {
+  const c = lkCfg();
+  return row('App lock', c ? 'A PIN is asked whenever Dailies opens. It keeps casual eyes out. Your data still sits in this browser, so it is a privacy screen, not encryption. Shift L locks it quickly.' : 'Ask for a PIN when Dailies opens. A privacy screen for a personal diary.',
+    c ? '<button type="button" class="btn sm" data-act="lknow">Lock now</button><button type="button" class="btn sm" data-act="lkset">Change PIN</button><button type="button" class="btn sm danger" data-act="lkoff">Turn off</button>' : '<button type="button" class="btn sm" data-act="lkset">Set a PIN</button>') +
+    (c ? row('Ask again after', 'When you leave Dailies and come back.', so('lkMin', s.lkMin, [['0', 'At once'], ['1', '1 min'], ['5', '5 min'], ['30', '30 min'], ['never', 'Only on open']])) : '');
+}
+const lkBack = () => { stTab = 'data'; openSettings(); };
+const lkField = (id, lab) => '<div class="field" style="margin-bottom:10px"><label for="' + id + '">' + lab + '</label><input class="inp" id="' + id + '" type="password" inputmode="numeric" autocomplete="off" maxlength="8" pattern="[0-9]*"></div>';
+ACT.lknow = () => { closeDlg(); lkLock(); };
+ACT.lkset = () => {
+  const c = lkCfg();
+  openDlg('<h2>' + (c ? 'Change PIN' : 'Set a PIN') + '</h2><p class="note" style="margin:0 0 12px">4 to 8 digits. You will get a recovery code to keep, in case you forget the PIN.</p>' + (c ? lkField('lkA', 'Current PIN') : '') + lkField('lkN', 'New PIN') + lkField('lkN2', 'Repeat new PIN') +
+    '<p class="note" id="lkE" role="alert" style="color:#ff7b7b;min-height:18px"></p><div class="acts"><button type="button" class="btn" data-act="closedlg">Cancel</button><button type="button" class="btn pri" data-act="lksave">Save PIN</button></div>', { label: c ? 'Change PIN' : 'Set a PIN' });
+  setTimeout(() => { const i = document.querySelector('#lkA,#lkN'); if (i) i.focus(); }, 60);
+};
+ACT.lksave = async () => {
+  const c = lkCfg(), g = id => (document.getElementById(id) || {}).value || '', err = t => { const e = document.getElementById('lkE'); if (e) e.textContent = t; };
+  if (c && !(await lkPinOK(c, g('lkA')))) return err('The current PIN is not right.');
+  const p = g('lkN'); if (!/^\d{4,8}$/.test(p)) return err('Use 4 to 8 digits.'); if (p !== g('lkN2')) return err('The two PINs do not match.');
+  const salt = lkRand(16), code = lkRand(12), h = await lkHash(p, salt), r = await lkHash(code, salt + 'r', h.m);
+  lkStore({ v: 1, s: salt, m: h.m, h: h.h, r: r.h, n: p.length, f: 0, u: 0 });
+  const pretty = code.replace(/(.{4})(?=.)/g, '$1-');
+  openDlg('<h2>Keep this recovery code</h2><p class="note" style="margin:0">If you forget your PIN, this code turns the lock off. It is shown only once, so write it down or copy it somewhere safe.</p><code class="lk-code" id="lkC">' + pretty + '</code>' +
+    '<div class="acts"><button type="button" class="btn" data-act="lkcopy">Copy code</button><button type="button" class="btn pri" data-act="lkdone">I have saved it</button></div>', { label: 'Recovery code' });
+};
+ACT.lkcopy = () => { const t = (document.getElementById('lkC') || {}).textContent || ''; try { navigator.clipboard.writeText(t).then(() => toast('Code copied'), () => toast('Select the code and copy it')); } catch (e) { toast('Select the code and copy it'); } };
+ACT.lkdone = () => { toast('PIN lock is on'); lkBack(); };
+ACT.lkoff = () => {
+  openDlg('<h2>Turn off the lock?</h2><p class="note" style="margin:0 0 12px">Enter your PIN to confirm.</p>' + lkField('lkA', 'PIN') + '<p class="note" id="lkE" role="alert" style="color:#ff7b7b;min-height:18px"></p><div class="acts"><button type="button" class="btn" data-act="closedlg">Cancel</button><button type="button" class="btn pri danger" data-act="lkoffgo">Turn off</button></div>', { label: 'Turn off lock' });
+  setTimeout(() => { const i = document.getElementById('lkA'); if (i) i.focus(); }, 60);
+};
+ACT.lkoffgo = async () => { const c = lkCfg(); if (!c) return; if (!(await lkPinOK(c, (document.getElementById('lkA') || {}).value || ''))) { const e = document.getElementById('lkE'); if (e) e.textContent = 'That PIN is not right.'; return; } lkStore(null); toast('Lock turned off'); lkBack(); };
+if (lkCfg()) { document.documentElement.classList.add('locked'); lkDraw(); }
+
+/* ===== Offline and install: a small service worker keeps the app and your posters on this device ===== */
+const OFF = { st: 'wait', ev: null, pers: false, told: false };
+(function () {
+  if (!('serviceWorker' in navigator) || !(location.protocol === 'https:' || location.hostname === 'localhost')) { OFF.st = 'na'; return; }
+  navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.t === 'upd' && !OFF.told) { OFF.told = true; toast('A new version of Dailies is ready', { label: 'Reload', fn: () => location.reload(), ms: 12000 }); } });
+  const go = () => navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => {
+    OFF.st = 'ready'; try { navigator.serviceWorker.controller && navigator.serviceWorker.controller.postMessage({ t: 'hi' }); } catch (e) { }
+    try { if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(p => { if (p) OFF.pers = true; else if (navigator.storage.persist) navigator.storage.persist().then(v => { OFF.pers = !!v; }); }); } catch (e) { }
+  }).catch(() => { OFF.st = 'fail'; });
+  document.readyState === 'complete' ? go() : addEventListener('load', go);
+})();
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); OFF.ev = e; });
+addEventListener('appinstalled', () => { OFF.ev = null; toast('Dailies is installed'); });
+function offRows(row) {
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), app = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const t = OFF.st === 'ready' ? 'Ready. Dailies opens straight from this device and works without internet, and posters you have seen are kept.' + (OFF.pers ? ' Your saved data is protected from automatic cleanup.' : '')
+    : OFF.st === 'na' ? 'Turns on when Dailies is opened from its website (mydailies.me).' : OFF.st === 'fail' ? 'Could not start. Check that sw.js is uploaded next to index.html.' : 'Setting up. Reopen Settings in a moment.';
+  return row('Offline and install', t + (ios && !app ? ' On iPhone: Share, then Add to Home Screen.' : ''), (OFF.ev ? '<button type="button" class="btn sm pri" data-act="offinst">Install app</button>' : '') + (OFF.st === 'ready' ? '<button type="button" class="btn sm" data-act="offclear">Clear offline copy</button>' : ''));
+}
+ACT.offinst = () => { const e = OFF.ev; if (!e) return; e.prompt(); e.userChoice.finally(() => { OFF.ev = null; }); };
+ACT.offclear = async () => { try { for (const k of await caches.keys()) if (k.startsWith('dl-')) await caches.delete(k); toast('Offline copy cleared. It refills as you browse.'); } catch (e) { toast('Could not clear it'); } };
 </script>
 </body>
 </html>
