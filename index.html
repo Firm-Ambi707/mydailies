@@ -2442,37 +2442,77 @@ html.rm #nm,html.rm #nm .nm-in>*{transition:none!important;transition-delay:0s!i
 .lz{height:1px;width:100%;pointer-events:none}.pgrid+.lz,.tbl+.lz{margin-top:0}
 
 html.locked body>*:not(#lockscr){visibility:hidden!important}
-#lockscr{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:24px;color:var(--ink);overflow:auto;background:radial-gradient(70% 55% at 50% 36%,color-mix(in srgb,var(--ac) 10%,transparent),transparent 72%),radial-gradient(120% 90% at 50% 120%,rgba(0,0,0,.28),transparent 60%),var(--bg)}
-html.locked #lockscr{display:flex;visibility:visible}
-#lockscr.lk-out{opacity:0;transition:opacity .3s ease;pointer-events:none}
-.lk-b{width:min(330px,100%);text-align:center;margin:auto;animation:lkIn .6s cubic-bezier(.2,.7,.2,1) both}
-@keyframes lkIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.lk-logo{width:46px;height:46px;object-fit:contain;display:block;margin:0 auto 22px;opacity:.92}
-.lk-k{margin:0 0 8px;font:600 10.5px var(--f-u);letter-spacing:.3em;text-transform:uppercase;color:var(--ink3)}
-.lk-h{margin:0;font:italic 400 31px/1.15 var(--f-p);letter-spacing:-.005em;color:var(--ink)}
+/* lock screen: DriftWall, BorderGlow, ClickSpark, DecryptedText and ShinyText, ported from React Bits */
+#lockscr{position:fixed;inset:0;z-index:2147483000;display:none;overflow:hidden;background:var(--bg);color:var(--ink)}
+html.locked #lockscr{display:block;visibility:visible}
+.lk-wall{position:absolute;inset:0;overflow:hidden;perspective:1200px;-webkit-mask-image:radial-gradient(ellipse 85% 90% at 50% 46%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 85% 90% at 50% 46%,#000 40%,transparent 100%);transition:transform .65s cubic-bezier(.3,.7,.2,1)}
+.lk-plane{position:absolute;top:50%;left:50%;display:flex;transform-style:preserve-3d;transform:translate(-50%,-50%) scale(1.18) rotateX(16deg) rotateY(-14deg) translateZ(-120px)}
+.lk-col{width:calc(var(--tw) + 16px);transform-style:preserve-3d}
+.lk-track{display:flex;flex-direction:column;transform-style:preserve-3d;will-change:transform}
+.lk-tile{height:calc(var(--th) + 16px);flex:none;position:relative;transform-style:preserve-3d}
+.lk-face{position:absolute;inset:8px;border-radius:12px;overflow:hidden;opacity:.62;background:var(--bg3);pointer-events:none;transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .42s,box-shadow .42s}
+.lk-face img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9)}
+.lk-face b{position:absolute;inset:auto 10px 10px;font:800 16px/1.05 var(--f-d);text-transform:uppercase;color:#fff}
+.lk-tile.hot .lk-face{opacity:1;transform:translateZ(64px);box-shadow:0 24px 60px -18px rgba(0,0,0,.75)}
+.lk-veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 340px 520px at 50% 50%,color-mix(in srgb,var(--bg) 82%,transparent),transparent 100%);transition:opacity .5s}
+.lk-stage{position:absolute;inset:0;display:flex;overflow:auto;padding:28px 18px;pointer-events:none}
+.lk-card{--px:0;--ang:45deg;--glow:var(--ac);pointer-events:auto;margin:auto;width:min(372px,100%);position:relative;isolation:isolate;border-radius:28px;border:1px solid rgba(255,255,255,.13);background:color-mix(in srgb,var(--bg) 94%,#000);box-shadow:0 8px 16px rgba(0,0,0,.22),0 32px 80px rgba(0,0,0,.5);animation:lkIn .7s cubic-bezier(.2,.7,.2,1) both;transition:transform .55s cubic-bezier(.3,.7,.2,1),opacity .4s}
+.lk-card::before,.lk-card::after,.lk-card>.lk-edge{content:"";position:absolute;inset:0;border-radius:inherit;transition:opacity .25s ease-out;pointer-events:none}
+.lk-card::before,.lk-card::after{z-index:-1}
+.lk-card:not(:hover):not(.sweep)::before,.lk-card:not(:hover):not(.sweep)::after,.lk-card:not(:hover):not(.sweep)>.lk-edge{opacity:0;transition:opacity .75s ease-in-out}
+.lk-card::before{border:1px solid transparent;background:linear-gradient(color-mix(in srgb,var(--bg) 94%,#000) 0 100%) padding-box,radial-gradient(at 80% 55%,var(--glow) 0,transparent 50%) border-box,radial-gradient(at 8% 6%,#ff5fa2 0,transparent 50%) border-box,radial-gradient(at 51% 4%,#5fb4ff 0,transparent 50%) border-box,radial-gradient(at 41% 90%,#a98bff 0,transparent 50%) border-box,linear-gradient(var(--glow) 0 100%) border-box;opacity:calc((var(--px) - 50) / 50);-webkit-mask-image:conic-gradient(from var(--ang) at center,#000 25%,transparent 40%,transparent 60%,#000 75%);mask-image:conic-gradient(from var(--ang) at center,#000 25%,transparent 40%,transparent 60%,#000 75%)}
+.lk-card::after{background:radial-gradient(at 80% 55%,var(--glow) 0,transparent 50%),radial-gradient(at 8% 6%,#ff5fa2 0,transparent 50%),radial-gradient(at 51% 4%,#5fb4ff 0,transparent 50%);opacity:calc(.22 * (var(--px) - 50) / 50);-webkit-mask-image:conic-gradient(from var(--ang) at center,#000 0,transparent 20%,transparent 80%,#000 100%);mask-image:conic-gradient(from var(--ang) at center,#000 0,transparent 20%,transparent 80%,#000 100%)}
+.lk-card>.lk-edge{inset:-40px;z-index:1;opacity:calc((var(--px) - 30) / 70);mix-blend-mode:plus-lighter;-webkit-mask-image:conic-gradient(from var(--ang) at center,#000 2.5%,transparent 10%,transparent 90%,#000 97.5%);mask-image:conic-gradient(from var(--ang) at center,#000 2.5%,transparent 10%,transparent 90%,#000 97.5%)}
+.lk-card>.lk-edge::before{content:"";position:absolute;inset:40px;border-radius:28px;box-shadow:inset 0 0 0 1px var(--glow),inset 0 0 6px color-mix(in srgb,var(--glow) 40%,transparent),inset 0 0 25px 2px color-mix(in srgb,var(--glow) 20%,transparent),0 0 3px color-mix(in srgb,var(--glow) 50%,transparent),0 0 15px color-mix(in srgb,var(--glow) 35%,transparent),0 0 40px 2px color-mix(in srgb,var(--glow) 18%,transparent)}
+.lk-card.bad{--glow:#ff5a5a}
+.lk-in-c{position:relative;padding:30px 24px 22px;text-align:center}
+@keyframes lkIn{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+.lk-sparks{position:absolute;inset:0;pointer-events:none}
+.lk-logo{width:38px;height:38px;object-fit:contain;display:block;margin:0 auto 12px}
+.lk-h{margin:0;font:800 42px/1 var(--f-d);text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
+.lk-h.sm{font-size:28px}
+.lk-ch{position:relative;display:inline-block;white-space:pre}.lk-ch i{visibility:hidden;font-style:normal}.lk-ch u{position:absolute;left:50%;top:0;transform:translateX(-50%);text-decoration:none}.lk-ch.enc u{color:var(--ac);opacity:.75}
 .lk-s{margin:8px 0 0;font:500 13px/1.5 var(--f-u);color:var(--ink3)}
-.lk-d{display:flex;gap:16px;justify-content:center;margin:30px 0 8px;min-height:12px}
-.lk-d i{width:11px;height:11px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 38%,transparent);transition:background .14s,border-color .14s,box-shadow .14s,transform .14s}
-.lk-d i.on{background:var(--ac);border-color:var(--ac);box-shadow:0 0 14px color-mix(in srgb,var(--ac) 70%,transparent);transform:scale(1.08)}
-.lk-m{min-height:20px;margin:6px 0 16px;font:500 13px/1.5 var(--f-u);color:var(--ink2)}.lk-m.bad{color:#ff8d8d}
-.lk-pad{display:grid;grid-template-columns:repeat(3,70px);gap:14px 18px;justify-content:center;margin:4px 0 18px}
-.lk-pad button{height:70px;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 13%,transparent);background:transparent;color:var(--ink);font:300 27px var(--f-u);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .12s,border-color .12s,transform .1s}
-.lk-pad button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);border-color:color-mix(in srgb,var(--ink) 26%,transparent)}
-.lk-pad button:active{background:color-mix(in srgb,var(--ac) 22%,transparent);border-color:var(--ac);transform:scale(.94)}
-.lk-pad button.sm{border-color:transparent;font-size:17px;color:var(--ink3)}.lk-pad button.sm:hover{background:none;color:var(--ink)}
-.lk-f{border:0;background:none;color:var(--ink3);font:500 12.5px var(--f-u);letter-spacing:.02em;cursor:pointer;padding:8px 10px;border-radius:8px}.lk-f:hover{color:var(--ink)}
-.lk-foot{margin:18px 0 0;font:500 11px var(--f-u);letter-spacing:.08em;color:color-mix(in srgb,var(--ink3) 80%,transparent)}
-.lk-opts{display:flex;flex-direction:column;gap:10px;margin:22px 0 10px}
-.lk-opts button{padding:14px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:transparent;color:var(--ink);font:500 14px var(--f-u);cursor:pointer;text-align:left;transition:background .12s,border-color .12s}
-.lk-opts button:hover{background:color-mix(in srgb,var(--ink) 6%,transparent);border-color:var(--ac)}.lk-opts small{display:block;margin-top:3px;font:400 12px var(--f-u);color:var(--ink3)}
-.lk-q{text-align:left;margin:0 0 14px}.lk-q label{display:block;margin:0 0 6px;font:500 13px/1.4 var(--f-p);font-style:italic;color:var(--ink2)}
+.lk-shine{display:inline-block;background:linear-gradient(120deg,var(--ink3) 40%,var(--ink) 50%,var(--ink3) 60%) 100% 0/200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:lkShine 3s linear infinite}
+@keyframes lkShine{from{background-position:150% center}to{background-position:-50% center}}
+.lk-d{display:flex;gap:9px;justify-content:center;margin:22px 0 0}
+.lk-d i{flex:0 1 46px;min-width:0;height:54px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);background:color-mix(in srgb,var(--ink) 4%,transparent);font:700 20px ui-monospace,Menlo,monospace;font-style:normal;color:var(--ac);transition:border-color .2s,box-shadow .2s,transform .2s}
+.lk-d i.cur{border-color:color-mix(in srgb,var(--ac) 70%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 16%,transparent)}
+.lk-d i.on{border-color:color-mix(in srgb,var(--ac) 55%,transparent);transform:translateY(-2px)}
+.lk-d i.on:not(.enc)::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--ac);box-shadow:0 0 14px var(--ac)}
+.lk-card.bad .lk-d i{border-color:#ff5a5a}
+.lk-m{min-height:20px;margin:10px 0 10px;font:600 13px/1.5 var(--f-u);color:var(--ink2)}.lk-m.bad{color:#ff8d8d}
+.lk-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 10px}
+.lk-pad button{--mx:50%;--my:50%;position:relative;height:60px;border-radius:16px;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);background:radial-gradient(90px circle at var(--mx) var(--my),transparent,transparent),color-mix(in srgb,var(--ink) 4.5%,transparent);color:var(--ink);font:700 27px var(--f-d);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:border-color .15s,transform .12s}
+.lk-pad button:hover{background:radial-gradient(90px circle at var(--mx) var(--my),color-mix(in srgb,var(--ac) 28%,transparent),transparent 80%),color-mix(in srgb,var(--ink) 4.5%,transparent);border-color:color-mix(in srgb,var(--ac) 45%,transparent)}
+.lk-pad button:active,.lk-pad button.hit{transform:scale(.93);border-color:var(--ac);background:color-mix(in srgb,var(--ac) 24%,transparent)}
+.lk-pad button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.lk-pad button.sm{background:transparent;border-color:transparent;font:500 20px var(--f-u);color:var(--ink3)}
+.lk-f{border:0;background:none;color:var(--ink3);font:500 12.5px var(--f-u);cursor:pointer;padding:8px 10px;border-radius:8px}.lk-f:hover{color:var(--ink)}
+.lk-opts{display:flex;flex-direction:column;gap:10px;margin:20px 0 10px}
+.lk-opts button{padding:14px 16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:color-mix(in srgb,var(--ink) 4%,transparent);color:var(--ink);font:600 14px var(--f-u);cursor:pointer;text-align:left;transition:border-color .15s,transform .15s}
+.lk-opts button:hover{border-color:var(--ac);transform:translateY(-2px)}.lk-opts small{display:block;margin-top:3px;font:400 12px var(--f-u);color:var(--ink3)}
+.lk-q{text-align:left;margin:0 0 14px}.lk-q label{display:block;margin:0 0 6px;font:500 13px/1.4 var(--f-u);color:var(--ink2)}
 .lk-q .inp,.lk-in{width:100%}.lk-in{text-align:center;letter-spacing:.12em;font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase}
 .lk-row{display:flex;gap:10px;justify-content:center;margin-top:6px}
-.lk-sh{animation:lkSh .38s}@keyframes lkSh{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.lk-sh{animation:lkSh .38s!important}@keyframes lkSh{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+#lockscr.lk-go{opacity:0;pointer-events:none;transition:opacity .3s ease .35s}
+#lockscr.lk-go .lk-card{transform:scale(1.12);opacity:0}
+#lockscr.lk-go .lk-wall{transform:scale(1.25)}
+#lockscr.lk-go .lk-veil{opacity:0}
+@media (max-height:720px){.lk-in-c{padding:18px 22px 14px}.lk-logo{display:none}.lk-h{font-size:32px}.lk-d{margin-top:14px}.lk-d i{height:44px}.lk-pad button{height:48px;font-size:23px}}
 .lk-code{display:block;margin:14px 0;padding:14px;border:1px dashed var(--line2);border-radius:var(--r2);font:600 22px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-align:center;color:var(--ink);user-select:all}
 .lk-sec{margin:16px 0 6px;padding-top:14px;border-top:1px solid var(--line);font:600 13px var(--f-u);color:var(--ink)}.lk-sec+.note{margin:0 0 10px}
 .lk-qd .field{margin-bottom:8px}.lk-qd select.sel{width:100%}
-@media (prefers-reduced-motion:reduce){.lk-sh,.lk-b{animation:none}}
+@media (prefers-reduced-motion:reduce){.lk-card,.lk-sh,.lk-shine{animation:none!important}}
+.qt{position:relative;margin:0 0 18px;padding:18px 22px 14px 26px;border:1px solid var(--line);border-left:3px solid var(--ac);border-radius:var(--r2);background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 7%,transparent),transparent 70%)}
+.qt-q{margin:0;font:italic 400 clamp(18px,2.4vw,23px)/1.42 var(--f-p);color:var(--ink);text-wrap:pretty}
+.qt-q::before{content:"\201C";margin-right:2px;color:var(--ac)}.qt-q::after{content:"\201D";color:var(--ac)}
+.qt-f{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font:500 12px var(--f-u);letter-spacing:.04em;color:var(--ink3)}
+.qt-b{display:flex;gap:6px}
+.qt-big{display:flex;gap:18px;align-items:center;margin:0 0 20px}.qt-big .qt-po{flex:none;width:64px;height:96px;border-radius:4px;object-fit:cover;background:var(--bg3);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.qt-big>div{min-width:0;flex:1}.qt-k{margin:0 0 6px;font:600 10.5px var(--f-u);letter-spacing:.22em;text-transform:uppercase;color:var(--ink3)}
+@media (max-width:560px){.qt{padding:16px 16px 12px 20px}.qt-big .qt-po{width:52px;height:78px}}
 </style></head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -3632,7 +3672,7 @@ function filmViewHTML(v) {
     '<div class="fv-in">' + (f.poster ? '<img class="fv-po" src="' + img('big', f.poster) + '" alt="Poster for ' + E(f.title) + '">' : '<div class="fv-po fv-fb">' + E(f.title) + '</div>') +
     '<div class="fv-hd"><h2>' + E(f.title) + '</h2>' + (f.tagline ? '<p class="fv-tag">' + E(f.tagline) + '</p>' : '') + '<div class="fv-meta">' + meta + '</div>' +
     (dirs ? '<p class="fv-dir">Directed by ' + dirs + '</p>' : '') + (f.votes ? '<p class="fv-crowd">TMDB ' + f.vote.toFixed(1) + ' from ' + f.votes.toLocaleString() + ' votes</p>' : '') + '</div></div></div>';
-  h += '<div class="fv-body"><div class="fv-acts">' + acts + trl + '</div>';
+  h += '<div class="fv-body"><div id="qtSlot" data-id="' + E(f.id) + '">' + qtBlock(f) + '</div><div class="fv-acts">' + acts + trl + '</div>'; setTimeout(() => qtEnsure(f), 0);
   if (lib) {
     const pr = !f.seen ? predict(f) : null, es = entriesOf(f.id);
     h += '<section class="take"><div class="take-top"><div><div class="lbl">Your rating</div>' + stars(f.rating, { id: f.id }) + (f.rating ? ' <button type="button" class="btn sm ghost" data-act="rate0" data-id="' + id + '">Clear</button>' : '') + '</div>' +
@@ -4544,7 +4584,7 @@ PAGES.insights = {
 };
 /* ===== Dailies: settings, import, export ===== */
 const REGIONS = [['US', 'United States'], ['GB', 'United Kingdom'], ['CA', 'Canada'], ['AU', 'Australia'], ['IN', 'India'], ['BD', 'Bangladesh'], ['PK', 'Pakistan'], ['DE', 'Germany'], ['FR', 'France'], ['ES', 'Spain'], ['IT', 'Italy'], ['NL', 'Netherlands'], ['SE', 'Sweden'], ['IE', 'Ireland'], ['JP', 'Japan'], ['KR', 'South Korea'], ['BR', 'Brazil'], ['MX', 'Mexico'], ['NZ', 'New Zealand'], ['ZA', 'South Africa'], ['SG', 'Singapore'], ['AE', 'United Arab Emirates'], ['TR', 'Türkiye']];
-const stDefaults = () => { const s = S.set; if (!['auto', 'on'].includes(s.rm)) s.rm = 'auto'; if (!['std', 'low'].includes(s.dq)) s.dq = 'std'; if (!['auto', '12', '24'].includes(s.clock)) s.clock = 'auto'; s.keys = s.keys !== false; s.autoLog = s.autoLog !== false; if (!['off', '14', '21', '30', '90'].includes(String(s.bk))) s.bk = '21'; s.bk = String(s.bk); s.anim = s.anim !== 'off' ? 'on' : 'off'; s.nm = s.nm !== false; s.cntUp = s.cntUp !== false; s.scrollAid = s.scrollAid !== false; if (!['0', '5', '8', '12'].includes(String(s.bulk))) s.bulk = '8'; s.bulk = String(s.bulk); if (!['auto', 'direct', 'proxy'].includes(s.imgsrc)) s.imgsrc = 'auto'; if (!['0', '1', '5', '30', 'never'].includes(String(s.lkMin))) s.lkMin = '5'; s.lkMin = String(s.lkMin); };
+const stDefaults = () => { const s = S.set; if (!['auto', 'on'].includes(s.rm)) s.rm = 'auto'; if (!['std', 'low'].includes(s.dq)) s.dq = 'std'; if (!['auto', '12', '24'].includes(s.clock)) s.clock = 'auto'; s.keys = s.keys !== false; s.autoLog = s.autoLog !== false; if (!['off', '14', '21', '30', '90'].includes(String(s.bk))) s.bk = '21'; s.bk = String(s.bk); s.anim = s.anim !== 'off' ? 'on' : 'off'; s.nm = s.nm !== false; s.qt = s.qt !== false; s.cntUp = s.cntUp !== false; s.scrollAid = s.scrollAid !== false; if (!['0', '5', '8', '12'].includes(String(s.bulk))) s.bulk = '8'; s.bulk = String(s.bulk); if (!['auto', 'direct', 'proxy'].includes(s.imgsrc)) s.imgsrc = 'auto'; if (!['0', '1', '5', '30', 'never'].includes(String(s.lkMin))) s.lkMin = '5'; s.lkMin = String(s.lkMin); if (!['posters', 'plain'].includes(s.lkBg)) s.lkBg = 'posters'; };
 function applySet() {
   stDefaults(); const h = document.documentElement; h.classList.toggle('rm', S.set.rm === 'on'); h.classList.toggle('noanim', S.set.anim === 'off'); h.classList.toggle('noaid', !S.set.scrollAid);
   ST_BULK = S.set.bulk === '0' ? 1e9 : +S.set.bulk;
@@ -4585,6 +4625,7 @@ function openSettings() {
     row('Poster size', 'Applies to the Posters view.', so('psz', ['s', 'm', 'l'].includes(u.psz) ? u.psz : 'm', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']])) +
     row('Marking seen adds a diary entry', 'Dated today. Turn off if you would rather log watches yourself.', sw('stog', 'autoLog', s.autoLog, 'Marking seen adds a diary entry')) +
     row('Keyboard shortcuts', 'Single-key shortcuts such as n, g then s, and /. Ctrl K always works.', sw('stog', 'keys', s.keys, 'Keyboard shortcuts') + '<button type="button" class="btn sm" data-act="stkeys">See list</button>') +
+    row('Film quotes', 'Shows a line from your films on Tonight and on each film page. Real quotes come from Wikiquote, with the official tagline as a backup. Fetched quietly in the background.', sw('stog', 'qt', s.qt, 'Film quotes')) +
     row('In memoriam', 'When an actor or director from your library passes away, show a quiet tribute and add a notification. Checked when you open the app.', sw('stog', 'nm', s.nm, 'In memoriam notices')) +
     row('Bulk-import days', 'A day with this many watches or more counts as a catalogue day, so it is left out of streaks and your year stories.', so('bulk', s.bulk, [['5', '5+'], ['8', '8+'], ['12', '12+'], ['0', 'Never']])) +
     row('Poster source', 'Auto tries TMDB, then switches to the relay if TMDB is blocked on your network. Pick one to force it.', so('imgsrc', s.imgsrc, [['auto', 'Auto'], ['direct', 'TMDB'], ['proxy', 'Relay']])) +
@@ -10750,51 +10791,138 @@ const lkQOK = async (c, ans) => { for (let i = 0; i < c.q.length; i++) if ((awai
 function lkEl() { let el = document.getElementById('lockscr'); if (!el) { el = document.createElement('div'); el.id = 'lockscr'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Dailies is locked'); document.body.appendChild(el); } return el; }
 const lkLeft = c => Math.max(0, Math.ceil(((c && c.u) - Date.now()) / 1000));
 function lkMsg(t, bad) { const m = document.getElementById('lkM'); if (m) { m.textContent = t || ''; m.classList.toggle('bad', !!bad); } }
-function lkDots() { document.querySelectorAll('#lkD i').forEach((d, i) => d.classList.toggle('on', i < LK.buf.length)); }
-function lkShake() { const b = document.querySelector('#lockscr .lk-b'); if (b) { b.style.animation = 'none'; b.classList.remove('lk-sh'); void b.offsetWidth; b.classList.add('lk-sh'); } }
+function lkDots() {
+  document.querySelectorAll('#lkD i').forEach((d, i) => {
+    const on = i < LK.buf.length, was = d.classList.contains('on'); d.classList.toggle('on', on); d.classList.toggle('cur', i === LK.buf.length);
+    if (on && !was && !lkStill()) { let n = 0; d.classList.add('enc'); clearInterval(d._dt); d._dt = setInterval(() => { d.textContent = lkGlyph(); if (++n > 4) { clearInterval(d._dt); d.textContent = ''; d.classList.remove('enc'); } }, 40); }
+    else if (!on) { clearInterval(d._dt); d.textContent = ''; d.classList.remove('enc'); }
+  });
+}
+function lkShake() { const b = document.querySelector('#lockscr .lk-card'); if (b) { b.style.animation = 'none'; b.classList.remove('lk-sh'); void b.offsetWidth; b.classList.add('lk-sh', 'bad'); lkSweep(); setTimeout(() => b.classList.remove('bad'), 1800); } }
 function lkTick() {
   clearInterval(LK.tm); const c = lkCfg(); if (!c || !lkLeft(c)) return;
   const f = () => { const l = lkLeft(lkCfg()); if (!l) { clearInterval(LK.tm); lkMsg(''); } else lkMsg('Too many tries. Wait ' + l + 's.', true); }; f(); LK.tm = setInterval(f, 1000);
 }
 function lkFail(c) { c.f = (c.f || 0) + 1; if (c.f % 5 === 0) c.u = Date.now() + Math.min(900, 30 * Math.pow(2, c.f / 5 - 1)) * 1000; lkStore(c); }
-const lkHello = () => { const h = new Date().getHours(); return h >= 5 && h < 12 ? 'Good morning' : h >= 12 && h < 17 ? 'Good afternoon' : h >= 17 && h < 22 ? 'Good evening' : 'Welcome back'; };
 const lkLogo = () => { const i = document.querySelector('.brand .logo'); return i && i.src ? '<img class="lk-logo" alt="" src="' + i.src + '">' : ''; };
+const lkStill = () => matchMedia('(prefers-reduced-motion: reduce)').matches || S.set.rm === 'on' || S.set.anim === 'off';
+const LKG = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+=?<>';
+const lkGlyph = () => LKG[Math.floor(Math.random() * LKG.length)];
+/* DecryptedText: every character keeps its own width while it scrambles */
+function lkDecrypt(el, text) {
+  if (!el) return; clearInterval(el._dt); el.setAttribute('aria-label', text);
+  if (lkStill()) { el.textContent = text; return; }
+  el.innerHTML = [...text].map(ch => '<span class="lk-ch" aria-hidden="true"><i>' + E(ch) + '</i><u></u></span>').join('');
+  const cells = [...el.querySelectorAll('.lk-ch')], chars = [...text], step = Math.max(1, chars.length / 14); let done = 0, tick = 0;
+  const paint = () => cells.forEach((c, i) => { const open = i < done || chars[i] === ' '; c.classList.toggle('enc', !open); c.lastChild.textContent = open ? chars[i] : lkGlyph(); });
+  paint(); el._dt = setInterval(() => { if (++tick > 5) done += step; paint(); if (done >= chars.length) clearInterval(el._dt); }, 40);
+}
+/* DriftWall: your posters drifting on a tilted plane */
+function lkWallStop() { cancelAnimationFrame(LK.raf); LK.raf = 0; LK.wall = null; }
+function lkWallStart(el) {
+  lkWallStop(); const host = el.querySelector('.lk-wall'); if (!host) return; host.innerHTML = ''; if (S.set.lkBg === 'plain') return;
+  const W = innerWidth, H = innerHeight, small = W < 700, tw = small ? 104 : W > 1600 ? 200 : 168, th = Math.round(tw * 1.5), gap = 16;
+  const rank = f => (f.fav ? 1000 : 0) + (f.rating || 0) * 100 + (f.seen ? 10 : 0) + Math.random() * 60;
+  let pool = S.films.filter(f => !f.sample); if (pool.length < 6) pool = S.films.slice();
+  const withP = pool.filter(f => f.poster); if (withP.length >= 6) pool = withP;
+  pool = pool.map(f => [rank(f), f]).sort((a, b) => b[0] - a[0]).slice(0, small ? 24 : 40).map(x => x[1]); if (!pool.length) return;
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const cols = Math.max(5, Math.min(20, Math.ceil(W * 1.6 / (tw + gap)) + 1)), per = Math.max(5, Math.ceil(pool.length / cols)), unit = th + gap, copyH = per * unit, copies = Math.ceil(H * 1.9 / copyH) + 2;
+  const tile = f => { const p = palOf(f); return '<div class="lk-tile"><span class="lk-face" style="background:' + E(p.a) + '">' + (f.poster ? '<img alt="" decoding="async" draggable="false" src="' + E(img(small ? 'thumb' : 'poster', f.poster)) + '">' : '<b>' + E(f.title) + '</b>') + '</span></div>'; };
+  host.style.setProperty('--tw', tw + 'px'); host.style.setProperty('--th', th + 'px');
+  let html = '<div class="lk-plane">';
+  for (let c = 0; c < cols; c++) { let col = ''; for (let i = 0; i < per; i++) col += tile(pool[(c * per + i) % pool.length]); html += '<div class="lk-col" data-c="' + c + '"><div class="lk-track">' + col.repeat(copies) + '</div></div>'; }
+  host.innerHTML = html + '</div>';
+  const plane = host.firstChild, tracks = [...host.querySelectorAll('.lk-track')];
+  const w = LK.wall = { px: 0, py: 0, x: 0, y: 0, hot: -1, last: 0, off: tracks.map((_, c) => copyH * ((c * .37) % 1)), vel: tracks.map(() => 0), tile: null, W };
+  const base = tracks.map((_, c) => 30 * (1 + .45 * (((c * .618 + .35) % 1) * 2 - 1)) * (c % 2 ? -1 : 1));
+  const put = () => tracks.forEach((t, c) => { t.style.transform = 'translate3d(0,' + (-w.off[c]) + 'px,0)'; });
+  put(); if (lkStill()) return;
+  const frame = ts => {
+    if (LK.wall !== w) return;
+    const dt = w.last ? Math.min(.05, (ts - w.last) / 1000) : 0; w.last = ts;
+    const damp = 1 - Math.exp(-dt / .12); w.x += (w.px * 4.8 - w.x) * damp; w.y += (-w.py * 4.8 - w.y) * damp;
+    plane.style.transform = 'translate(-50%,-50%) scale(1.18) rotateX(' + (16 + w.y) + 'deg) rotateY(' + (-14 + w.x) + 'deg) translateZ(-120px)';
+    for (let c = 0; c < tracks.length; c++) { const goal = w.hot === c ? 0 : base[c]; w.vel[c] += (goal - w.vel[c]) * (1 - Math.exp(-dt / (goal ? .28 : .16))); w.off[c] = ((w.off[c] + w.vel[c] * dt) % copyH + copyH) % copyH; }
+    put(); LK.raf = requestAnimationFrame(frame);
+  };
+  LK.raf = requestAnimationFrame(frame);
+}
+/* BorderGlow: one sweep of light around the card */
+function lkSweep() {
+  const card = document.querySelector('#lockscr .lk-card'); if (!card || lkStill()) return; cancelAnimationFrame(LK.sw); card.classList.add('sweep'); const t0 = performance.now();
+  const step = now => { const p = Math.min(1, (now - t0) / 2200), e = 1 - Math.pow(1 - p, 3); card.style.setProperty('--ang', (110 + 355 * e) + 'deg'); card.style.setProperty('--px', String(p < .2 ? p / .2 * 100 : p > .7 ? (1 - p) / .3 * 100 : 100)); if (p < 1 && card.isConnected) LK.sw = requestAnimationFrame(step); else card.classList.remove('sweep'); };
+  LK.sw = requestAnimationFrame(step);
+}
+/* ClickSpark */
+function lkSpark(x, y) {
+  const cv = document.querySelector('#lockscr .lk-sparks'); if (!cv || lkStill()) return;
+  const r = Math.min(devicePixelRatio || 1, 2); if (cv.width !== Math.round(innerWidth * r)) { cv.width = Math.round(innerWidth * r); cv.height = Math.round(innerHeight * r); }
+  (LK.sparks || (LK.sparks = [])).push({ x, y, t: performance.now() });
+  if (LK.sraf) return; const c = cv.getContext('2d'), col = getComputedStyle(document.documentElement).getPropertyValue('--ac').trim() || '#e6b94d';
+  const draw = now => {
+    c.setTransform(r, 0, 0, r, 0, 0); c.clearRect(0, 0, innerWidth, innerHeight); c.strokeStyle = col; c.lineWidth = 2.2; c.lineCap = 'round';
+    LK.sparks = LK.sparks.filter(s => now - s.t < 480);
+    for (const s of LK.sparks) { const p = Math.max(0, (now - s.t) / 480), d = 18 + 34 * (1 - Math.pow(1 - p, 3)), len = 13 * Math.pow(1 - p, 1.6); c.globalAlpha = p < .55 ? 1 : 1 - (p - .55) / .45; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; c.beginPath(); c.moveTo(s.x + Math.cos(a) * d, s.y + Math.sin(a) * d); c.lineTo(s.x + Math.cos(a) * (d + len), s.y + Math.sin(a) * (d + len)); c.stroke(); } }
+    LK.sraf = LK.sparks.length ? requestAnimationFrame(draw) : 0;
+  };
+  LK.sraf = requestAnimationFrame(draw);
+}
+const lkHit = k => { const b = document.querySelector('#lockscr [data-k="' + k + '"]'); if (!b) return; const r = b.getBoundingClientRect(); lkSpark(r.left + r.width / 2, r.top + r.height / 2); b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 110); };
 function lkDraw() {
-  const c = lkCfg(), el = lkEl(); if (!c) return; clearInterval(LK.tm); el.classList.remove('lk-out'); const m = LK.rec;
-  const wrap = h => { el.innerHTML = '<div class="lk-b">' + lkLogo() + h + '</div>'; };
+  const c = lkCfg(), el = lkEl(); if (!c) return; clearInterval(LK.tm); clearTimeout(LK.ot); el.classList.remove('lk-go'); const m = LK.rec;
+  let box = el.querySelector('.lk-in-c'); const first = !box;
+  if (first) {
+    el.innerHTML = '<div class="lk-wall" aria-hidden="true"></div><div class="lk-veil"></div><div class="lk-stage"><div class="lk-card"><span class="lk-edge"></span><div class="lk-in-c"></div></div></div><canvas class="lk-sparks" aria-hidden="true" style="width:100%;height:100%"></canvas>';
+    box = el.querySelector('.lk-in-c'); lkWallStart(el); lkSweep();
+  }
+  el.querySelector('.lk-card').classList.remove('bad');
+  const wrap = (title, sub, h, big) => { box.innerHTML = (big ? lkLogo() : '') + '<h2 class="lk-h' + (big ? '' : ' sm') + '" id="lkT"></h2><p class="lk-s">' + sub + '</p>' + h; lkDecrypt(document.getElementById('lkT'), title); };
   if (m === 'menu') {
-    wrap('<p class="lk-k">Dailies</p><h2 class="lk-h">Reset your PIN</h2><p class="lk-s">Prove it is you, then choose a new one.</p><div class="lk-opts">' +
+    wrap('Reset PIN', 'Prove it is you, then choose a new one.', '<div class="lk-opts">' +
       (c.q && c.q.length ? '<button type="button" data-k="mq">Answer my security questions<small>The ones you chose when you set the PIN</small></button>' : '') +
       '<button type="button" data-k="mc">Use my recovery code<small>The 12-character code you saved</small></button></div><button type="button" class="lk-f" data-k="back">Back</button>');
   } else if (m === 'q') {
-    wrap('<p class="lk-k">Dailies</p><h2 class="lk-h">Security questions</h2><p class="lk-s">Answers are not case sensitive.</p><div style="margin-top:20px">' +
+    wrap('Two questions', 'Answers are not case sensitive.', '<div style="margin-top:20px">' +
       c.q.map((q, i) => '<div class="lk-q"><label for="lkQ' + i + '">' + E(q.t) + '</label><input class="inp" id="lkQ' + i + '" autocomplete="off" spellcheck="false"></div>').join('') + '</div><p class="lk-m" id="lkM" role="alert"></p><div class="lk-row"><button type="button" class="btn" data-k="menu">Back</button><button type="button" class="btn pri" data-k="go">Continue</button></div>');
     setTimeout(() => { const i = document.getElementById('lkQ0'); if (i) i.focus(); }, 40); lkTick();
   } else if (m === 'code') {
-    wrap('<p class="lk-k">Dailies</p><h2 class="lk-h">Recovery code</h2><p class="lk-s">Type the code you saved when you set your PIN.</p><div style="margin-top:22px"><input class="inp lk-in" id="lkR" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="16" aria-label="Recovery code"></div><p class="lk-m" id="lkM" role="alert"></p><div class="lk-row"><button type="button" class="btn" data-k="menu">Back</button><button type="button" class="btn pri" data-k="go">Continue</button></div>');
+    wrap('Recovery code', 'Type the code you saved when you set your PIN.', '<div style="margin-top:22px"><input class="inp lk-in" id="lkR" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="16" aria-label="Recovery code"></div><p class="lk-m" id="lkM" role="alert"></p><div class="lk-row"><button type="button" class="btn" data-k="menu">Back</button><button type="button" class="btn pri" data-k="go">Continue</button></div>');
     setTimeout(() => { const i = document.getElementById('lkR'); if (i) i.focus(); }, 40); lkTick();
   } else if (m === 'new') {
-    wrap('<p class="lk-k">Dailies</p><h2 class="lk-h">Choose a new PIN</h2><p class="lk-s">4 to 8 digits.</p><div style="margin-top:22px;display:flex;flex-direction:column;gap:10px"><input class="inp lk-in" id="lkP1" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="New PIN" aria-label="New PIN" style="text-transform:none"><input class="inp lk-in" id="lkP2" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Repeat" aria-label="Repeat new PIN" style="text-transform:none"></div><p class="lk-m" id="lkM" role="alert"></p><div class="lk-row"><button type="button" class="btn pri" data-k="go">Save and open</button></div><button type="button" class="lk-f" data-k="off" style="margin-top:8px">Turn the lock off instead</button>');
+    wrap('New PIN', '4 to 8 digits.', '<div style="margin-top:22px;display:flex;flex-direction:column;gap:10px"><input class="inp lk-in" id="lkP1" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="New PIN" aria-label="New PIN" style="text-transform:none"><input class="inp lk-in" id="lkP2" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Repeat" aria-label="Repeat new PIN" style="text-transform:none"></div><p class="lk-m" id="lkM" role="alert"></p><div class="lk-row"><button type="button" class="btn pri" data-k="go">Save and open</button></div><button type="button" class="lk-f" data-k="off" style="margin-top:8px">Turn the lock off instead</button>');
     setTimeout(() => { const i = document.getElementById('lkP1'); if (i) i.focus(); }, 40);
   } else {
-    wrap('<p class="lk-k">Dailies</p><h2 class="lk-h">' + lkHello() + '</h2><p class="lk-s">Enter your PIN to continue</p><div class="lk-d" id="lkD" aria-hidden="true">' + '<i></i>'.repeat(c.n || 4) + '</div><p class="lk-m" id="lkM" role="alert"></p>' +
+    wrap('Dailies', '<span class="lk-shine">Enter your PIN</span>', '<div class="lk-d" id="lkD" aria-hidden="true">' + '<i></i>'.repeat(c.n || 4) + '</div><p class="lk-m" id="lkM" role="alert"></p>' +
       '<div class="lk-pad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => '<button type="button" data-k="' + n + '" aria-label="' + n + '">' + n + '</button>').join('') + '<span></span><button type="button" data-k="0" aria-label="0">0</button><button type="button" class="sm" data-k="del" aria-label="Delete">⌫</button></div>' +
-      '<button type="button" class="lk-f" data-k="forgot">Forgot your PIN?</button><p class="lk-foot">Locked · Shift L</p>');
+      '<button type="button" class="lk-f" data-k="forgot">Forgot your PIN?</button>', true);
     lkDots(); lkTick();
   }
 }
+document.addEventListener('pointerdown', e => { const b = e.target.closest && e.target.closest('#lockscr button'); if (b) lkSpark(e.clientX, e.clientY); }, true);
+document.addEventListener('pointermove', e => {
+  if (!document.documentElement.classList.contains('locked')) return; const card = document.querySelector('#lockscr .lk-card'); if (!card) return;
+  const key = e.target.closest && e.target.closest('.lk-pad button'); if (key) { const k = key.getBoundingClientRect(); key.style.setProperty('--mx', (e.clientX - k.left) + 'px'); key.style.setProperty('--my', (e.clientY - k.top) + 'px'); }
+  const r = card.getBoundingClientRect(), cx = r.width / 2, cy = r.height / 2, dx = e.clientX - r.left - cx, dy = e.clientY - r.top - cy;
+  if (!card.classList.contains('sweep')) { card.style.setProperty('--px', String(Math.min(1, Math.max(Math.abs(dx) / cx, Math.abs(dy) / cy)) * 100)); card.style.setProperty('--ang', ((Math.atan2(dy, dx) * 180 / Math.PI + 450) % 360) + 'deg'); }
+  const w = LK.wall; if (!w || e.pointerType === 'touch') return; w.px = e.clientX / innerWidth - .5; w.py = e.clientY / innerHeight - .5;
+  const over = card.contains(e.target) ? null : document.elementsFromPoint(e.clientX, e.clientY).find(n => n.classList && n.classList.contains('lk-tile'));
+  if (over !== w.tile) { if (w.tile) w.tile.classList.remove('hot'); w.tile = over || null; if (over) over.classList.add('hot'); w.hot = over ? +over.closest('.lk-col').dataset.c : -1; }
+});
+addEventListener('resize', () => { if (!document.documentElement.classList.contains('locked')) return; const el = document.getElementById('lockscr'); if (el && LK.wall && Math.abs(LK.wall.W - innerWidth) > 40) lkWallStart(el); });
 async function lkKey(d) {
   const c = lkCfg(); if (!c || LK.busy || LK.rec || lkLeft(c) || LK.buf.length >= (c.n || 4)) return;
   LK.buf += d; lkDots(); if (LK.buf.length < (c.n || 4)) return;
   LK.busy = true; const ok = await lkPinOK(c, LK.buf); LK.busy = false;
   if (ok) { c.f = 0; c.u = 0; lkStore(c); lkOpen(); return; }
   lkFail(c); LK.buf = ''; lkShake(); lkDots();
-  if (lkLeft(c)) lkTick(); else lkMsg('That is not the right PIN.', true);
+  if (lkLeft(c)) lkTick(); else { lkMsg('', true); lkDecrypt(document.getElementById('lkM'), 'Wrong PIN'); }
 }
 function lkOpen() {
-  clearInterval(LK.tm); LK.buf = ''; LK.rec = false; const el = document.getElementById('lockscr'), h = document.documentElement;
-  if (el && !matchMedia('(prefers-reduced-motion: reduce)').matches) { el.classList.add('lk-out'); setTimeout(() => { h.classList.remove('locked'); el.innerHTML = ''; el.classList.remove('lk-out'); }, 300); }
-  else { h.classList.remove('locked'); if (el) el.innerHTML = ''; }
+  clearInterval(LK.tm); clearTimeout(LK.ot); LK.buf = ''; LK.rec = false; const el = document.getElementById('lockscr'), h = document.documentElement;
+  const done = () => { h.classList.remove('locked'); lkWallStop(); if (el) { el.innerHTML = ''; el.classList.remove('lk-go'); } };
+  if (!el || lkStill()) return done();
+  lkDecrypt(document.getElementById('lkT'), 'Welcome'); LK.ot = setTimeout(() => { el.classList.add('lk-go'); LK.ot = setTimeout(done, 680); }, 260);
 }
 function lkLock() {
   if (!lkCfg()) return false; try { if (typeof ST !== 'undefined' && ST.open) stClose(); } catch (e) { }
@@ -10828,7 +10956,7 @@ window.addEventListener('keydown', e => {
   const h = document.documentElement;
   if (h.classList.contains('locked')) {
     const inp = e.target && e.target.matches && e.target.matches('#lockscr input');
-    if (!inp) { if (!LK.rec && /^\d$/.test(e.key)) lkKey(e.key); else if (!LK.rec && e.key === 'Backspace') { LK.buf = LK.buf.slice(0, -1); lkDots(); } if (e.key !== 'Tab') e.preventDefault(); }
+    if (!inp) { if (!LK.rec && /^\d$/.test(e.key)) { lkHit(e.key); lkKey(e.key); } else if (!LK.rec && e.key === 'Backspace') { LK.buf = LK.buf.slice(0, -1); lkDots(); } if (e.key !== 'Tab') e.preventDefault(); }
     else if (e.key === 'Enter') { e.preventDefault(); lkGo(); }
     e.stopImmediatePropagation(); return;
   }
@@ -10843,7 +10971,7 @@ function lkRows(row, so, s) {
   const c = lkCfg();
   return row('App lock', c ? 'A PIN is asked whenever Dailies opens' + (c.q && c.q.length ? ', with security questions if you forget it' : '') + '. It keeps casual eyes out. Your data still sits in this browser, so it is a privacy screen, not encryption. Shift L locks it quickly.' : 'Ask for a PIN when Dailies opens, with security questions only you can answer. A privacy screen for a personal diary.',
     c ? '<button type="button" class="btn sm" data-act="lknow">Lock now</button><button type="button" class="btn sm" data-act="lkset">Change PIN</button><button type="button" class="btn sm danger" data-act="lkoff">Turn off</button>' : '<button type="button" class="btn sm" data-act="lkset">Set a PIN</button>') +
-    (c ? row('Ask again after', 'When you leave Dailies and come back.', so('lkMin', s.lkMin, [['0', 'At once'], ['1', '1 min'], ['5', '5 min'], ['30', '30 min'], ['never', 'Only on open']])) : '');
+    (c ? row('Ask again after', 'When you leave Dailies and come back.', so('lkMin', s.lkMin, [['0', 'At once'], ['1', '1 min'], ['5', '5 min'], ['30', '30 min'], ['never', 'Only on open']])) + row('Lock screen background', 'Your posters drifting behind the PIN, or a plain screen if you would rather show nothing.', so('lkBg', s.lkBg, [['posters', 'My posters'], ['plain', 'Plain']])) : '');
 }
 const lkBack = () => { stTab = 'data'; openSettings(); };
 const lkField = (id, lab) => '<div class="field" style="margin-bottom:10px"><label for="' + id + '">' + lab + '</label><input class="inp" id="' + id + '" type="password" inputmode="numeric" autocomplete="off" maxlength="8" pattern="[0-9]*"></div>';
@@ -10913,6 +11041,114 @@ function offRows(row) {
 }
 ACT.offinst = () => { const e = OFF.ev; if (!e) return; e.prompt(); e.userChoice.finally(() => { OFF.ev = null; }); };
 ACT.offclear = async () => { try { for (const k of await caches.keys()) if (k.startsWith('dl-')) await caches.delete(k); toast('Offline copy cleared. It refills as you browse.'); } catch (e) { toast('Could not clear it'); } };
+
+/* ===== Film quotes: real lines from Wikiquote, the official tagline as a backup ===== */
+const QTK = 'dailies.qt', QT = { all: null, busy: false, pick: {}, tn: null, tm: 0 };
+const qtAll = () => { if (!QT.all) { try { QT.all = JSON.parse(localStorage.getItem(QTK) || '{}') || {}; } catch (e) { QT.all = {}; } } return QT.all; };
+const qtSave = () => { clearTimeout(QT.tm); QT.tm = setTimeout(() => { try { localStorage.setItem(QTK, JSON.stringify(QT.all || {})); } catch (e) { /* storage full: quotes just refetch */ } }, 700); };
+const qtGet = f => qtAll()[String(f.id)];
+async function qtFetch(url) {
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), 12000);
+  try { const r = await fetch(url, { signal: ac.signal }); if (!r.ok) throw new Error('http ' + r.status); return await r.json(); } finally { clearTimeout(t); }
+}
+const qtClean = x => { let t = String(x || ''); for (let i = 0; i < 4; i++) t = t.replace(/\{\{[^{}]*\}\}/g, ''); return t.replace(/<ref[^>]*\/>/gi, '').replace(/<ref[^>]*>[\s\S]*?<\/ref>/gi, '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\[\[(?:File|Image|Category):[^\]]*\]\]/gi, '').replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, '$1').replace(/\[\[([^\]]*)\]\]/g, '$1').replace(/\[https?:[^\s\]]+\s*([^\]]*)\]/g, '$1').replace(/'{2,}/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/\s+/g, ' ').trim().replace(/^[“"]+|[”"]+$/g, '').trim(); };
+function qtParse(wt) {
+  const out = [], seen = new Set(), BAD = /^(taglines?|cast|see also|external links|trivia|references|sourced|about|plot|crew|awards|misattributed|disputed|unsourced|production|release|dialogue from trailers?|soundtrack|further reading)\b/i; let skip = false;
+  for (const raw of String(wt || '').split('\n')) {
+    const h = raw.match(/^=+\s*(.*?)\s*=+\s*$/); if (h) { skip = BAD.test(qtClean(h[1])); continue; } if (skip) continue;
+    let who = '', txt = '', m = raw.match(/^\s*:+\s*'''\s*(.+?)\s*:?\s*'''\s*:?\s*(.+)$/);
+    if (m) { who = qtClean(m[1]); txt = m[2]; }
+    else { m = raw.match(/^\*(?!\*)\s*(.+)$/); if (!m) continue; txt = m[1]; const n = txt.match(/^'''\s*(.+?)\s*:?\s*'''\s*:?\s*(.+)$/); if (n) { who = qtClean(n[1]); txt = n[2]; } }
+    txt = qtClean(txt); who = who.replace(/:$/, '').trim();
+    if (txt.length < 22 || txt.length > 240 || /^[(\[]/.test(txt) || /https?:|\||\{\{|==/.test(txt) || who.length > 38) continue;
+    const k = txt.toLowerCase(); if (seen.has(k)) continue; seen.add(k); out.push({ t: txt, w: who }); if (out.length >= 6) break;
+  }
+  return out;
+}
+async function qtWiki(f) {
+  const t = String(f.title || '').replace(/[|#<>[\]{}]/g, ' ').trim(); if (!t) return [];
+  const cands = [f.year ? t + ' (' + f.year + ' film)' : '', t + ' (film)', t].filter(Boolean), A = 'https://en.wikiquote.org/w/api.php?format=json&origin=*&redirects=1';
+  const j = await qtFetch(A + '&action=query&titles=' + encodeURIComponent(cands.join('|'))), Q = j.query || {}, byT = {};
+  Object.values(Q.pages || {}).forEach(p => { if (p && p.missing === undefined && p.pageid) byT[p.title] = p; });
+  const res = c => { let x = c; (Q.normalized || []).forEach(n => { if (n.from === x) x = n.to; }); (Q.redirects || []).forEach(r => { if (r.from === x) x = r.to; }); return x; };
+  for (const c of cands) {
+    const page = byT[res(c)]; if (!page) continue;
+    const p = await qtFetch(A + '&action=parse&prop=wikitext&page=' + encodeURIComponent(page.title)), wt = (p.parse && p.parse.wikitext && p.parse.wikitext['*']) || '';
+    if (c === t && (!/\bfilm\b/i.test(wt.slice(0, 2500)) || /\{\{disambig/i.test(wt))) continue;
+    const q = qtParse(wt); if (q.length) return q;
+  }
+  return [];
+}
+async function qtOne(f) {
+  const C = qtAll(); let q = await qtWiki(f), src = 'wq';
+  if (!q.length) { const tg = String(f.tagline || '').trim(); src = tg ? 'tag' : 'none'; q = tg ? [{ t: tg, w: '' }] : []; }
+  C[String(f.id)] = { q, src, at: Date.now() }; qtSave(); return C[String(f.id)];
+}
+async function qtRun() {
+  if (QT.busy || S.set.qt === false || navigator.onLine === false) return; QT.busy = true;
+  try {
+    const C = qtAll(), now = Date.now(), D = 864e5;
+    const due = S.films.filter(f => !f.sample && f.title && (() => { const r = C[String(f.id)]; return !r || (r.src !== 'wq' && now - r.at > 45 * D); })())
+      .sort((a, b) => (b.fav ? 1 : 0) - (a.fav ? 1 : 0) || (b.rating || 0) - (a.rating || 0) || (b.seen ? 1 : 0) - (a.seen ? 1 : 0));
+    let n = 0, fails = 0;
+    for (const f of due) {
+      if (n >= 100 || fails >= 3 || S.set.qt === false) break;
+      try { await qtOne(f); fails = 0; } catch (e) { fails++; } n++;
+      await new Promise(r => setTimeout(r, 350));
+    }
+    if (n && route === 'tonight') qtTonight();
+  } finally { QT.busy = false; }
+}
+const qtInner = (f, r, i) => { const q = r.q[i % r.q.length]; return '<blockquote class="qt-q">' + E(q.t) + '</blockquote><div class="qt-f"><span>' + (q.w ? E(q.w) + ' · ' : '') + (r.src === 'wq' ? 'From the script' : 'Official tagline') + '</span><span class="qt-b">' + (r.q.length > 1 ? '<button type="button" class="btn sm ghost" data-act="qtnext" data-id="' + E(f.id) + '">Another</button>' : '') + '<button type="button" class="btn sm ghost" data-act="qtcard" data-id="' + E(f.id) + '" data-i="' + (i % r.q.length) + '">Save as image</button></span></div>'; };
+function qtBlock(f) {
+  if (S.set.qt === false) return ''; const r = qtGet(f); if (!r || !r.q.length) return '';
+  const k = String(f.id); if (QT.pick[k] == null) QT.pick[k] = Math.floor(Math.random() * r.q.length);
+  return '<section class="qt" id="qtBox">' + qtInner(f, r, QT.pick[k]) + '</section>';
+}
+async function qtEnsure(f) {
+  if (S.set.qt === false || navigator.onLine === false) return; const slot = () => document.querySelector('#qtSlot[data-id="' + String(f.id).replace(/"/g, '') + '"]');
+  if (!slot() || slot().children.length) return; let r = qtGet(f);
+  if (!r) { try { r = await qtOne(f); } catch (e) { return; } }
+  const s = slot(); if (s && !s.children.length) s.innerHTML = qtBlock(f);
+}
+ACT.qtnext = a => { const f = byId(a.dataset.id), r = f && qtGet(f); if (!r) return; const k = String(f.id); QT.pick[k] = ((QT.pick[k] || 0) + 1) % r.q.length; const b = document.getElementById('qtBox'); if (b) b.innerHTML = qtInner(f, r, QT.pick[k]); };
+/* Tonight: a line from one of your films */
+function qtTonightPick(force) {
+  const C = qtAll(); if (!force && QT.tn && Date.now() - QT.tn.at < 20 * 60000 && byId(QT.tn.id) && C[String(QT.tn.id)]) return QT.tn;
+  const pool = S.films.filter(f => !f.sample && C[String(f.id)] && C[String(f.id)].q.length), real = pool.filter(f => C[String(f.id)].src === 'wq'), from = real.length >= 3 ? real : pool;
+  if (!from.length) return null; const f = from[Math.floor(Math.random() * from.length)], r = C[String(f.id)];
+  return (QT.tn = { id: f.id, i: Math.floor(Math.random() * r.q.length), at: Date.now() });
+}
+function qtTonightHTML(force) {
+  if (S.set.qt === false) return ''; const p = qtTonightPick(force); if (!p) return ''; const f = byId(p.id), r = qtGet(f), q = r.q[p.i % r.q.length];
+  return '<section class="qt qt-big" id="qtTn">' + (f.poster ? '<img class="qt-po" data-act="film" data-id="' + E(f.id) + '" src="' + E(img('thumb', f.poster)) + '" alt="' + E(f.title) + '">' : '') +
+    '<div><p class="qt-k">A line for tonight</p><blockquote class="qt-q">' + E(q.t) + '</blockquote><div class="qt-f"><span>' + (q.w ? E(q.w) + ', ' : '') + '<i>' + E(f.title) + '</i>' + (f.year ? ' (' + f.year + ')' : '') + '</span><span class="qt-b"><button type="button" class="btn sm ghost" data-act="qttn">Another</button><button type="button" class="btn sm ghost" data-act="qtcard" data-id="' + E(f.id) + '" data-i="' + (p.i % r.q.length) + '">Save as image</button></span></div></div></section>';
+}
+function qtTonight() { const h = document.querySelector('#view .pagehead'); if (!h || document.getElementById('qtTn')) return; const t = qtTonightHTML(false); if (t) h.insertAdjacentHTML('afterend', t); }
+ACT.qttn = () => { const el = document.getElementById('qtTn'), t = qtTonightHTML(true); if (el && t) { const d = document.createElement('div'); d.innerHTML = t; el.replaceWith(d.firstChild); } };
+{ const _tr = PAGES.tonight.render; PAGES.tonight.render = function () { const r = _tr.apply(this, arguments); qtTonight(); return r; }; }
+/* Save a quote as a picture */
+async function qtCard(f, q) {
+  await dlFonts(); const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d'), pal = palOf(f), pad = Math.round(W * .1);
+  await dlFilmBack(c, W, H, f, pal); c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  c.fillStyle = 'rgba(255,255,255,.2)'; c.font = 'italic 400 ' + Math.round(W * .3) + 'px Newsreader'; c.fillText('\u201C', pad - 14, Math.round(H * .27));
+  const fit = dlWrapFit(c, q.t, z => 'italic 400 ' + z + 'px Newsreader', Math.round(W * .072), W - pad * 2, 10, Math.round(W * .038)), lh = fit.z * 1.3, top = Math.round(H * .5 - (fit.lines.length * lh) / 2 + fit.z * .6);
+  c.font = 'italic 400 ' + fit.z + 'px Newsreader'; c.fillStyle = '#fff'; fit.lines.forEach((l, i) => c.fillText(l, pad, top + i * lh));
+  const y = top + fit.lines.length * lh + 26;
+  if (q.w) { c.font = '600 ' + Math.round(W * .028) + 'px "Instrument Sans"'; c.fillStyle = 'rgba(255,255,255,.72)'; if ('letterSpacing' in c) c.letterSpacing = '3px'; c.fillText('\u2014 ' + q.w.toUpperCase(), pad, y); if ('letterSpacing' in c) c.letterSpacing = '0px'; }
+  c.fillStyle = 'rgba(255,255,255,.28)'; c.fillRect(pad, H - 300, 90, 3);
+  c.fillStyle = '#fff'; const tf = dlWrapFit(c, f.title.toUpperCase(), z => '800 ' + z + 'px "Big Shoulders Display"', Math.round(W * .085), W - pad * 2 - 140, 2, Math.round(W * .05));
+  c.font = '800 ' + tf.z + 'px "Big Shoulders Display"'; tf.lines.forEach((l, i) => c.fillText(l, pad, H - 190 + i * tf.z * 1.02));
+  const dn = f.directors && f.directors[0] ? (f.directors[0].name || f.directors[0]) : '';
+  c.font = '500 ' + Math.round(W * .03) + 'px "Instrument Sans"'; c.fillStyle = 'rgba(255,255,255,.6)'; c.fillText([f.year, dn].filter(Boolean).join('  \u00B7  '), pad, H - 190 + tf.lines.length * tf.z * 1.02 + 14);
+  dlLogo(c, W - pad - 58, H - 120, 1.6);
+  return new Promise(res => cv.toBlob(res, 'image/png'));
+}
+ACT.qtcard = async a => {
+  const f = byId(a.dataset.id), r = f && qtGet(f); if (!r) return; const q = r.q[(+a.dataset.i || 0) % r.q.length]; toast('Making your picture…');
+  try { const b = await qtCard(f, q); stDownload(b, 'quote-' + String(f.title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.png'); toast('Saved'); } catch (e) { toast('Could not make the picture'); }
+};
+setTimeout(() => { qtRun(); }, 14000);
 </script>
 </body>
 </html>
