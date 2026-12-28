@@ -2733,6 +2733,10 @@ html.nofx .wz *,html.nofx .wz::before,html.nofx .qs-ray,html.rm .wz *,html.rm .w
 @media (hover:none){.fm-band{display:none}}
 @media (prefers-reduced-motion:reduce){.pod-c,.pod-fan i,.chx{transition:none}.fm-run{animation:none}.fm-band,.fm-band>span{transition:none}}
 .ppx-grid>:nth-child(2),.ppx-reel>:nth-child(2){--d:1}.ppx-grid>:nth-child(3),.ppx-reel>:nth-child(3){--d:2}.ppx-grid>:nth-child(4),.ppx-reel>:nth-child(4){--d:3}.ppx-grid>:nth-child(5),.ppx-reel>:nth-child(5){--d:4}.ppx-grid>:nth-child(6),.ppx-reel>:nth-child(6){--d:5}.ppx-grid>:nth-child(7),.ppx-reel>:nth-child(7){--d:6}.ppx-grid>:nth-child(8),.ppx-reel>:nth-child(8){--d:7}.ppx-grid>:nth-child(9),.ppx-reel>:nth-child(9){--d:8}.ppx-grid>:nth-child(10),.ppx-reel>:nth-child(10){--d:9}.ppx-grid>:nth-child(11),.ppx-reel>:nth-child(11){--d:10}.ppx-grid>:nth-child(12),.ppx-reel>:nth-child(12){--d:11}
+/* diary rows far off screen are not styled or laid out until you get near them */
+.de{content-visibility:auto;contain-intrinsic-size:auto 98px}
+#view.cv-all .de{content-visibility:visible}
+@media (max-width:700px){.de{contain-intrinsic-size:auto 128px}}
 </style></head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -3286,16 +3290,21 @@ ACT.pillx = () => { hy.err = null; pill(); };
 const dockWant = () => route === 'shelf' && innerWidth >= 1180 && S.films.length > 0;
 let _lastRt = '';
 function refresh(opt = {}) {
+  const sy = window.scrollY; /* read first: after any write this would restyle the page that is about to be replaced */
   document.body.dataset.route = route;
   if (route !== _lastRt && !opt.noView) { _lastRt = route; const v = document.getElementById('view'); if (v) { if (v.classList.contains('pg-in')) { v.classList.remove('pg-in'); void v.offsetWidth; } v.classList.add('pg-in'); clearTimeout(refresh._t); refresh._t = setTimeout(() => v.classList.remove('pg-in'), 900); } }
   document.body.classList.toggle('dock-on', dockWant());
   renderRail();
-  const P = PAGES[route], sy = window.scrollY;
+  if (!dockWant()) syncAccent();
+  const P = PAGES[route];
+  if (sy > 0 && !opt.noView) cvAll();
   if (P && !opt.noView) { P.render(); if (sy > 0 && window.scrollY !== sy) window.scrollTo({ top: sy, behavior: 'instant' }); if (P.after) P.after(); }
   if (typeof renderDock === 'function') renderDock();
   if (typeof panelOpen === 'function' && panelOpen() && !opt.noPanel && typeof renderPanel === 'function') renderPanel();
 }
 function commit(opt) { bump(); save(); refresh(opt); }
+let cvT = 0;
+function cvAll() { const v = document.getElementById('view'); if (!v) return; v.classList.add('cv-all'); clearTimeout(cvT); cvT = setTimeout(() => v.classList.remove('cv-all'), 1200); }
 const touch = f => { if (f && f.sample) f.sample = false; };
 function renderRail() {
   $$('[data-r]').forEach(a => { const on = a.dataset.r === route || (route === 'badges' && a.dataset.r === 'insights'); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -4538,6 +4547,7 @@ ACT.dday = a => {
   let el = $('.de[data-d="' + a.dataset.d + '"]');
   for (let g = 0; !el && g < 30; g++) { const z = $('#view .lz'); if (!z) break; lzMore(z); el = $('.de[data-d="' + a.dataset.d + '"]'); }
   if (!el) return;
+  cvAll();
   el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
   el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
 };
@@ -5775,27 +5785,39 @@ function dlKey(id) { const d = dls(); return [id === 'world' ? S.films.reduce((a
 async function dlWaitPals(tok) {
   for (let i = 0; i < 30 && (palBusy > 0 || (palQ.length && !(palFails >= 4 && !palOk))); i++) { await dlSleep(150); if (tok != null && tok !== dlTok) return; }
 }
-let dlTok = 0, dlJump = '';
+let dlTok = 0, dlJump = '', dlIO = null;
+/* previews are drawn as their cards come near the screen, one at a time, so opening Downloads does not draw them all at once */
 async function dlPreviews() {
-  const tok = ++dlTok; await dlFonts(); ensurePals(); await dlWaitPals(tok);
-  const F = DLF[dls().fmt], s = .34;
+  const tok = ++dlTok; if (dlIO) { dlIO.disconnect(); dlIO = null; }
+  await dlFonts(); ensurePals(); await dlWaitPals(tok);
+  if (tok !== dlTok || route !== 'downloads') return;
+  const F = DLF[dls().fmt], s = .34, queue = []; let busy = false;
+  const pump = async () => {
+    if (busy) return; busy = true;
+    while (queue.length) {
+      if (tok !== dlTok || route !== 'downloads') break;
+      const cv = queue.shift(); if (!cv.isConnected) continue;
+      const id = cv.dataset.dlc, key = dlKey(id), sk = cv.nextElementSibling, c = cv.getContext('2d');
+      c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.scale(s, s);
+      try {
+        await DL[id].draw(c, F.w, F.h, dlData(id));
+        if (tok !== dlTok) break;
+        const cp = document.createElement('canvas'); cp.width = cv.width; cp.height = cv.height; cp.getContext('2d').drawImage(cv, 0, 0);
+        dlCache.set(key, cp); if (dlCache.size > 60) dlCache.delete(dlCache.keys().next().value);
+        if (sk) sk.remove();
+      } catch (e) { console.error(e); if (sk) sk.textContent = 'Could not render this preview'; }
+      await dlSleep(0);
+    }
+    busy = false;
+  };
+  if ('IntersectionObserver' in window) dlIO = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) { dlIO.unobserve(en.target); queue.push(en.target); } }); pump(); }, { rootMargin: '150px 0px' });
   for (const id of dlIds()) {
-    if (tok !== dlTok || route !== 'downloads') return;
     const cv = $('[data-dlc="' + id + '"]'); if (!cv) continue;
-    const key = dlKey(id), hit = dlCache.get(key), sk = cv.nextElementSibling;
+    const hit = dlCache.get(dlKey(id)), sk = cv.nextElementSibling;
     cv.width = Math.round(F.w * s); cv.height = Math.round(F.h * s);
-    const c = cv.getContext('2d');
-    if (hit) { c.drawImage(hit, 0, 0); if (sk) sk.remove(); continue; }
-    c.scale(s, s);
-    try {
-      await DL[id].draw(c, F.w, F.h, dlData(id));
-      if (tok !== dlTok) return;
-      const cp = document.createElement('canvas'); cp.width = cv.width; cp.height = cv.height; cp.getContext('2d').drawImage(cv, 0, 0);
-      dlCache.set(key, cp); if (dlCache.size > 60) dlCache.delete(dlCache.keys().next().value);
-      if (sk) sk.remove();
-    } catch (e) { console.error(e); if (sk) sk.textContent = 'Could not render this preview'; }
-    await dlSleep(0);
+    if (hit) { cv.getContext('2d').drawImage(hit, 0, 0); if (sk) sk.remove(); } else if (dlIO) dlIO.observe(cv); else queue.push(cv);
   }
+  pump();
   if (dlJump) { const el = $('.dl-card[data-d="' + dlJump + '"]'); dlJump = ''; if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
 }
 async function dlBlob(id) {
