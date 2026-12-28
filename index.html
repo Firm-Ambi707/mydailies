@@ -2642,6 +2642,97 @@ html.nofx .wz *,html.nofx .wz::before,html.nofx .qs-ray,html.rm .wz *,html.rm .w
 #srBody.sa .scl-cg{animation:srDeal .5s .1s cubic-bezier(.2,.7,.2,1) backwards}
 .sr-rail>:nth-child(2),.sr-grid>:nth-child(2),.sr-list>:nth-child(2),.sr-sbig>:nth-child(2),.sr-sg>:nth-child(2){--i:1}.sr-rail>:nth-child(3),.sr-grid>:nth-child(3),.sr-list>:nth-child(3),.sr-sbig>:nth-child(3),.sr-sg>:nth-child(3){--i:2}.sr-rail>:nth-child(4),.sr-grid>:nth-child(4),.sr-list>:nth-child(4),.sr-sbig>:nth-child(4),.sr-sg>:nth-child(4){--i:3}.sr-rail>:nth-child(5),.sr-grid>:nth-child(5),.sr-list>:nth-child(5),.sr-sbig>:nth-child(5),.sr-sg>:nth-child(5){--i:4}.sr-rail>:nth-child(6),.sr-grid>:nth-child(6),.sr-list>:nth-child(6),.sr-sbig>:nth-child(6),.sr-sg>:nth-child(6){--i:5}.sr-rail>:nth-child(7),.sr-grid>:nth-child(7),.sr-list>:nth-child(7),.sr-sbig>:nth-child(7),.sr-sg>:nth-child(7){--i:6}.sr-rail>:nth-child(8),.sr-grid>:nth-child(8),.sr-list>:nth-child(8),.sr-sbig>:nth-child(8),.sr-sg>:nth-child(8){--i:7}.sr-rail>:nth-child(9),.sr-grid>:nth-child(9),.sr-list>:nth-child(9),.sr-sbig>:nth-child(9),.sr-sg>:nth-child(9){--i:8}.sr-rail>:nth-child(10),.sr-grid>:nth-child(10),.sr-list>:nth-child(10),.sr-sbig>:nth-child(10),.sr-sg>:nth-child(10){--i:9}.sr-rail>:nth-child(11),.sr-grid>:nth-child(11),.sr-list>:nth-child(11),.sr-sbig>:nth-child(11),.sr-sg>:nth-child(11){--i:10}.sr-rail>:nth-child(12),.sr-grid>:nth-child(12),.sr-list>:nth-child(12),.sr-sbig>:nth-child(12),.sr-sg>:nth-child(12){--i:11}.sr-rail>:nth-child(13),.sr-grid>:nth-child(13),.sr-list>:nth-child(13),.sr-sbig>:nth-child(13),.sr-sg>:nth-child(13){--i:12}.sr-rail>:nth-child(14),.sr-grid>:nth-child(14),.sr-list>:nth-child(14),.sr-sbig>:nth-child(14),.sr-sg>:nth-child(14){--i:13}
 .sr-act>:nth-child(2){--i:1}.sr-act>:nth-child(3){--i:2}.sr-act>:nth-child(4){--i:3}.sr-act>:nth-child(5){--i:4}.sr-act>:nth-child(6){--i:5}.sr-act>:nth-child(7){--i:6}.sr-act>:nth-child(8){--i:7}.sr-act>:nth-child(9){--i:8}.sr-act>:nth-child(10){--i:9}.sr-act>:nth-child(11){--i:10}.sr-act>:nth-child(12){--i:11}.sr-act>:nth-child(13){--i:12}.sr-act>:nth-child(14){--i:13}.sr-act>:nth-child(15){--i:14}.sr-act>:nth-child(16){--i:15}.sr-act>:nth-child(17){--i:16}.sr-act>:nth-child(18){--i:17}.sr-act>:nth-child(19){--i:18}.sr-act>:nth-child(20){--i:19}.sr-act>:nth-child(21){--i:20}.sr-act>:nth-child(22){--i:21}.sr-act>:nth-child(23){--i:22}.sr-act>:nth-child(24){--i:23}.sr-act>:nth-child(25){--i:24}.sr-act>:nth-child(26){--i:25}.sr-act>:nth-child(27){--i:26}.sr-act>:nth-child(28){--i:27}.sr-act>:nth-child(29){--i:28}.sr-act>:nth-child(30){--i:29}
+
+/* ===== People: profile cards, chroma portraits, marquee rows ===== */
+.tools .seg{position:relative}.seg.has-pill button.on{background:transparent}
+.ppx-pill{position:absolute;left:0;top:0;border-radius:5px;background:var(--ink);pointer-events:none;z-index:0}
+.seg.has-pill button{position:relative;z-index:1}
+.pp-st{gap:10px 34px;margin-bottom:20px}.pp-st li{display:flex;flex-direction:column;line-height:1.3}.pp-st b{font:800 30px/1.05 var(--f-d);font-variant-numeric:tabular-nums}
+.pod{display:grid;grid-template-columns:1fr 1.14fr 1fr;gap:22px;align-items:end;max-width:980px;margin:8px auto 40px}
+.pod-c{position:relative;border-radius:22px;transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:0 22px 44px -18px color-mix(in srgb,var(--c1) 70%,#000)}
+.pod-c.p1{order:2}.pod-c.p2{order:1}.pod-c.p3{order:3}
+.pod-m{display:block;position:relative;width:100%;aspect-ratio:10/14;border:0;padding:0;border-radius:inherit;overflow:hidden;background:linear-gradient(160deg,var(--c1),var(--c2));color:#fff;text-align:left;isolation:isolate}
+.pod-ph{position:absolute;inset:0}.pod-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.pod-ph em{position:absolute;inset:0 0 25%;display:grid;place-items:center;font:800 120px/1 var(--f-d);font-style:normal;color:rgba(255,255,255,.35)}
+.pod-c:hover .pod-ph img{transform:scale(1.05)}
+.pod-m::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(to top,rgba(6,6,8,.94) 8%,rgba(6,6,8,.55) 34%,transparent 58%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);pointer-events:none;z-index:1}
+/* ProfileCard foil, in the colours of their own films */
+.pod-foil{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s;mix-blend-mode:soft-light;background:radial-gradient(circle at var(--x,50%) var(--y,30%),rgba(255,255,255,.9),transparent 42%),repeating-linear-gradient(115deg,var(--c1) 0 7%,#fff 10%,var(--c2) 14% 21%)}
+.pod-c:hover .pod-foil{opacity:.75}
+.pod-rk{position:absolute;z-index:3;left:14px;top:4px;font:800 74px/1 var(--f-d);color:transparent;-webkit-text-stroke:1.6px rgba(255,255,255,.85)}
+.p1 .pod-rk{font-size:100px;-webkit-text-stroke-color:#f0c35c}
+.pod-t{position:absolute;z-index:3;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;gap:5px}
+.pod-t b{font:800 clamp(20px,2.2vw,30px)/1.02 var(--f-d);text-transform:uppercase;overflow-wrap:anywhere}
+.p1 .pod-t b{font-size:clamp(24px,2.8vw,38px)}
+.pod-t small{font-size:12.5px;color:rgba(255,255,255,.75)}
+.pod-fan{display:block;position:relative;height:66px;margin-bottom:4px}
+.pod-fan i{position:absolute;left:0;bottom:0;width:42px;height:62px;border-radius:5px;overflow:hidden;box-shadow:0 6px 14px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.2);transform-origin:50% 100%;transform:translateX(calc(var(--i)*22px)) rotate(calc((var(--i) - (var(--n) - 1)/2)*5deg));transition:transform .45s cubic-bezier(.34,1.5,.5,1)}
+.pod-fan i img{width:100%;height:100%;object-fit:cover;display:block}
+.pod-c:hover .pod-fan i{transform:translateX(calc(var(--i)*46px)) translateY(-6px) rotate(calc((var(--i) - (var(--n) - 1)/2)*3deg))}
+.pod-c>.pc-b{position:absolute;z-index:4;top:14px;right:14px}
+/* ChromaGrid */
+.pgrid2.ppx-grid{grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:18px}
+.chx{position:relative;display:flex;flex-direction:column;border-radius:16px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;transition:border-color .25s,transform .25s cubic-bezier(.2,.7,.2,1)}
+.chx.hot{border-color:color-mix(in srgb,var(--c) 75%,var(--line2))}
+.chx-m{display:block;position:relative;width:100%;border:0;padding:0;background:transparent;color:#fff;text-align:left}
+.chx-ph{display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:linear-gradient(160deg,var(--c),var(--bg3))}
+.chx-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.chx-ph em{position:absolute;inset:0 0 20%;display:grid;place-items:center;font:800 76px/1 var(--f-d);font-style:normal;color:rgba(255,255,255,.4)}
+.chx-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,6,8,.92),rgba(6,6,8,.45) 30%,transparent 55%);z-index:2}
+@media (hover:hover) and (pointer:fine){
+  .chx:hover{transform:translateY(-4px)}
+  .chx-ph img{filter:grayscale(1) brightness(.85)}
+  .chx-ph img.col{filter:none;display:none;-webkit-mask-image:radial-gradient(circle 230px at var(--x,-999px) var(--y,-999px),#000 35%,transparent 72%);mask-image:radial-gradient(circle 230px at var(--x,-999px) var(--y,-999px),#000 35%,transparent 72%)}
+  .chx.hot .chx-ph img.col{display:block}
+  .chx:focus-within .chx-ph img{filter:none}
+}
+.chx-rk{position:absolute;z-index:3;left:10px;top:8px;font:800 15px/1 var(--f-d);padding:5px 8px;border-radius:8px;background:rgba(0,0,0,.55)}
+.chx-t{position:absolute;z-index:3;left:12px;right:12px;bottom:10px;display:flex;flex-direction:column;gap:3px}
+.chx-t b{font:800 19px/1.08 var(--f-d);text-transform:uppercase;overflow-wrap:anywhere}
+.chx-t small{font-size:12px;color:rgba(255,255,255,.75)}
+.chx>.pc-b{position:absolute;z-index:3;top:9px;right:9px}
+.chx-f{display:flex;flex-direction:column;gap:9px;padding:10px 11px 12px;flex:1;justify-content:space-between}
+.chx-s{display:flex;gap:4px;align-items:center}
+.chx-s i{width:27px;height:40px;border-radius:3px;overflow:hidden;flex:0 1 27px}.chx-s i.un{opacity:.35}.chx-s img{width:100%;height:100%;object-fit:cover;display:block}
+.chx-s em{font-style:normal;font-size:11.5px;color:var(--ink3);margin-left:3px}
+.chx-p{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--ink3)}.chx-p b{color:var(--ink)}
+.chx-chk{font-size:12px;text-align:left;align-self:flex-start}
+.chx.done .chx-rk{background:#f0c35c;color:#14110a}
+/* FlowingMenu */
+.pgrid2.ppx-reel{display:block;border-top:1px solid var(--line)}
+.fm{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.fm-b{display:grid;grid-template-columns:44px 56px minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;min-height:86px;padding:10px 12px;border:0;background:transparent;color:inherit;text-align:left}
+.fm-n{font:800 15px/1 var(--f-d);color:var(--ink3);font-variant-numeric:tabular-nums}
+.fm-av{width:56px;height:56px;border-radius:50%;overflow:hidden;background:var(--c);display:grid;place-items:center}.fm-av img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}.fm-av em{font:800 24px/1 var(--f-d);font-style:normal;color:#fff}
+.fm-name{font:800 clamp(22px,3.6vw,44px)/1.02 var(--f-d);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-strip{display:none}
+.fm-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.fm-meta small{font-size:12.5px;color:var(--ink3)}
+.fm>.pc-b{position:absolute;right:12px;top:6px}
+.fm-band{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:var(--c);visibility:hidden;transform:translateY(101%);transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s .38s}
+.fm-band>span{display:flex;align-items:center;height:100%;transform:translateY(-101%);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+.fm.from-top .fm-band{transform:translateY(-101%)}.fm.from-top .fm-band>span{transform:translateY(101%)}
+.fm.on .fm-band{visibility:visible;transform:none;transition:transform .38s cubic-bezier(.2,.8,.2,1)}.fm.on .fm-band>span{transform:none}
+.fm-run{display:flex;align-items:center;gap:18px;height:100%;padding-right:18px;width:max-content;animation:fmRun linear infinite;animation-play-state:paused;will-change:transform}
+.fm.on .fm-run{animation-play-state:running}
+.fm-run em{font:800 clamp(24px,3.4vw,42px)/1 var(--f-d);font-style:normal;text-transform:uppercase;color:#fff;white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.fm-run i{flex:none;width:118px;height:68px;border-radius:999px;overflow:hidden;display:grid;place-items:center;font:600 11px/1.2 var(--f-u,inherit);font-style:normal;color:#fff;text-align:center;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.fm-run i img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+@keyframes fmRun{to{transform:translateX(-50%)}}
+/* entrance: plays on arrival and when you change kind, sort, view or page */
+.ppx.in .pod-c{animation:srDeal .65s cubic-bezier(.2,.8,.2,1) backwards}.ppx.in .pod-c.p1{animation-delay:.12s}.ppx.in .pod-c.p3{animation-delay:.2s}
+.ppx.in .ppx-grid>:nth-child(-n+12),.ppx.in .ppx-reel>:nth-child(-n+12){animation:srDeal .5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--d,0)*40ms + .15s)}
+.ppx.in .pod-fan i{animation:ppFan .6s .5s cubic-bezier(.34,1.5,.5,1) backwards}@keyframes ppFan{from{transform:translateX(0) rotate(0)}}
+@media (max-width:700px){
+  .pod{grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}
+  .pod-c.p1{grid-column:1/-1;order:0}.pod-c.p2,.pod-c.p3{order:1}.p1 .pod-m{aspect-ratio:1/1}
+  .p2 .pod-fan,.p3 .pod-fan{display:none}.p2 .pod-rk,.p3 .pod-rk{font-size:54px}.pod-t{left:11px;right:11px;bottom:11px}.p2 .pod-t b,.p3 .pod-t b{font-size:18px}
+  .pgrid2.ppx-grid{grid-template-columns:1fr 1fr;gap:12px}.chx-t b{font-size:16px}
+  .fm-b{grid-template-columns:28px 46px minmax(0,1fr);gap:10px;min-height:74px;padding:9px 4px}.fm-av{width:46px;height:46px}.fm-name{font-size:21px;white-space:normal}
+  .fm-meta{grid-column:3;align-items:flex-start;flex-direction:row;gap:10px;margin-top:-6px}
+}
+@media (hover:none){.fm-band{display:none}}
+@media (prefers-reduced-motion:reduce){.pod-c,.pod-fan i,.chx{transition:none}.fm-run{animation:none}.fm-band,.fm-band>span{transition:none}}
+.ppx-grid>:nth-child(2),.ppx-reel>:nth-child(2){--d:1}.ppx-grid>:nth-child(3),.ppx-reel>:nth-child(3){--d:2}.ppx-grid>:nth-child(4),.ppx-reel>:nth-child(4){--d:3}.ppx-grid>:nth-child(5),.ppx-reel>:nth-child(5){--d:4}.ppx-grid>:nth-child(6),.ppx-reel>:nth-child(6){--d:5}.ppx-grid>:nth-child(7),.ppx-reel>:nth-child(7){--d:6}.ppx-grid>:nth-child(8),.ppx-reel>:nth-child(8){--d:7}.ppx-grid>:nth-child(9),.ppx-reel>:nth-child(9){--d:8}.ppx-grid>:nth-child(10),.ppx-reel>:nth-child(10){--d:9}.ppx-grid>:nth-child(11),.ppx-reel>:nth-child(11){--d:10}.ppx-grid>:nth-child(12),.ppx-reel>:nth-child(12){--d:11}
 </style></head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -4513,16 +4604,115 @@ function peopleAgg(kind) {
   }
   return [...m.values()];
 }
-function pcard(p, kind) {
-  const w = String(p.id).startsWith('w:'), open = w ? 'data-act="pwriter" data-n="' + E(p.name) + '"' : 'data-act="person" data-id="' + p.id + '" data-tab="' + (PKT[kind] || 'acted') + '"';
-  const por = p.profile ? '<img src="' + img('profile', p.profile) + '" alt="" loading="lazy" decoding="async">' : '<span class="ph pw-i" aria-hidden="true">' + E((p.name.match(/\p{L}/u) || ['?'])[0]) + '</span>';
-  const fs = p.films.slice().sort((a, b) => (b.seen ? 1 : 0) - (a.seen ? 1 : 0) || (b.rating || 0) - (a.rating || 0)), shown = fs.slice(0, 6);
-  const strip = shown.map(x => '<i class="pcs' + (x.seen ? '' : ' un') + '" style="background:' + palOf(x).a + '" title="' + E(x.title + (x.year ? ' (' + x.year + ')' : '') + (x.seen ? '' : ', not seen yet')) + '">' + (x.poster ? '<img src="' + img('thumb', x.poster) + '" alt="" loading="lazy" decoding="async">' : '') + '</i>').join('') + (fs.length > 6 ? '<span class="pcs-more">+' + (fs.length - 6) + '</span>' : '');
-  const known = !w && p.total != null, pct = known && p.total ? Math.round(p.done / p.total * 100) : 0, comp = known && p.total >= 2 && p.left === 0;
-  const badge = comp ? '<span class="pc-b g">Complete</span>' : known && p.left > 0 && p.left <= 3 && p.done >= 2 ? '<span class="pc-b">' + p.left + ' to go</span>' : '';
-  const prog = w ? '' : known ? '<div class="pc-p"><div class="prog-bar"><i style="width:' + pct + '%"></i></div><div class="pc-pl"><span><b>' + p.done + '</b> of ' + p.total + ' seen</span><span>' + pct + '%</span></div></div>' : '<button type="button" class="lnk pc-chk" data-act="pcheck" data-id="' + p.id + '">See how much you have seen</button>';
-  return '<article class="pc2' + (comp ? ' done' : '') + '"><button type="button" class="pc-main" ' + open + '>' + por + '<span class="pc-t"><b>' + E(p.name) + '</b><small>' + plural(p.films.length, 'film') + ' on your shelf' + (p.seen ? ', ' + p.seen + ' seen' : '') + '</small>' + (p.avg ? stars(p.avg, { sm: true, ro: true }) : '') + '</span></button>' + badge + '<div class="pcs-row" aria-hidden="true">' + strip + '</div>' + prog + '</article>';
+/* ===== People: React Bits ideas (ProfileCard, ChromaGrid, FlowingMenu), in plain JS. Everything moves with transform or opacity. ===== */
+const PPX = { map: new Map(), key: '', t: 0, ink: {} };
+const ppOpen = (p, kind) => String(p.id).startsWith('w:') ? 'data-act="pwriter" data-n="' + E(p.name) + '"' : 'data-act="person" data-id="' + p.id + '" data-tab="' + (PKT[kind] || 'acted') + '"';
+const ppBest = p => p.films.slice().sort((a, b) => (b.seen ? 1 : 0) - (a.seen ? 1 : 0) || (b.fav ? 1 : 0) - (a.fav ? 1 : 0) || (b.rating || 0) - (a.rating || 0));
+const ppSrc = (path, size) => !path ? '' : /^https?:/.test(path) ? path : size && S.set.dq !== 'low' ? IMGB + size + path : img('profile', path);
+const ppLetter = p => E((p.name.match(/\p{L}/u) || ['?'])[0]);
+const ppMeta = p => plural(p.films.length, 'film') + (p.seen ? ' \u00B7 ' + p.seen + ' seen' : '');
+const ppKnown = p => !String(p.id).startsWith('w:') && p.total != null;
+const ppDone = p => ppKnown(p) && p.total >= 2 && p.left === 0;
+const ppBadge = p => ppDone(p) ? '<span class="pc-b g">Complete</span>' : ppKnown(p) && p.left > 0 && p.left <= 3 && p.done >= 2 ? '<span class="pc-b">' + p.left + ' to go</span>' : '';
+const ppThumb = f => f.poster ? '<img src="' + E(img('thumb', f.poster)) + '" alt="" loading="lazy" decoding="async">' : '';
+const ppTitle = f => E(f.title + (f.year ? ' (' + f.year + ')' : '') + (f.seen ? '' : ', not seen yet'));
+function ppTop(p, kind, rank) {
+  const fs = ppBest(p), c1 = palOf(fs[0]).a, c2 = palOf(fs[1] || fs[0]).a;
+  const fan = fs.slice(0, 4).map((f, i) => '<i style="--i:' + i + ';background:' + palOf(f).a + '" title="' + ppTitle(f) + '">' + ppThumb(f) + '</i>').join('');
+  return '<article class="pod-c p' + rank + (ppDone(p) ? ' done' : '') + '" style="--c1:' + c1 + ';--c2:' + c2 + '"><button type="button" class="pod-m" ' + ppOpen(p, kind) + '>' +
+    '<span class="pod-ph">' + (p.profile ? '<img src="' + E(ppSrc(p.profile, 'h632')) + '" alt="" decoding="async">' : '<em aria-hidden="true">' + ppLetter(p) + '</em>') + '</span>' +
+    '<span class="pod-foil" aria-hidden="true"></span><span class="pod-rk" aria-hidden="true">' + rank + '</span>' +
+    '<span class="pod-t"><span class="pod-fan" style="--n:' + Math.min(4, fs.length) + '" aria-hidden="true">' + fan + '</span><b>' + E(p.name) + '</b><small>' + ppMeta(p) + (ppKnown(p) && p.total ? ' \u00B7 ' + p.done + ' of ' + p.total + ' by them' : '') + '</small>' + (p.avg ? stars(p.avg, { sm: true, ro: true }) : '') + '</span></button>' + ppBadge(p) + '</article>';
 }
+function ppTile(p, kind, rank) {
+  const fs = ppBest(p), w = String(p.id).startsWith('w:'), pct = ppKnown(p) && p.total ? Math.round(p.done / p.total * 100) : 0;
+  const strip = fs.slice(0, 5).map(f => '<i class="' + (f.seen ? '' : 'un') + '" style="background:' + palOf(f).a + '" title="' + ppTitle(f) + '">' + ppThumb(f) + '</i>').join('') + (fs.length > 5 ? '<em>+' + (fs.length - 5) + '</em>' : '');
+  const prog = w ? '' : ppKnown(p) ? '<div class="chx-p"><div class="prog-bar"><i style="width:' + pct + '%"></i></div><span><b>' + p.done + '</b> of ' + p.total + ' seen</span></div>' : '<button type="button" class="lnk chx-chk" data-act="pcheck" data-id="' + p.id + '">See how much you have seen</button>';
+  return '<article class="chx' + (ppDone(p) ? ' done' : '') + '" style="--c:' + palOf(fs[0]).a + '"><button type="button" class="chx-m" ' + ppOpen(p, kind) + '>' +
+    '<span class="chx-ph">' + (p.profile ? '<img src="' + E(ppSrc(p.profile, innerWidth > 700 ? 'h632' : '')) + '" alt="" loading="lazy" decoding="async">' : '<em aria-hidden="true">' + ppLetter(p) + '</em>') + '</span>' +
+    '<span class="chx-rk" aria-hidden="true">' + rank + '</span><span class="chx-t"><b>' + E(p.name) + '</b><small>' + ppMeta(p) + '</small>' + (p.avg ? stars(p.avg, { sm: true, ro: true }) : '') + '</span></button>' + ppBadge(p) +
+    '<div class="chx-f"><div class="chx-s" aria-hidden="true">' + strip + '</div>' + prog + '</div></article>';
+}
+function ppRow(p, kind, rank) {
+  const fs = ppBest(p); PPX.map.set(String(p.id), p);
+  return '<article class="fm' + (ppDone(p) ? ' done' : '') + '" style="--c:' + palOf(fs[0]).a + '"><button type="button" class="fm-b" ' + ppOpen(p, kind) + ' data-pp="' + E(p.id) + '">' +
+    '<span class="fm-n">' + String(rank).padStart(2, '0') + '</span><span class="fm-av">' + (p.profile ? '<img src="' + E(img('profile', p.profile)) + '" alt="" loading="lazy" decoding="async">' : '<em aria-hidden="true">' + ppLetter(p) + '</em>') + '</span>' +
+    '<span class="fm-name">' + E(p.name) + '</span><span class="fm-strip" aria-hidden="true">' + fs.slice(0, 3).map(f => '<i style="background:' + palOf(f).a + '">' + ppThumb(f) + '</i>').join('') + '</span>' +
+    '<span class="fm-meta">' + (p.avg ? stars(p.avg, { sm: true, ro: true }) : '') + '<small>' + ppMeta(p) + '</small></span></button>' + ppBadge(p) + '<span class="fm-band" aria-hidden="true"><span></span></span></article>';
+}
+/* after each draw: sliding pills on the two switches, and an entrance when you arrive or change view, kind, sort or page */
+function ppPill(seg, k) {
+  const on = seg && $('button.on', seg); if (!on || !on.offsetWidth) return;
+  const to = { transform: 'translate(' + on.offsetLeft + 'px,' + on.offsetTop + 'px)', width: on.offsetWidth + 'px', height: on.offsetHeight + 'px' };
+  const i = document.createElement('i'); i.className = 'ppx-pill'; i.setAttribute('aria-hidden', 'true'); Object.assign(i.style, to); seg.prepend(i); seg.classList.add('has-pill');
+  const was = PPX.ink[k]; if (was && was.transform !== to.transform && srMoves() && i.animate) i.animate([was, to], { duration: 320, easing: 'cubic-bezier(.3,.7,.2,1)' });
+  PPX.ink[k] = to;
+  if (seg.scrollWidth > seg.clientWidth) seg.scrollLeft = on.offsetLeft - (seg.clientWidth - on.offsetWidth) / 2;
+}
+function ppDress(had, key) {
+  const v = $('#view'), enter = !had || PPX.key !== key; PPX.key = key; if (!had) PPX.ink = {};
+  $$('.tools .seg', v).forEach((s, k) => ppPill(s, k));
+  const box = $('.ppx', v); if (!box || !enter || !srMoves()) return;
+  box.classList.add('in'); clearTimeout(PPX.t); PPX.t = setTimeout(() => box.classList.remove('in'), 1300);
+  if (!had) $$('.pp-st b', v).forEach(b => {
+    const m = b.textContent.match(/^[\d,]+$/); if (!m) return; const end = +b.textContent.replace(/,/g, ''), t0 = performance.now(); if (end < 2) return;
+    const step = now => { const k = Math.min(1, (now - t0) / 700); if (!b.isConnected) return; b.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))).toLocaleString(); if (k < 1) requestAnimationFrame(step); };
+    b.textContent = '0'; requestAnimationFrame(step);
+  });
+}
+ACT.ppview = a => { S.ui.ppView = a.dataset.v; upd(); };
+/* ChromaGrid: portraits are grey, colour comes back in a circle around the cursor. The colour copy is only made for cards near it. */
+function ppChroma(grid, x, y) {
+  const R = 250, cards = grid.children, rects = [];
+  for (let i = 0; i < cards.length; i++) { const ph = cards[i].querySelector('.chx-ph'); rects.push(ph ? ph.getBoundingClientRect() : null); }
+  for (let i = 0; i < cards.length; i++) {
+    const r = rects[i], c = cards[i]; if (!r) continue;
+    const dx = Math.max(r.left - x, 0, x - r.right), dy = Math.max(r.top - y, 0, y - r.bottom), near = x > -999 && dx * dx + dy * dy < R * R;
+    if (!near) { if (c._hot) { c._hot = false; c.classList.remove('hot'); } continue; }
+    const ph = c.querySelector('.chx-ph'); let col = c._col;
+    if (!col) { const g = ph.querySelector('img'); if (!g) continue; col = c._col = document.createElement('img'); col.className = 'col'; col.alt = ''; col.src = g.currentSrc || g.src; ph.appendChild(col); }
+    if (!c._hot) { c._hot = true; c.classList.add('hot'); }
+    ph.style.setProperty('--x', (x - r.left) + 'px'); ph.style.setProperty('--y', (y - r.top) + 'px');
+  }
+}
+/* FlowingMenu: the row you point at is covered by a band of that person's films, coming in from the side you entered */
+function ppBand(row, y, on) {
+  const b = row.querySelector('.fm-band'), btn = row.querySelector('.fm-b'); if (!b || !btn) return;
+  const r = row.getBoundingClientRect(), edge = y == null || y < r.top + r.height / 2 ? 'top' : 'bot';
+  clearTimeout(row._t);
+  if (on) {
+    const p = PPX.map.get(btn.dataset.pp); if (!p) return;
+    if (!b.firstChild.firstChild) {
+      let fs = ppBest(p).slice(0, 10); while (fs.length < 6) fs = fs.concat(fs);
+      const half = fs.map(f => '<em>' + E(p.name) + '</em><i style="background:' + palOf(f).a + '">' + (f.poster ? '<img src="' + E(img('thumb', f.poster)) + '" alt="" decoding="async">' : E(f.title)) + '</i>').join('');
+      b.firstChild.innerHTML = '<span class="fm-run" style="animation-duration:' + fs.length * 3 + 's">' + half + half + '</span>';
+    }
+    row.classList.remove('from-top', 'from-bot'); row.classList.add('from-' + edge); void b.offsetWidth; row.classList.add('on');
+  } else {
+    row.classList.remove('from-top', 'from-bot'); row.classList.add('from-' + edge); row.classList.remove('on');
+    row._t = setTimeout(() => { if (b.firstChild) b.firstChild.innerHTML = ''; }, 450);
+  }
+}
+document.addEventListener('pointermove', e => {
+  if (route !== 'people' || e.pointerType === 'touch' || !e.target.closest) return;
+  const g = e.target.closest('.ppx-grid'); if (PPX.g && PPX.g !== g) { ppChroma(PPX.g, -9999, -9999); PPX.g = null; }
+  if (g) { PPX.g = g; ppChroma(g, e.clientX, e.clientY); }
+  const c = e.target.closest('.pod-c'); if (PPX.c && PPX.c !== c) { PPX.c.style.transform = ''; PPX.c = null; }
+  if (c && srMoves()) {
+    PPX.c = c; const r = c.parentNode.getBoundingClientRect(), x = clamp((e.clientX - r.left - c.offsetLeft) / c.offsetWidth, 0, 1), y = clamp((e.clientY - r.top - c.offsetTop) / c.offsetHeight, 0, 1);
+    c.style.transform = 'perspective(900px) rotateX(' + ((.5 - y) * 9).toFixed(2) + 'deg) rotateY(' + ((x - .5) * 11).toFixed(2) + 'deg)';
+    c.style.setProperty('--x', (x * 100).toFixed(1) + '%'); c.style.setProperty('--y', (y * 100).toFixed(1) + '%');
+  }
+}, { passive: true });
+document.addEventListener('pointerover', e => {
+  if (route !== 'people' || e.pointerType === 'touch' || !e.target.closest) return; const row = e.target.closest('.fm'); if (!row || (e.relatedTarget && row.contains(e.relatedTarget))) return; ppBand(row, e.clientY, true);
+});
+document.addEventListener('pointerout', e => {
+  if (route !== 'people' || e.pointerType === 'touch' || !e.target.closest) return; const row = e.target.closest('.fm'); if (row && !(e.relatedTarget && row.contains(e.relatedTarget))) ppBand(row, e.clientY, false);
+  if (!e.relatedTarget) { if (PPX.g) ppChroma(PPX.g, -9999, -9999); if (PPX.c) PPX.c.style.transform = ''; PPX.g = PPX.c = null; }
+});
+document.addEventListener('focusin', e => { const row = route === 'people' && e.target.closest && e.target.closest('.fm'); if (row && e.target.matches(':focus-visible')) ppBand(row, null, true); });
+document.addEventListener('focusout', e => { const row = route === 'people' && e.target.closest && e.target.closest('.fm'); if (row) ppBand(row, null, false); });
 function pagerHTML(total, per, cur) {
   const pages = Math.max(1, Math.ceil(total / per));
   if (pages <= 1) return '';
@@ -4541,20 +4731,25 @@ PAGES.people = {
     const st = { rep: a.filter(p => p.films.length >= 2).length, comp: a.filter(p => p.total >= 2 && p.left === 0).length, top: a.reduce((m, p) => (!m || p.films.length > m.films.length ? p : m), null) };
     if (q) a = a.filter(p => norm(p.name).includes(q)); else if (!all) a = a.filter(p => p.films.length >= 2);
     a.sort({ films: (x, y) => y.films.length - x.films.length || y.avg - x.avg, rating: (x, y) => y.avg - x.avg || y.films.length - x.films.length, name: (x, y) => x.name.localeCompare(y.name), left: (x, y) => (x.left ?? 1e9) - (y.left ?? 1e9) || y.films.length - x.films.length }[sort]);
-    const PER = 90, pages = Math.max(1, Math.ceil(a.length / PER));
+    const PER = 90, pages = Math.max(1, Math.ceil(a.length / PER)), view = S.ui.ppView === 'reel' ? 'reel' : 'grid';
     const page = clamp(Math.round(+S.ui.ppage || 1), 1, pages); S.ui.ppage = page;
-    const slice = a.slice((page - 1) * PER, page * PER);
+    const slice = a.slice((page - 1) * PER, page * PER), had = !!$('#view .ppx-top');
+    /* the top three get the stage, only where "top" means something */
+    const pod = page === 1 && !q && (sort === 'films' || sort === 'rating') && slice.length >= 6 ? slice.slice(0, 3) : [], rest = slice.slice(pod.length), first = (page - 1) * PER + pod.length + 1;
+    PPX.map.clear(); PPX.g = PPX.c = null;
     const close = peopleAgg('directors').filter(p => p.left > 0 && p.left <= 3 && p.done >= 2).sort((x, y) => x.left - y.left || y.done - x.done)[0];
-    $('#view').innerHTML = '<div class="pagehead"><h1>People</h1><span class="sub">The directors, writers, composers and actors your shelf keeps coming back to.</span></div>' +
+    $('#view').innerHTML = '<div class="pagehead ppx-top"><h1>People</h1><span class="sub">The directors, writers, composers and actors your shelf keeps coming back to.</span></div>' +
       (close && String(S.ui.ppDis) !== String(close.id) ? '<div class="banner"><span>You are ' + plural(close.left, 'film') + ' away from finishing <b>' + E(close.name) + '</b>.</span><span class="sp"></span><button type="button" class="btn sm" data-act="person" data-id="' + close.id + '" data-tab="directed">See what is left</button><button type="button" class="btn sm ghost" data-act="ppdis" data-id="' + close.id + '" aria-label="Hide this message">Hide</button></div>' : '') +
-      (total ? '<ul class="pp-st"><li><b>' + total.toLocaleString() + '</b> ' + (kind === 'directors' ? 'directors' : kind) + '</li><li><b>' + st.rep.toLocaleString() + '</b> with two or more films</li>' + (st.comp ? '<li><b>' + st.comp + '</b> completed</li>' : '') + (st.top && st.top.films.length > 1 ? '<li>Most on your shelf: <b>' + E(st.top.name) + '</b>, ' + st.top.films.length + '</li>' : '') + '</ul>' : '') +
+      (total ? '<ul class="pp-st"><li><b>' + total.toLocaleString() + '</b><span>' + (kind === 'directors' ? 'directors' : kind) + '</span></li><li><b>' + st.rep.toLocaleString() + '</b><span>with two or more films</span></li>' + (st.comp ? '<li><b>' + st.comp + '</b><span>completed</span></li>' : '') + (st.top && st.top.films.length > 1 ? '<li><b>' + E(st.top.name) + '</b><span>most on your shelf, ' + st.top.films.length + ' films</span></li>' : '') + '</ul>' : '') +
       '<div class="tools"><div class="seg" role="group" aria-label="Kind"><button type="button" data-act="ppk" data-v="directors" class="' + (kind === 'directors' ? 'on' : '') + '">Directors</button><button type="button" data-act="ppk" data-v="actors" class="' + (kind === 'actors' ? 'on' : '') + '">Actors</button><button type="button" data-act="ppk" data-v="writers" class="' + (kind === 'writers' ? 'on' : '') + '">Writers</button><button type="button" data-act="ppk" data-v="composers" class="' + (kind === 'composers' ? 'on' : '') + '">Composers</button><button type="button" data-act="ppk" data-v="cinematographers" class="' + (kind === 'cinematographers' ? 'on' : '') + '">Cinematographers</button><button type="button" data-act="ppk" data-v="editors" class="' + (kind === 'editors' ? 'on' : '') + '">Editors</button></div>' +
       (kind !== 'directors' ? '<button type="button" class="chip' + (S.ui.ppAll ? ' on' : '') + '" data-act="ppall" aria-pressed="' + !!S.ui.ppAll + '">Include ' + kind + ' with one film</button>' : '') + '<span class="sp"></span>' +
       '<div class="fb-q pp-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input class="inp" type="search" data-ctl="pq" placeholder="Search people" aria-label="Search people" value="' + E(S.ui.pq || '') + '"></div>' +
+      '<div class="seg ppx-view" role="group" aria-label="View"><button type="button" data-act="ppview" data-v="grid" class="' + (view === 'grid' ? 'on' : '') + '">Portraits</button><button type="button" data-act="ppview" data-v="reel" class="' + (view === 'reel' ? 'on' : '') + '">Marquee</button></div>' +
       '<label class="fb-grp psw"><span>Sort by</span><select class="sel" data-ctl="psort" aria-label="Sort people">' + PSORTS.map(([k, l]) => '<option value="' + k + '"' + (sort === k ? ' selected' : '') + '>' + l + '</option>').join('') + '</select></label></div>' +
       (a.length ? '<p class="note" style="margin-bottom:14px">Showing ' + ((page - 1) * PER + 1) + '–' + Math.min(page * PER, a.length) + ' of ' + plural(a.length, PKS[kind]) + (pages > 1 ? ', page ' + page + ' of ' + pages : '') + '.</p>' +
-        (() => { const sg = 'pp|' + [kind, page, q, sort, all].join('|'); if (SHLZ.sig !== sg) { SHLZ.sig = sg; SHLZ.keep.clear(); } SHLZ.items = []; const r = lzPack(slice.map(p => pcard(p, kind)), 24, 24, 0); return '<div class="pgrid2">' + r.head + '</div>' + r.tail; })() + pagerHTML(a.length, PER, page) :
+        (() => { const sg = 'pp|' + [kind, page, q, sort, all].join('|'); if (SHLZ.sig !== sg) { SHLZ.sig = sg; SHLZ.keep.clear(); } SHLZ.items = []; const r = lzPack(rest.map((p, i) => (view === 'reel' ? ppRow : ppTile)(p, kind, first + i)), 24, 24, 0); return '<div class="ppx">' + (pod.length ? '<div class="pod">' + pod.map((p, i) => ppTop(p, kind, i + 1)).join('') + '</div>' : '') + '<div class="pgrid2 ' + (view === 'reel' ? 'ppx-reel' : 'ppx-grid') + '">' + r.head + '</div>' + r.tail + '</div>'; })() + pagerHTML(a.length, PER, page) :
         '<div class="empty"><h3>' + (q ? 'No match' : total ? 'Nobody repeats yet' : 'No ' + kind + ' yet') + '</h3><p>' + (q ? 'Nobody called “' + E(S.ui.pq) + '” in your ' + kind + '.' : total ? 'Add more films and the people who appear more than once will gather here.' : 'Add films to your shelf and their ' + kind + ' will show up here.') + '</p>' + (q ? '<button class="btn" type="button" data-act="ppqx">Clear search</button>' : total ? '<button class="btn" type="button" data-act="ppall">Include everyone</button>' : '<button class="btn pri" type="button" data-act="find">Find films</button>') + '</div>');
+    ppDress(had, [kind, sort, view, page].join('|'));
   },
   after() { lzWatch($('#view')); if (S.ui.pp === 'directors') prefetchPeople(); }
 };
@@ -8606,7 +8801,8 @@ function boot() {
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (S.set.theme === 'auto') { applyTheme(); syncAccent(); } }); } catch (e) { }
   [['#omniBtn', () => openOmni()], ['#omniBtn2', () => openOmni()], ['#btnLog', () => openLog()], ['#btnLog2', () => openLog()], ['#btnSettings', () => openSettings()], ['#btnSettings2', () => openSettings()]]
     .forEach(([s, fn]) => { const el = $(s); if (el) el.addEventListener('click', () => { if (typeof fn === 'function') try { fn(); } catch (err) { console.error(err); } }); });
-  refresh();
+  /* The page itself is drawn once, at the very end of this script, when every page and add-on exists. The timeout is a safety net. */
+  refresh({ noView: true }); setTimeout(() => { if (!$('#view').children.length) refresh(); }, 0);
   if (typeof ResizeObserver === 'function') new ResizeObserver(onWidth).observe($('#view')); else addEventListener('resize', onWidth);
   lastW = $('#view').clientWidth;
   try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { lastW = 0; onWidth(); }); } catch (e) { }
@@ -10605,8 +10801,6 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.g
   setTimeout(ntCheck, 1800); setInterval(ntCheck, 36e5); document.addEventListener('visibilitychange', () => { if (!document.hidden) ntCheck(); });
 })();
 
-/* every page module is defined now: draw the page that boot() could not, e.g. a reload straight onto #/series */
-try { if (PAGES[route] && !($('#view') || {}).children.length) refresh(); } catch (err) { console.error(err); }
 
 /* ===== small upgrades: back-to-top, scroll bar, count-up, surprise key ===== */
 (function () {
@@ -11557,6 +11751,10 @@ setTimeout(() => { qtRun(); }, 14000);
     nav.addEventListener('pointerleave', () => pill.classList.remove('on'));
   }
 })();
+
+/* Keep this last: the first draw of the page. Series, Badges and several add-ons are defined after boot(), so drawing any earlier left
+   them blank or incomplete after a reload. */
+try { refresh(); lastW = $('#view').clientWidth; } catch (err) { console.error(err); document.body.insertAdjacentHTML('afterbegin', '<p style="padding:20px;font:14px sans-serif">Something went wrong starting Dailies. Open the browser console for details.</p>'); }
 </script>
 </body>
 </html>
