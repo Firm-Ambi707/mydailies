@@ -2819,34 +2819,13 @@ html.vt .tabbar{view-transition-name:tabbar}
 .pn-seg button.on{background:var(--ink);color:var(--on)}
 .pn-bar select{width:auto;height:34px;border-radius:999px}
 .pn-bar .pn-all{margin-left:auto}
-.pn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:20px 14px}
-.pn-t{min-width:0;content-visibility:auto;contain-intrinsic-size:auto 265px}
-.pn-po{position:relative;display:block;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:var(--bg3)}
-.pn-go{display:block;width:100%;height:100%;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
-.pn-go img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(.92) brightness(.8);transition:filter .25s ease,transform .35s ease}
-.pn-t.got .pn-go img{filter:none}
-.pn-go:focus-visible img{filter:none}
-.pn-nop{display:flex;height:100%;align-items:center;justify-content:center;padding:10px;text-align:center;font:800 17px/1.1 var(--f-d);color:var(--ink3)}
-.pn-t>b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:9px;font:700 16px/1.12 var(--f-d)}
-.pn-t>small{display:block;margin-top:3px;font-size:11.5px;color:var(--ink3)}
-.pn-sc{color:var(--ink2)}
-.pn-as{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pn-bd{position:absolute;left:7px;top:7px;padding:4px 7px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font:700 10.5px/1 var(--f-u);font-style:normal;pointer-events:none}
-.pn-bd.wl{background:var(--ac);color:#111}
-.pn-q{position:absolute;right:7px;bottom:7px;display:flex;gap:6px}
-.pn-q button{width:32px;height:32px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:rgba(0,0,0,.68);color:#fff;cursor:pointer;transition:background .15s,color .15s}
-.pn-q svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.pn-q button:hover{background:#fff;color:#111}
-.pn-dec{margin:22px 0 2px;font:800 34px/1 var(--f-d);color:var(--ink3)}
+.pn-dec{margin:20px 0 2px;font:700 12px/1 var(--f-u);letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
 @media (hover:hover) and (pointer:fine){
-  .pn-q{opacity:0;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease}
-  .pn-t:hover .pn-q,.pn-t:focus-within .pn-q{opacity:1;transform:none}
-  .pn-t:hover .pn-go img{filter:none;transform:scale(1.05)}
   .pn-feat:hover{transform:translateY(-2px);border-color:var(--ink3)}
   .pn-pics button:hover{transform:translateY(-3px)}
 }
 .pn-sk{display:block;background:var(--bg3);animation:pnPulse 1.2s ease-in-out infinite alternate}
-.pn-grid .pn-sk{border-radius:10px}
+.pn-body>.pn-sk{height:66px;border-radius:10px;margin-top:12px}
 @keyframes pnPulse{to{opacity:.45}}
 @container (max-width:560px){
   .pn-hero{padding:34px 18px 20px}.pn-body{padding:0 18px}
@@ -2854,9 +2833,6 @@ html.vt .tabbar{view-transition-name:tabbar}
   .pn-facts{gap:10px 20px;margin-top:12px;padding-top:11px}.pn-facts dd{font-size:12.5px}
   .pn-stats b{font-size:32px}
   .pn-stats{grid-template-columns:1fr 1fr}.pn-stats li:nth-child(odd){padding-left:4px;border-left:0}.pn-stats li:nth-child(n+3){border-top:1px solid var(--line)}
-  .pn-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 9px}
-  .pn-t>b{font-size:14px}
-  .pn-q{right:5px;bottom:5px;gap:4px}.pn-q button{width:29px;height:29px}
   .pn-bar .pn-all{margin-left:0}
 }
 /* entrances: once on opening, and again when the list itself changes */
@@ -2866,7 +2842,7 @@ html.vt .tabbar{view-transition-name:tabbar}
 .pn.in-h .pn-id h2 span{animation:pnUp .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(80ms + var(--i) * 70ms)}
 .pn.in-h .pn-role,.pn.in-h .pn-yrs,.pn.in-h .pn-facts{animation:pnUp .5s cubic-bezier(.2,.8,.2,1) .2s both}
 .pn.in-h .pn-you,.pn.in-h .pn-about{animation:pnUp .5s cubic-bezier(.2,.8,.2,1) .24s both}
-.pn.in-l .pn-t{animation:pnUp .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 24ms)}
+.pn.in-l .cr{animation:pnUp .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 24ms)}
 .pn.in-l .pn-prog u{animation:pnGrow .7s cubic-bezier(.2,.8,.2,1) both}
 .pn.in-l .pn-cols{animation:pnUp .45s ease both}
 @keyframes pnUp{from{opacity:0;transform:translateY(14px)}}
@@ -4161,18 +4137,10 @@ function pnState(x, isTV) {
 const pnSub = (x, isTV) => [x.character ? 'as ' + x.character : isTV && x.role ? x.role : '', isTV && x.eps ? plural(x.eps, 'episode') : ''].filter(Boolean).join(', ');
 const pnOpen = (x, isTV) => isTV ? 'data-act="sropen" data-tv="' + x.id + '"' : 'data-act="rec" data-id="' + x.id + '"';
 function pnPre(x, isTV) { if (isTV) SR.pre.set(x.id, { id: x.id, name: x.name, poster_path: x.poster, first_air_date: x.date, vote_average: x.vote, vote_count: x.votes }); else remember(x); }
-function pnTile(x, isTV, i) {
-  pnPre(x, isTV); const s = pnState(x, isTV), up = !pnOut(x), name = isTV ? x.name : x.title, sub = pnSub(x, isTV);
-  const badge = up ? '<em class="pn-bd soon">Soon</em>' : s.rating ? '<em class="pn-bd">' + (s.fav ? '♥ ' : '') + s.rating + '★</em>' : s.label ? '<em class="pn-bd' + (s.seen ? '' : ' wl') + '">' + s.label + '</em>' : '';
-  const q = s.in ? '' : '<span class="pn-q">' + (isTV ? '<button type="button" data-act="ptvadd" data-id="' + x.id + '" title="Add to watchlist" aria-label="Add ' + E(name) + ' to watchlist">' + PN_ICO.wish + '</button>' :
-    '<button type="button" data-act="cq" data-k="wish" data-id="' + x.id + '" title="Add to wishlist" aria-label="Add ' + E(name) + ' to wishlist">' + PN_ICO.wish + '</button>' + (up ? '' : '<button type="button" data-act="cq" data-k="seen" data-id="' + x.id + '" title="Mark as seen" aria-label="Mark ' + E(name) + ' as seen">' + PN_ICO.seen + '</button>')) + '</span>';
-  return '<article class="pn-t' + (s.seen ? ' got' : '') + '" style="--i:' + Math.min(i, 17) + '"><div class="pn-po"><button type="button" class="pn-go" ' + pnOpen(x, isTV) + ' aria-label="' + E(name) + '">' + (x.poster ? '<img src="' + img('poster', x.poster) + '" alt="" loading="lazy" decoding="async">' : '<span class="pn-nop">' + E(name) + '</span>') + '</button>' + badge + q + '</div>' +
-    '<b>' + E(name) + '</b><small>' + [x.year || 'Year unknown', x.votes >= 25 ? '<span class="pn-sc">' + x.vote.toFixed(1) + '</span>' : ''].filter(Boolean).join(' · ') + '</small>' + (sub ? '<small class="pn-as">' + E(sub) + '</small>' : '') + '</article>';
-}
-function pnRow(x, isTV) {
+function pnRow(x, isTV, i) {
   pnPre(x, isTV); const s = pnState(x, isTV), up = !pnOut(x), name = isTV ? x.name : x.title;
   const sub = [x.year || 'Year unknown', up ? 'Upcoming' : '', pnSub(x, isTV)].filter(Boolean).join(', ');
-  return '<div class="cr"><button type="button" class="cr-main" ' + pnOpen(x, isTV) + '>' + (x.poster ? '<img src="' + img('thumb', x.poster) + '" alt="" loading="lazy">' : '<span class="ph"></span>') + '<span><b>' + E(name) + '</b><small>' + E(sub) + '</small></span></button>' +
+  return '<div class="cr" style="--i:' + Math.min(i, 11) + '"><button type="button" class="cr-main" ' + pnOpen(x, isTV) + '>' + (x.poster ? '<img src="' + img('thumb', x.poster) + '" alt="" loading="lazy">' : '<span class="ph"></span>') + '<span><b>' + E(name) + '</b><small>' + E(sub) + '</small></span></button>' +
     '<span class="cr-v">' + (x.votes >= 25 ? x.vote.toFixed(1) : '') + '</span><span class="cr-q">' + (s.in ? '<span class="st' + (s.seen && s.label !== 'Watchlist' ? ' seen' : '') + '">' + s.label + (s.rating ? ' · ' + s.rating + '★' : '') + '</span>' :
       isTV ? '<button type="button" class="btn sm" data-act="ptvadd" data-id="' + x.id + '">Watchlist</button>' : '<button type="button" class="btn sm" data-act="cq" data-k="wish" data-id="' + x.id + '">Wishlist</button>' + (up ? '' : '<button type="button" class="btn sm" data-act="cq" data-k="seen" data-id="' + x.id + '">Seen</button>')) + '</span></div>';
 }
@@ -4180,18 +4148,18 @@ function personViewHTML(v) {
   const c = S.cache.people[v.id], pre = mem.ppre.get(+v.id) || {}, p = c || pre;
   const still = typeof srMoves === 'function' && !srMoves() ? ' still' : '';
   if (!c || c.v !== PV && !c.directed) return '<div class="pe pn' + still + '"><header class="pn-hero"><div class="pn-top">' + (p.profile ? '<img class="pn-por" src="' + pnPic(p.profile) + '" alt="">' : '<span class="pn-por pn-sk"></span>') + '<div class="pe-i pn-id"><h2>' + E(p.name || 'Loading') + '</h2><p class="pn-yrs">' + (v.err ? E(v.err) : 'Loading filmography from TMDB.') + '</p></div></div></header>' +
-    (v.err ? '' : '<div class="pn-body"><div class="pn-grid">' + '<span class="pn-sk pn-po"></span>'.repeat(8) + '</div></div>') + '</div>';
+    (v.err ? '' : '<div class="pn-body">' + '<span class="pn-sk"></span>'.repeat(5) + '</div>') + '</div>';
   const tabs = P_TABS.filter(t => (c[t[0]] || []).length);
   let tab = v.tab; if (!tabs.some(t => t[0] === tab)) tab = tabs.some(t => t[0] === P_DEPT[c.dept]) ? P_DEPT[c.dept] : (tabs[0] || ['acted'])[0]; v.tab = tab;
   const isTV = tab === 'tv', hide = v.obs !== false, all = c[tab] || [], rows = all.filter(x => !hide || !isObscure(x)), rel = rows.filter(pnOut);
-  const view = S.ui.peView === 'list' ? 'list' : 'grid', filt = v.f || 'all', sort = v.sort && !(isTV && v.sort === 'mine') ? v.sort : 'new';
+  const filt = v.f || 'all', sort = v.sort && !(isTV && v.sort === 'mine') ? v.sort : 'new';
   const got = x => pnState(x, isTV).seen, seenN = rel.filter(got).length;
   let list = rows.filter(x => filt === 'all' || (filt === 'seen' ? got(x) : !got(x)));
   if (sort === 'old') list = list.slice().sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
   else if (sort === 'score') list = list.slice().sort((a, b) => (b.votes >= 25 ? b.vote : -1) - (a.votes >= 25 ? a.vote : -1));
   else if (sort === 'mine') list = list.slice().sort((a, b) => { const x = pnState(a, isTV), y = pnState(b, isTV); return (y.rating || 0) - (x.rating || 0) || y.seen - x.seen; });
   /* entrances play once when the page or the list changes, not on every button press */
-  const now = performance.now(), key = [tab, filt, sort, view, hide].join();
+  const now = performance.now(), key = [tab, filt, sort, hide].join();
   if (!v.heroAt) v.heroAt = now; if (v.listKey !== key) { v.listKey = key; v.listAt = now; }
   const inH = !still && now - v.heroAt < 120 ? ' in-h' : '', inL = !still && now - v.listAt < 120 ? ' in-l' : '';
   const age = pnYears(c.birthday, c.died), y1 = (c.birthday || '').slice(0, 4), y2 = (c.died || '').slice(0, 4);
@@ -4212,19 +4180,17 @@ function personViewHTML(v) {
   const pct = rel.length ? Math.round(seenN / rel.length * 100) : 0;
   h += '<div class="pn-prog"><p>' + (isTV ? '<b>' + seenN + '</b> of <b>' + rel.length + '</b> series in your library' : 'You have seen <b>' + seenN + '</b> of <b>' + rel.length + '</b> films ' + E(c.name) + ' ' + (P_VERB[tab] || 'worked on')) + '</p><span>' + pct + '%</span><i><u style="width:' + pct + '%"></u></i></div>' + pnStrip(rel, isTV);
   const seg = (act, cur, opts) => '<div class="pn-seg" role="group">' + opts.map(o => '<button type="button" data-act="' + act + '" data-k="' + o[0] + '" class="' + (cur === o[0] ? 'on' : '') + '" aria-pressed="' + (cur === o[0]) + '">' + o[1] + '</button>').join('') + '</div>';
-  h += '<div class="pn-bar">' + seg('pfil', filt, [['all', 'All'], ['unseen', isTV ? 'Not added' : 'Unseen'], ['seen', isTV ? 'In library' : 'Seen']]) + seg('pview', view, [['grid', 'Posters'], ['list', 'List']]) +
+  h += '<div class="pn-bar">' + seg('pfil', filt, [['all', 'All'], ['unseen', isTV ? 'Not added' : 'Unseen'], ['seen', isTV ? 'In library' : 'Seen']]) +
     '<select class="inp sm" id="pnSort" aria-label="Sort by">' + PN_SORT.filter(o => !(isTV && o[0] === 'mine')).map(o => '<option value="' + o[0] + '"' + (sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>' +
     '<label class="chk"><input type="checkbox" data-act="pobs"' + (hide ? ' checked' : '') + '> Hide obscure credits</label><button type="button" class="btn sm pn-all" data-act="addall">' + (isTV ? 'Add all to watchlist' : 'Add unseen to wishlist') + '</button></div>';
   if (!list.length) h += '<p class="note" style="margin-top:18px">Nothing here' + (filt !== 'all' ? ' with that filter.' : hide && all.length ? '. Untick the filter to see ' + all.length + ' obscure ones.' : '.') + '</p>';
-  else if (view === 'grid') h += '<div class="pn-grid">' + list.map((x, i) => pnTile(x, isTV, i)).join('') + '</div>';
   else {
     let dec = null; const byDecade = sort === 'new' || sort === 'old';
-    h += '<div class="cr-list">' + list.map(x => { let head = ''; const d = !x.year || !pnOut(x) ? 'Coming / undated' : Math.floor(x.year / 10) * 10 + 's'; if (byDecade && d !== dec) { dec = d; head = '<h4 class="pn-dec">' + d + '</h4>'; } return head + pnRow(x, isTV); }).join('') + '</div>';
+    h += '<div class="cr-list">' + list.map((x, i) => { let head = ''; const d = !x.year || !pnOut(x) ? 'Coming / undated' : Math.floor(x.year / 10) * 10 + 's'; if (byDecade && d !== dec) { dec = d; head = '<h4 class="pn-dec">' + d + '</h4>'; } return head + pnRow(x, isTV, i); }).join('') + '</div>';
   }
   return h + '</section>' + xLinksHTML(c.xd, 'person') + '</div></div>';
 }
 ACT.pfil = a => { const v = topView(); v.f = a.dataset.k; renderPanel(); };
-ACT.pview = a => { S.ui.peView = a.dataset.k; save(); renderPanel(); };
 document.addEventListener('change', e => { if (e.target.id !== 'pnSort') return; const v = topView(); if (v && v.t === 'person') { v.sort = e.target.value; renderPanel(); const s = document.getElementById('pnSort'); if (s) s.focus({ preventScroll: true }); } });
 ACT.ptvadd = a => { const b = SR.pre.get(+a.dataset.id); if (b) { srAdd(b, 'plan'); renderPanel(); } };
 /* ---------- actions ---------- */
