@@ -2701,10 +2701,10 @@ html.nofx .wz *,html.nofx .wz::before,html.nofx .qs-ray,html.rm .wz *,html.rm .w
 /* FlowingMenu */
 .pgrid2.ppx-reel{display:block;border-top:1px solid var(--line)}
 .fm{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.fm-b{display:grid;grid-template-columns:44px 56px minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;min-height:86px;padding:10px 12px;border:0;background:transparent;color:inherit;text-align:left}
+.fm-b{display:grid;grid-template-columns:44px 56px minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;min-height:68px;padding:6px 12px;border:0;background:transparent;color:inherit;text-align:left}
 .fm-n{font:800 15px/1 var(--f-d);color:var(--ink3);font-variant-numeric:tabular-nums}
 .fm-av{width:56px;height:56px;border-radius:50%;overflow:hidden;background:var(--c);display:grid;place-items:center}.fm-av img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}.fm-av em{font:800 24px/1 var(--f-d);font-style:normal;color:#fff}
-.fm-name{font:800 clamp(22px,3.6vw,44px)/1.02 var(--f-d);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-name{font:800 clamp(17px,1.8vw,23px)/1.1 var(--f-d);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fm-strip{display:none}
 .fm-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.fm-meta small{font-size:12.5px;color:var(--ink3)}
 .fm>.pc-b{position:absolute;right:12px;top:6px}
@@ -2714,8 +2714,8 @@ html.nofx .wz *,html.nofx .wz::before,html.nofx .qs-ray,html.rm .wz *,html.rm .w
 .fm.on .fm-band{visibility:visible;transform:none;transition:transform .38s cubic-bezier(.2,.8,.2,1)}.fm.on .fm-band>span{transform:none}
 .fm-run{display:flex;align-items:center;gap:18px;height:100%;padding-right:18px;width:max-content;animation:fmRun linear infinite;animation-play-state:paused;will-change:transform}
 .fm.on .fm-run{animation-play-state:running}
-.fm-run em{font:800 clamp(24px,3.4vw,42px)/1 var(--f-d);font-style:normal;text-transform:uppercase;color:#fff;white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.45)}
-.fm-run i{flex:none;width:118px;height:68px;border-radius:999px;overflow:hidden;display:grid;place-items:center;font:600 11px/1.2 var(--f-u,inherit);font-style:normal;color:#fff;text-align:center;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.fm-run em{font:800 clamp(18px,1.8vw,23px)/1 var(--f-d);letter-spacing:.02em;font-style:normal;text-transform:uppercase;color:#fff;white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.fm-run i{flex:none;width:84px;height:46px;border-radius:999px;overflow:hidden;display:grid;place-items:center;font:600 11px/1.2 var(--f-u,inherit);font-style:normal;color:#fff;text-align:center;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
 .fm-run i img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
 @keyframes fmRun{to{transform:translateX(-50%)}}
 /* entrance: plays on arrival and when you change kind, sort, view or page */
@@ -2737,6 +2737,28 @@ html.nofx .wz *,html.nofx .wz::before,html.nofx .qs-ray,html.rm .wz *,html.rm .w
 .de{content-visibility:auto;contain-intrinsic-size:auto 98px}
 #view.cv-all .de{content-visibility:visible}
 @media (max-width:700px){.de{contain-intrinsic-size:auto 128px}}
+/* the Welcome after a right PIN */
+html #lockscr.lk-hi{display:block;visibility:visible}
+#lockscr.lk-hi .lk-stage{display:none}
+#lockscr.lk-hi .lk-track{animation-play-state:paused}
+#lockscr.lk-go.lk-hi{transition:opacity .32s ease}
+.lk-wel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;cursor:pointer;background:radial-gradient(ellipse 70% 55% at 50% 50%,var(--bg) 30%,color-mix(in srgb,var(--bg) 55%,transparent) 100%)}
+.lk-wel h2{margin:0;display:flex;font:800 clamp(58px,13vw,150px)/1 var(--f-d);text-transform:uppercase;letter-spacing:.02em;color:var(--ink)}
+.lk-wel h2 span{display:inline-block;animation:lkWel .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 45ms)}
+.lk-wel i{display:block;width:min(220px,46vw);height:3px;border-radius:9px;background:var(--ac);animation:lkWelBar .7s cubic-bezier(.2,.8,.2,1) .25s both}
+@keyframes lkWel{from{opacity:0;transform:translateY(.4em) scale(.9)}}
+@keyframes lkWelBar{from{transform:scaleX(0)}}
+.lk-wel.still h2 span,.lk-wel.still i{animation:none}
+/* page switch: old fades out, new rises in; the top and bottom bars stay put. Runs on the graphics chip, so it stays smooth while the page settles */
+html.vt .topbar{view-transition-name:topbar}
+html.vt .rail{view-transition-name:rail}
+html.vt .tabbar{view-transition-name:tabbar}
+::view-transition{pointer-events:none}
+::view-transition-group(*){animation-duration:.24s}
+::view-transition-old(root){animation:vtOut .11s ease-in both;mix-blend-mode:normal}
+::view-transition-new(root){animation:vtIn .26s cubic-bezier(.2,.7,.2,1) .03s both;mix-blend-mode:normal}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0;transform:translateY(12px)}}
 </style></head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -8810,7 +8832,16 @@ document.addEventListener('keydown', e => {
   if (e.key === 'g') { gPending = true; setTimeout(() => { gPending = false; }, 900); return; }
   if (e.key === 'n' && typeof openLog === 'function') { e.preventDefault(); openLog(); }
 });
-addEventListener('hashchange', () => { route = parseRoute(); if (typeof closePanel === 'function') closePanel(); window.scrollTo(0, 0); refresh(); });
+function pgSwap(draw) {
+  const h = document.documentElement;
+  if (!document.startViewTransition || h.classList.contains('locked') || document.hidden || (typeof srMoves === 'function' && !srMoves())) return false;
+  h.classList.add('vt');
+  const t = document.startViewTransition(() => { draw(); const v = document.getElementById('view'); if (v) v.classList.remove('pg-in'); });
+  pgSwap.cur = t; const end = () => { if (pgSwap.cur === t) h.classList.remove('vt'); };
+  t.finished.then(end, end); t.ready.catch(() => { });
+  return true;
+}
+addEventListener('hashchange', () => { route = parseRoute(); if (typeof closePanel === 'function') closePanel(); const draw = () => { window.scrollTo(0, 0); refresh(); }; if (!pgSwap(draw)) draw(); });
 let lastW = 0;
 function onWidth() {
   const w = $('#view').clientWidth; if (Math.abs(w - lastW) < 6) return; lastW = w;
@@ -11260,7 +11291,7 @@ function lkSpark(x, y) {
 }
 const lkHit = k => { const b = document.querySelector('#lockscr [data-k="' + k + '"]'); if (!b) return; const r = b.getBoundingClientRect(); lkSpark(r.left + r.width / 2, r.top + r.height / 2); b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 110); };
 function lkDraw() {
-  const c = lkCfg(), el = lkEl(); if (!c) return; clearInterval(LK.tm); clearTimeout(LK.ot); el.classList.remove('lk-go'); const m = LK.rec;
+  const c = lkCfg(), el = lkEl(); if (!c) return; clearInterval(LK.tm); clearTimeout(LK.ot); el.classList.remove('lk-go', 'lk-hi'); const old = el.querySelector('.lk-wel'); if (old) old.remove(); const m = LK.rec;
   let box = el.querySelector('.lk-in-c'); const first = !box;
   if (first) {
     el.innerHTML = '<div class="lk-wall" aria-hidden="true"></div><div class="lk-veil"></div><div class="lk-stage"><div class="lk-card"><span class="lk-fx" aria-hidden="true"><span class="lk-cur"></span></span><span class="lk-ring" aria-hidden="true"><b></b></span><div class="lk-in-c"></div></div></div>';
@@ -11313,9 +11344,17 @@ async function lkKey(d) {
 }
 function lkOpen() {
   clearInterval(LK.tm); clearTimeout(LK.ot); LK.buf = ''; LK.rec = false; const el = document.getElementById('lockscr'), h = document.documentElement;
-  const done = () => { h.classList.remove('locked'); lkWallStop(); if (el) { el.innerHTML = ''; el.classList.remove('lk-go'); } };
-  if (!el || lkStill()) return done();
-  h.classList.remove('locked'); el.classList.add('lk-go'); LK.ot = setTimeout(done, 240);
+  const done = () => { h.classList.remove('locked'); lkWallStop(); if (el) { el.innerHTML = ''; el.classList.remove('lk-go', 'lk-hi'); } };
+  if (!el) return done();
+  const still = lkStill(), w = document.createElement('div'); w.className = 'lk-wel' + (still ? ' still' : ''); w.setAttribute('role', 'status'); w.setAttribute('aria-label', 'Welcome');
+  w.innerHTML = '<h2 aria-hidden="true">' + [...'Welcome'].map((c, i) => '<span style="--i:' + i + '">' + c + '</span>').join('') + '</h2><i aria-hidden="true"></i>';
+  el.appendChild(w); el.classList.add('lk-hi'); h.classList.remove('locked');
+  let over = false;
+  const leave = () => { if (over) return; over = true; clearTimeout(LK.ot); removeEventListener('keydown', key, true); if (!el.classList.contains('lk-hi')) return; if (still) return done(); el.classList.add('lk-go'); LK.ot = setTimeout(done, 340); };
+  const key = e => { e.preventDefault(); e.stopImmediatePropagation(); leave(); };
+  w.addEventListener('click', leave);
+  setTimeout(() => { if (!over) addEventListener('keydown', key, true); }, 120);
+  LK.ot = setTimeout(leave, still ? 900 : 1150);
 }
 function lkLock() {
   if (!lkCfg()) return false; try { if (typeof ST !== 'undefined' && ST.open) stClose(); } catch (e) { }
