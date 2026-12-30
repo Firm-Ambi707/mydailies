@@ -2218,17 +2218,11 @@ body[data-route=doomsday],body[data-route=dune]{--artO:0}
 .st-s .sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 6px;width:100%;max-width:290px}
 .st-s .sum div{padding:12px 6px;border-radius:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18)}.st-s .sum b{display:block;font:800 34px/1 var(--f-d)}.st-s .sum span{display:block;margin-top:3px;font:600 10px var(--f-u);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72)}
 .st-s .acts2{display:flex;flex-direction:column;gap:8px;width:100%;max-width:250px;margin-top:8px}.st-s .acts2 .btn{width:100%;justify-content:center}.st-s .acts2 .btn:not(.pri){background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
-@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
-.st-s .bn{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;margin:8px 0 4px;width:100%;max-width:290px;pointer-events:auto}
-.st-s .bc{position:relative;min-width:0;padding:11px 4px;border-radius:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.st-s .bc b{font:800 28px/1.05 var(--f-d);white-space:nowrap}.st-s .bc.long b{font-size:18px;white-space:normal;line-height:1}
-.st-s .bc span{margin-top:3px;font:600 9.5px var(--f-u);letter-spacing:.14em;text-transform:uppercase;opacity:.72}
-.st-s .bh{grid-column:1/-1;padding:10px 8px 11px}.st-s .bh>b{font-size:64px;line-height:1}.st-s .bh small{margin-top:5px;font:500 11px var(--f-u);opacity:.7}
-.st-s .bc::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(110px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.2),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
-.st-s .bc:hover::after{opacity:1}
-.st-s .bh::before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 60%,#ff9d3c 75%,#ff4f8b 86%,#6c5cff 94%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:bnSpin 4s linear infinite;pointer-events:none}
-@keyframes bnSpin{to{--ang:360deg}}
-@media (prefers-reduced-motion:reduce){.st-s .bh::before{animation:none}}
+.st-s .numb{display:block;width:100%;max-width:300px;padding:0;background:none;border:0;color:#fff;cursor:pointer;pointer-events:auto}
+.st-s .numc{display:block;width:100%;height:auto;font-family:var(--f-d);filter:drop-shadow(0 8px 24px rgba(0,0,0,.65))}
+.st-s .numl{display:block;margin-top:2px;font:600 12px var(--f-u);letter-spacing:.2em;text-transform:uppercase}
+.st-s .numf{margin:0 0 4px;font:500 13px/1.6 var(--f-u);color:rgba(255,255,255,.75)}.st-s .numf b{color:#fff;font-weight:700}
+.st-s[data-id=end] .mq{opacity:.16}
 .st-s .sbulk{margin-top:2px;background:none;border:0;color:rgba(255,255,255,.62);font:500 11.5px var(--f-u);text-decoration:underline;cursor:pointer}
 .st-cf{position:fixed;left:-5000px;top:0;width:360px;height:640px;overflow:hidden;pointer-events:none}
 .st-s.cap,.st-s.cap *{transition:none!important;animation:none!important}.st-s.cap .tilt{transform:none!important}.st-s.cap .shine{background-position:50% 0}
@@ -8539,11 +8533,43 @@ function stBars(vals, labels, pk, h = 150) {
 }
 const stCtyName = c => { try { return wmName(c); } catch (e) { return c; } };
 
-/* spotlight that follows the pointer on the closing cards */
-document.addEventListener('pointermove', e => {
-  const c = e.target.closest && e.target.closest('.st-s .bc'); if (!c) return; const r = c.getBoundingClientRect();
-  c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); c.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
-});
+/* closing number, filled with the posters of the year */
+function stNumDraw(cv) {
+  if (!cv) return;
+  const m = ST.m, w = ST.wall || {}, c = cv.getContext('2d'), key = w.seed + '/' + w.fav;
+  if (cv._k !== key) { cv._k = key; cv._p = stWall(m); }
+  const pool = cv._p, txt = [stNum(m.hours), stNum(m.n), String(m.days)][ST.num || 0], fam = getComputedStyle(cv).fontFamily;
+  const off = w.p != null ? w.p * 900 : (cv._t || 0), TW = 52, TH = 78, G = 2;
+  c.setTransform(3, 0, 0, 3, 0, 0); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, 300, 160);
+  for (let x = 0; x < 6 && pool.length; x++) {
+    const step = TH + G, move = off * (x % 2 ? -1 : 1) * (.8 + (x % 3) * .2) + x * 31, first = Math.floor(move / step);
+    for (let k = 0; k < 4; k++) {
+      const n = pool.length, f = pool[(((first + k) * 6 + x) % n + n) % n], u = [130, 330].map(px => stPURL(f, px)).find(v => v && ST.imgs.get(v)), X = x * (TW + G) - 12, Y = k * step - (move - first * step);
+      if (u) dlCover(c, ST.imgs.get(u), X, Y, TW, TH); else { c.fillStyle = palOf(f).a; c.fillRect(X, Y, TW, TH); }
+    }
+  }
+  c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(0, 0, 300, 160);
+  c.font = '800 200px ' + fam; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  const t = c.measureText(txt), size = Math.min(200 * 292 / t.width, 200 * 150 / (t.actualBoundingBoxAscent || 145));
+  c.font = '800 ' + size + 'px ' + fam;
+  const y = 80 + c.measureText(txt).actualBoundingBoxAscent / 2;
+  c.globalCompositeOperation = 'destination-in'; c.fillStyle = '#000'; c.fillText(txt, 150, y);
+  c.globalCompositeOperation = 'source-over'; c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 1.2; c.strokeText(txt, 150, y);
+}
+function stNumLive(cv) {
+  if (!cv || cv._on) return; cv._on = true;
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches; let last = performance.now();
+  const tick = now => {
+    if (!cv.isConnected || !ST.open) { cv._on = false; return; }
+    if (!ST.paused && !still) cv._t = (cv._t || 0) + Math.max(0, now - last) * .012;
+    last = now; stNumDraw(cv); requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+ACT.stnum = () => {
+  const r = stRoot(), l = r && r.querySelector('.st-s.on .numl'); ST.num = ((ST.num || 0) + 1) % 3;
+  if (l) l.textContent = ['hours in the dark', 'films this year', 'days, non-stop'][ST.num];
+};
 
 /* ---- slides ---- */
 function stSlides(m) {
@@ -8576,8 +8602,8 @@ function stSlides(m) {
     html: () => '<div class="ctr"><p class="kick">' + stBlur('The colour of your year', 0) + '</p><div class="strp">' + m.stripes.slice(0, 80).map((c, i) => '<i style="background:' + c + ';--d:' + (i * .018).toFixed(2) + 's"></i>').join('') + '</div><h1 class="big lg" style="color:' + m.hueHex + '">' + stBlur(m.hue, 1.1, .12) + '</h1><p class="sub fade" style="--d:1.9s">' + m.huePct + '% of your films, painted by their posters.</p></div>' });
   add({ id: 'persona', c: ['#a07cff', '#ff4f8b', '#2fd0c0'], dur: 7200, fs: [],
     html: () => '<div class="ctr"><p class="kick">' + stBlur('This year, you were', 0) + '</p><h1 class="big xl gt dec" data-t="' + E(m.persona.n) + '">' + E(m.persona.n) + '</h1><p class="sub fade" style="--d:1.6s">' + E(m.persona.w) + '</p></div>' });
-  add({ id: 'end', c: ['#ff9d3c', '#ff4f8b', '#6c5cff'], dur: 0, fs: Object.assign(stWallAll(m), { px: 130 }),
-    html: () => stMarquee(stWall(m), 3, (ST.wall || {}).p == null ? null : ST.wall.p, 24) + '<div class="ctr fin"><p class="kick">' + stBlur('Your ' + yr + ', in one frame', 0) + '</p><div class="bn"><div class="bc bh fade" style="--d:.4s"><b class="gt">' + stCU(m.hours) + '</b><span>' + (m.hours === 1 ? 'hour' : 'hours') + ' of film</span>' + (m.days >= 1 ? '<small>' + m.days + ' days without blinking' + (m.pkN >= 2 ? ', busiest in ' + ST_MON[m.pk] : '') + '</small>' : '') + '</div>' + [[stCU(m.n), m.n === 1 ? 'film' : 'films', ''], [m.ratedN ? stCU(m.avg.toFixed(1), 1) : '-', 'avg stars', ''], [m.genres[0] ? E(m.genres[0].g) : '-', 'top genre', m.genres[0] && m.genres[0].g.length > 7 ? ' long' : '']].map(([a, b, c], i) => '<div class="bc' + c + ' fade" style="--d:' + (.52 + i * .1).toFixed(2) + 's"><b>' + a + '</b><span>' + b + '</span></div>').join('') + '</div>' + stWallCtl(m) + '<div class="acts2 nocap fade" style="--d:1s"><button type="button" class="btn pri" data-act="stshare">Share this</button><button type="button" class="btn" data-act="stall">Save all slides</button><button type="button" class="btn" data-act="streplay">Replay</button></div>' + (m.skipped ? '<button type="button" class="sbulk nocap" data-act="stbulk">' + (ST.incl ? 'Hide' : 'Include') + ' ' + plural(m.skipped, 'bulk-logged watch', 'bulk-logged watches') + '</button>' : '') + '</div>' });
+  add({ id: 'end', c: ['#ff9d3c', '#ff4f8b', '#6c5cff'], dur: 0, enter: root => { ST.num = 0; stNumLive(root.querySelector('.numc')); }, fs: Object.assign(stWallAll(m), { px: 130 }),
+    html: () => stMarquee(stWall(m), 3, (ST.wall || {}).p == null ? null : ST.wall.p, 24) + '<div class="ctr fin"><p class="kick">' + stBlur('Your ' + yr + ', in one frame', 0) + '</p><button type="button" class="numb fade" style="--d:.35s" data-act="stnum" aria-label="' + stNum(m.hours) + ' hours. Switch between hours, films and days"><canvas class="numc" width="900" height="480"></canvas><span class="numl">hours in the dark</span></button><p class="numf fade" style="--d:.7s"><b>' + stCU(m.n) + '</b> films' + (m.ratedN ? ', <b>' + m.avg.toFixed(1) + '★</b> on average' : '') + (m.genres[0] ? ',<br>and a lot of <b>' + E(m.genres[0].g) + '</b>' : '') + '</p>' + stWallCtl(m) + '<div class="acts2 nocap fade" style="--d:1s"><button type="button" class="btn pri" data-act="stshare">Share this</button><button type="button" class="btn" data-act="stall">Save all slides</button><button type="button" class="btn" data-act="streplay">Replay</button></div>' + (m.skipped ? '<button type="button" class="sbulk nocap" data-act="stbulk">' + (ST.incl ? 'Hide' : 'Include') + ' ' + plural(m.skipped, 'bulk-logged watch', 'bulk-logged watches') + '</button>' : '') + '</div>' });
   return L;
 }
 const stBestSub = f => (f.rating ? '<span class="stars">' + stStars(f.rating) + '</span> ' : '') + (f.year || '');
@@ -8729,6 +8755,7 @@ async function stCard(i) {
     const live = ST.fr && ST.fr.querySelector('.st-s.on'); if (live && live.dataset.id === sl.id) { const la = live.querySelectorAll('.gt,.shine'); sec.querySelectorAll('.gt,.shine').forEach((el, k) => { if (la[k]) el.style.backgroundPosition = getComputedStyle(la[k]).backgroundPosition; }); }
     sec.querySelectorAll('.cu').forEach(stCUFinal); sec.querySelectorAll('.odr').forEach(r => { r.style.transform = 'translateY(' + (-(+r.dataset.d) * 10) + '%)'; }); sec.querySelectorAll('.dec').forEach(el => { el.textContent = el.dataset.t; });
     if (sl.id === 'best') stBestPaint(sec, ST.m);
+    if (sl.id === 'end') stNumDraw(sec.querySelector('.numc'));
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     const T = new Map(); sec.querySelectorAll('*').forEach(el => { const cs = getComputedStyle(el); T.set(el, { m: cs.transform, o: cs.transformOrigin }); });
     host.classList.add('flat'); await new Promise(r => requestAnimationFrame(r));
@@ -8746,7 +8773,7 @@ async function stCard(i) {
     };
     const walk = (node, alpha, grad) => {
       if (node.nodeType === 3) { drawText(node, grad); return; } if (node.nodeType !== 1) return;
-      const el = node, cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden' || el.classList.contains('nocap') || el.tagName === 'CANVAS') return;
+      const el = node, cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden' || el.classList.contains('nocap') || (el.tagName === 'CANVAS' && !el.classList.contains('numc'))) return;
       const op = parseFloat(cs.opacity); if (!(op > 0)) return; const a = alpha * op, r = R(el);
       c.save(); const t = T.get(el);
       if (t && t.m && t.m !== 'none') { const mx = new DOMMatrix(t.m), o = t.o.split(' ').map(parseFloat), cx = r.x + o[0] * K, cy = r.y + o[1] * K; c.translate(cx, cy); c.transform(mx.a, mx.b, mx.c, mx.d, mx.e * K, mx.f * K); c.translate(-cx, -cy); }
@@ -8763,7 +8790,8 @@ async function stCard(i) {
         if (cs.backgroundImage && cs.backgroundImage !== 'none') { const g = stGrad(c, cs.backgroundImage, r.x, r.y, r.w, r.h); if (g) { c.fillStyle = g; stRR(c, r.x, r.y, r.w, r.h, rad); c.fill(); } }
         const bw = parseFloat(cs.borderTopWidth); if (bw > 0 && cs.borderTopStyle !== 'none' && !stRGBA0(cs.borderTopColor)) { c.strokeStyle = cs.borderTopColor; c.lineWidth = bw * K; stRR(c, r.x + bw * K / 2, r.y + bw * K / 2, r.w - bw * K, r.h - bw * K, rad.map(v => Math.max(0, v - bw * K / 2))); c.stroke(); }
       }
-      if (el.tagName === 'IMG') { const im = ST.imgs.get(el.dataset.u); if (im) { c.save(); stRR(c, r.x, r.y, r.w, r.h, rad); c.clip(); dlCover(c, im, r.x, r.y, r.w, r.h); c.restore(); } }
+      if (el.tagName === 'CANVAS') c.drawImage(el, r.x, r.y, r.w, r.h);
+      else if (el.tagName === 'IMG') { const im = ST.imgs.get(el.dataset.u); if (im) { c.save(); stRR(c, r.x, r.y, r.w, r.h, rad); c.clip(); dlCover(c, im, r.x, r.y, r.w, r.h); c.restore(); } }
       else {
         if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') { stRR(c, r.x, r.y, r.w, r.h, rad); c.clip(); }
         el.childNodes.forEach(ch => walk(ch, a, g2));
