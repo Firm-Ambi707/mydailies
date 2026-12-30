@@ -2218,11 +2218,6 @@ body[data-route=doomsday],body[data-route=dune]{--artO:0}
 .st-s .sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 6px;width:100%;max-width:290px}
 .st-s .sum div{padding:12px 6px;border-radius:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18)}.st-s .sum b{display:block;font:800 34px/1 var(--f-d)}.st-s .sum span{display:block;margin-top:3px;font:600 10px var(--f-u);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72)}
 .st-s .acts2{display:flex;flex-direction:column;gap:8px;width:100%;max-width:250px;margin-top:8px}.st-s .acts2 .btn{width:100%;justify-content:center}.st-s .acts2 .btn:not(.pri){background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
-.st-s .numb{display:block;width:100%;max-width:300px;padding:0;background:none;border:0;color:#fff;cursor:pointer;pointer-events:auto}
-.st-s .numc{display:block;width:100%;height:auto;font-family:var(--f-d);filter:drop-shadow(0 8px 24px rgba(0,0,0,.65))}
-.st-s .numl{display:block;margin-top:2px;font:600 12px var(--f-u);letter-spacing:.2em;text-transform:uppercase}
-.st-s .numf{margin:0 0 4px;font:500 13px/1.6 var(--f-u);color:rgba(255,255,255,.75)}.st-s .numf b{color:#fff;font-weight:700}
-.st-s[data-id=end] .mq{opacity:.16}
 .st-s .sbulk{margin-top:2px;background:none;border:0;color:rgba(255,255,255,.62);font:500 11.5px var(--f-u);text-decoration:underline;cursor:pointer}
 .st-cf{position:fixed;left:-5000px;top:0;width:360px;height:640px;overflow:hidden;pointer-events:none}
 .st-s.cap,.st-s.cap *{transition:none!important;animation:none!important}.st-s.cap .tilt{transform:none!important}.st-s.cap .shine{background-position:50% 0}
@@ -2869,6 +2864,30 @@ html.vt .tabbar{view-transition-name:tabbar}
 @keyframes pnBg{from{opacity:0;transform:scale(1.08)}}
 .pn.still .pn-sk{animation:none}
 @media (prefers-reduced-motion:reduce){.pn *{animation:none!important;transition:none!important}}
+.face-in{animation:faceIn .4s ease both}@keyframes faceIn{from{opacity:0}}.fm-av img+em{display:none}
+/* last slide */
+.st-s .fin-sc{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(11,11,14,.05) 0%,rgba(11,11,14,.6) 18%,rgba(11,11,14,.64) 70%,rgba(11,11,14,.05) 92%)}
+.st-s[data-id=end] .mqe{opacity:.55}
+.st-s .ctr.fin{padding:58px 24px 36px;gap:0}
+.st-s .fin .kick{margin-bottom:12px}
+.st-s .fin-big{display:grid;grid-template-columns:1fr 1px 1fr;align-items:center;width:100%;max-width:300px}
+.st-s .fin-big u{height:58px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.4),rgba(255,255,255,0))}
+.st-s .fin-big b{display:block;font:800 66px/.9 var(--f-d)}
+.st-s .fin-big span{display:block;margin-top:4px;font:600 10px var(--f-u);letter-spacing:.3em;text-transform:uppercase;color:var(--a)}
+.st-s .fin-mini{display:flex;justify-content:center;gap:26px;margin-top:13px}
+.st-s .fin-mini b{display:block;font:800 22px/1 var(--f-d)}.st-s .fin-mini b i{font-style:normal;font-size:15px;color:#ffd166;margin-left:2px}
+.st-s .fin-mini span{display:block;margin-top:2px;font:500 10px var(--f-u);letter-spacing:.06em;color:rgba(255,255,255,.66)}
+.st-s .fin-mo{width:100%;max-width:272px;margin-top:6px}
+.st-s .fin-mo .bars{margin-top:10px;gap:4px}.st-s .fin-mo .sbc{gap:4px}.st-s .fin-mo .sbc span{font-size:9px}
+.st-s .fin-mo p{margin:7px 0 0;font:500 11.5px var(--f-u);color:rgba(255,255,255,.72)}.st-s .fin-mo p b{color:#fff;font-weight:600}
+.st-s .fin-cr{width:100%;max-width:300px;margin-top:13px;display:flex;flex-direction:column;gap:6px}
+.st-s .fin-cr div{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:baseline}
+.st-s .fin-cr span{text-align:right;font:600 9.5px var(--f-u);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.st-s .fin-cr b{text-align:left;font:700 17px/1.15 var(--f-d);letter-spacing:.02em;white-space:nowrap}
+.st-s .fin-cr em{font-style:normal;font:500 11px var(--f-u);color:rgba(255,255,255,.55);margin-left:6px}
+.st-s .fin .wallc{margin:13px 0 0;gap:7px}.st-s .fin .wallc label span{margin-bottom:3px;font-size:9.5px}.st-s .fin .wallc .wb{padding-top:5px;padding-bottom:5px}
+.st-s .fin .acts2{flex-direction:row;max-width:290px;gap:7px;margin-top:9px}.st-s .fin .acts2 .btn{flex:1;width:auto;padding-left:6px;padding-right:6px}
+.st-s.cap .fin .nocap{display:none}
 </style></head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -3320,6 +3339,8 @@ function fromTM(b) {
 }
 const XCV = 2;
 function applyCrewX(f, crew) {
+  const fc = S.cache.face || (S.cache.face = {}), jobs = ['Screenplay', 'Writer', 'Story', 'Novel', 'Screenstory', 'Teleplay', 'Original Music Composer', 'Music', 'Composer', 'Music Score', 'Director of Photography', 'Editor'];
+  for (const c of crew) if (c.profile_path && c.id != null && jobs.includes(c.job)) fc[c.id] = c.profile_path;
   const pick = (jobs, n) => { const seen = new Set(), o = []; for (const c of crew) if (jobs.includes(c.job) && c.id != null && !seen.has(c.id)) { seen.add(c.id); o.push({ id: c.id, name: c.name }); if (o.length >= n) break; } return o; };
   f.crewx = { w: pick(['Screenplay', 'Writer', 'Story', 'Novel', 'Screenstory', 'Teleplay'], 4), m: pick(['Original Music Composer', 'Music', 'Composer', 'Music Score'], 3), c: pick(['Director of Photography'], 2), e: pick(['Editor'], 2) }; f.cv = 2;
 }
@@ -3745,6 +3766,7 @@ function lzMore(el) {
   if (prev && (prev.classList.contains('pgrid') || prev.classList.contains('pgrid2'))) prev.insertAdjacentHTML('beforeend', chunk);
   else if (prev && prev.tagName === 'TABLE') prev.tBodies[0].insertAdjacentHTML('beforeend', chunk);
   else el.insertAdjacentHTML('beforebegin', chunk);
+  if (route === 'people') facePaint($('#view'));
   SHLZ.io.unobserve(el); if (it.i >= it.p.length) el.remove(); else SHLZ.io.observe(el);
 }
 function lzWatch(root) {
@@ -4802,6 +4824,39 @@ function openLog(fid, eid) {
 /* ===== Dailies: People + Insights ===== */
 const PSORTS = [['films', 'Most films on your shelf'], ['rating', 'Highest rated by you'], ['name', 'Name'], ['left', 'Fewest films left']];
 const PK = { composers: ['m', 'composed'], cinematographers: ['c', 'shot'], editors: ['e', 'edited'] }, PKT = { directors: 'directed', actors: 'acted', writers: 'wrote', composers: 'composed', cinematographers: 'shot', editors: 'edited' }, PKS = { directors: 'director', actors: 'actor', writers: 'writer', composers: 'composer', cinematographers: 'cinematographer', editors: 'editor' };
+/* Faces. Writers, composers, camera and editors were saved as id and name only, so their photo is looked up once when they are on screen, then kept. */
+const FACE = { q: [], on: new Set(), run: 0, fail: 0, t: 0 };
+function faceKnown() { const m = new Map(); for (const f of S.films) for (const p of (f.directors || []).concat(f.cast || [])) if (p.id && p.profile) m.set(p.id, p.profile); return m; }
+function facePaint(root) {
+  const fc = S.cache.face || {};
+  root.querySelectorAll('[data-face]').forEach(box => {
+    const path = fc[box.dataset.face]; if (!path) return; box.removeAttribute('data-face');
+    const big = box.classList.contains('pod-ph') || (box.classList.contains('chx-ph') && innerWidth > 700), im = document.createElement('img'), em = box.querySelector('em');
+    im.alt = ''; im.decoding = 'async'; im.loading = 'lazy'; im.className = 'face-in'; im.onload = () => { if (em) em.remove(); }; im.onerror = () => im.remove(); im.src = ppSrc(path, big ? 'h632' : ''); box.prepend(im);
+  });
+}
+function faceWant(list) {
+  const fc = S.cache.face || (S.cache.face = {});
+  FACE.q = list.filter(p => !p.profile && fc[p.id] === undefined); FACE.fail = 0;
+  for (let i = FACE.run; i < 4 && i < FACE.q.length; i++) faceWork();
+}
+async function faceWork() {
+  FACE.run++;
+  while (FACE.q.length && FACE.fail < 6 && route === 'people') {
+    const p = FACE.q.shift(), id = String(p.id); if (FACE.on.has(id)) continue; FACE.on.add(id);
+    let path = null;
+    try {
+      if (id.startsWith('w:')) { const r = await tmdb('/search/person', { query: p.name }); const hit = (r.results || []).find(x => x.name === p.name && x.profile_path); path = hit ? hit.profile_path : ''; }
+      else path = (await tmdb('/person/' + id)).profile_path || '';
+      FACE.fail = 0;
+    } catch (e) { if (e && e.status === 404 && !e.blocked) path = ''; else { FACE.fail++; if (e && e.status === 429) await new Promise(r => setTimeout(r, 2000)); } }
+    FACE.on.delete(id);
+    if (path === null) continue;
+    (S.cache.face || (S.cache.face = {}))[id] = path; clearTimeout(FACE.t); FACE.t = setTimeout(saveNow, 1500);
+    if (path && route === 'people') facePaint($('#view'));
+  }
+  FACE.run--;
+}
 function peopleAgg(kind) {
   const m = new Map();
   for (const f of S.films) for (const p of (kind === 'directors' ? f.directors : kind === 'writers' ? (f.crewx && f.crewx.w.length ? f.crewx.w : f.writers.map(n => ({ id: 'w:' + n, name: n, profile: '' }))) : PK[kind] ? ((f.crewx || {})[PK[kind][0]] || []) : f.cast.slice(0, 6))) {
@@ -4810,7 +4865,9 @@ function peopleAgg(kind) {
     e.films.push(f); if (!e.profile && p.profile) e.profile = p.profile;
     if (f.seen) { e.seen++; if (f.rating) { e.sum += f.rating; e.n++; } }
   }
+  const known = faceKnown(), fc = S.cache.face || {};
   for (const e of m.values()) {
+    if (!e.profile) e.profile = known.get(e.id) || fc[e.id] || (S.cache.people[e.id] || {}).profile || '';
     e.avg = e.n ? e.sum / e.n : 0;
     const c = String(e.id).startsWith('w:') ? null : S.cache.people[e.id];
     if (c && c[PKT[kind]]) { const l = c[PKT[kind]].filter(x => !isObscure(x) && !(x.date && x.date > today())); e.total = l.length; e.done = l.filter(x => { const f = byId(x.id); return f && f.seen; }).length; e.left = e.total - e.done; }
@@ -4833,7 +4890,7 @@ function ppTop(p, kind, rank) {
   const fs = ppBest(p), c1 = palOf(fs[0]).a, c2 = palOf(fs[1] || fs[0]).a;
   const fan = fs.slice(0, 4).map((f, i) => '<i style="--i:' + i + ';background:' + palOf(f).a + '" title="' + ppTitle(f) + '">' + ppThumb(f) + '</i>').join('');
   return '<article class="pod-c p' + rank + (ppDone(p) ? ' done' : '') + '" style="--c1:' + c1 + ';--c2:' + c2 + '"><button type="button" class="pod-m" ' + ppOpen(p, kind) + '>' +
-    '<span class="pod-ph">' + (p.profile ? '<img src="' + E(ppSrc(p.profile, 'h632')) + '" alt="" decoding="async">' : '<em aria-hidden="true">' + ppLetter(p) + '</em>') + '</span>' +
+    '<span class="pod-ph"' + (p.profile ? '' : ' data-face="' + E(p.id) + '"') + '>' + (p.profile ? '<img src="' + E(ppSrc(p.profile, 'h632')) + '" alt="" decoding="async">' : '<em aria-hidden="true">' + ppLetter(p) + '</em>') + '</span>' +
     '<span class="pod-foil" aria-hidden="true"></span><span class="pod-rk" aria-hidden="true">' + rank + '</span>' +
     '<span class="pod-t"><span class="pod-fan" style="--n:' + Math.min(4, fs.length) + '" aria-hidden="true">' + fan + '</span><b>' + E(p.name) + '</b><small>' + ppMeta(p) + (ppKnown(p) && p.total ? ' \u00B7 ' + p.done + ' of ' + p.total + ' by them' : '') + '</small>' + (p.avg ? stars(p.avg, { sm: true, ro: true }) : '') + '</span></button>' + ppBadge(p) + '</article>';
 }
@@ -4842,14 +4899,14 @@ function ppTile(p, kind, rank) {
   const strip = fs.slice(0, 5).map(f => '<i class="' + (f.seen ? '' : 'un') + '" style="background:' + palOf(f).a + '" title="' + ppTitle(f) + '">' + ppThumb(f) + '</i>').join('') + (fs.length > 5 ? '<em>+' + (fs.length - 5) + '</em>' : '');
   const prog = w ? '' : ppKnown(p) ? '<div class="chx-p"><div class="prog-bar"><i style="width:' + pct + '%"></i></div><span><b>' + p.done + '</b> of ' + p.total + ' seen</span></div>' : '<button type="button" class="lnk chx-chk" data-act="pcheck" data-id="' + p.id + '">See how much you have seen</button>';
   return '<article class="chx' + (ppDone(p) ? ' done' : '') + '" style="--c:' + palOf(fs[0]).a + '"><button type="button" class="chx-m" ' + ppOpen(p, kind) + '>' +
-    '<span class="chx-ph">' + (p.profile ? '<img src="' + E(ppSrc(p.profile, innerWidth > 700 ? 'h632' : '')) + '" alt="" loading="lazy" decoding="async">' : '<em aria-hidden="true">' + ppLetter(p) + '</em>') + '</span>' +
+    '<span class="chx-ph"' + (p.profile ? '' : ' data-face="' + E(p.id) + '"') + '>' + (p.profile ? '<img src="' + E(ppSrc(p.profile, innerWidth > 700 ? 'h632' : '')) + '" alt="" loading="lazy" decoding="async">' : '<em aria-hidden="true">' + ppLetter(p) + '</em>') + '</span>' +
     '<span class="chx-rk" aria-hidden="true">' + rank + '</span><span class="chx-t"><b>' + E(p.name) + '</b><small>' + ppMeta(p) + '</small>' + (p.avg ? stars(p.avg, { sm: true, ro: true }) : '') + '</span></button>' + ppBadge(p) +
     '<div class="chx-f"><div class="chx-s" aria-hidden="true">' + strip + '</div>' + prog + '</div></article>';
 }
 function ppRow(p, kind, rank) {
   const fs = ppBest(p); PPX.map.set(String(p.id), p);
   return '<article class="fm' + (ppDone(p) ? ' done' : '') + '" style="--c:' + palOf(fs[0]).a + '"><button type="button" class="fm-b" ' + ppOpen(p, kind) + ' data-pp="' + E(p.id) + '">' +
-    '<span class="fm-n">' + String(rank).padStart(2, '0') + '</span><span class="fm-av">' + (p.profile ? '<img src="' + E(img('profile', p.profile)) + '" alt="" loading="lazy" decoding="async">' : '<em aria-hidden="true">' + ppLetter(p) + '</em>') + '</span>' +
+    '<span class="fm-n">' + String(rank).padStart(2, '0') + '</span><span class="fm-av"' + (p.profile ? '' : ' data-face="' + E(p.id) + '"') + '>' + (p.profile ? '<img src="' + E(img('profile', p.profile)) + '" alt="" loading="lazy" decoding="async">' : '<em aria-hidden="true">' + ppLetter(p) + '</em>') + '</span>' +
     '<span class="fm-name">' + E(p.name) + '</span><span class="fm-strip" aria-hidden="true">' + fs.slice(0, 3).map(f => '<i style="background:' + palOf(f).a + '">' + ppThumb(f) + '</i>').join('') + '</span>' +
     '<span class="fm-meta">' + (p.avg ? stars(p.avg, { sm: true, ro: true }) : '') + '<small>' + ppMeta(p) + '</small></span></button>' + ppBadge(p) + '<span class="fm-band" aria-hidden="true"><span></span></span></article>';
 }
@@ -4949,7 +5006,7 @@ PAGES.people = {
     const slice = a.slice((page - 1) * PER, page * PER), had = !!$('#view .ppx-top');
     /* the top three get the stage, only where "top" means something */
     const pod = page === 1 && !q && (sort === 'films' || sort === 'rating') && slice.length >= 6 ? slice.slice(0, 3) : [], rest = slice.slice(pod.length), first = (page - 1) * PER + pod.length + 1;
-    PPX.map.clear(); PPX.g = PPX.c = null;
+    PPX.map.clear(); PPX.g = PPX.c = null; PPX.list = slice;
     const close = peopleAgg('directors').filter(p => p.left > 0 && p.left <= 3 && p.done >= 2).sort((x, y) => x.left - y.left || y.done - x.done)[0];
     $('#view').innerHTML = '<div class="pagehead ppx-top"><h1>People</h1><span class="sub">The directors, writers, composers and actors your shelf keeps coming back to.</span></div>' +
       (close && String(S.ui.ppDis) !== String(close.id) ? '<div class="banner"><span>You are ' + plural(close.left, 'film') + ' away from finishing <b>' + E(close.name) + '</b>.</span><span class="sp"></span><button type="button" class="btn sm" data-act="person" data-id="' + close.id + '" data-tab="directed">See what is left</button><button type="button" class="btn sm ghost" data-act="ppdis" data-id="' + close.id + '" aria-label="Hide this message">Hide</button></div>' : '') +
@@ -4964,7 +5021,7 @@ PAGES.people = {
         '<div class="empty"><h3>' + (q ? 'No match' : total ? 'Nobody repeats yet' : 'No ' + kind + ' yet') + '</h3><p>' + (q ? 'Nobody called “' + E(S.ui.pq) + '” in your ' + kind + '.' : total ? 'Add more films and the people who appear more than once will gather here.' : 'Add films to your shelf and their ' + kind + ' will show up here.') + '</p>' + (q ? '<button class="btn" type="button" data-act="ppqx">Clear search</button>' : total ? '<button class="btn" type="button" data-act="ppall">Include everyone</button>' : '<button class="btn pri" type="button" data-act="find">Find films</button>') + '</div>');
     ppDress(had, [kind, sort, view, page].join('|'));
   },
-  after() { lzWatch($('#view')); if (S.ui.pp === 'directors') prefetchPeople(); }
+  after() { lzWatch($('#view')); faceWant(PPX.list || []); if (S.ui.pp === 'directors') prefetchPeople(); }
 };
 const ppF = new Set();
 async function prefetchPeople() {
@@ -8533,44 +8590,6 @@ function stBars(vals, labels, pk, h = 150) {
 }
 const stCtyName = c => { try { return wmName(c); } catch (e) { return c; } };
 
-/* closing number, filled with the posters of the year */
-function stNumDraw(cv) {
-  if (!cv) return;
-  const m = ST.m, w = ST.wall || {}, c = cv.getContext('2d'), key = w.seed + '/' + w.fav;
-  if (cv._k !== key) { cv._k = key; cv._p = stWall(m); }
-  const pool = cv._p, txt = [stNum(m.hours), stNum(m.n), String(m.days)][ST.num || 0], fam = getComputedStyle(cv).fontFamily;
-  const off = w.p != null ? w.p * 900 : (cv._t || 0), TW = 52, TH = 78, G = 2;
-  c.setTransform(3, 0, 0, 3, 0, 0); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, 300, 160);
-  for (let x = 0; x < 6 && pool.length; x++) {
-    const step = TH + G, move = off * (x % 2 ? -1 : 1) * (.8 + (x % 3) * .2) + x * 31, first = Math.floor(move / step);
-    for (let k = 0; k < 4; k++) {
-      const n = pool.length, f = pool[(((first + k) * 6 + x) % n + n) % n], u = [130, 330].map(px => stPURL(f, px)).find(v => v && ST.imgs.get(v)), X = x * (TW + G) - 12, Y = k * step - (move - first * step);
-      if (u) dlCover(c, ST.imgs.get(u), X, Y, TW, TH); else { c.fillStyle = palOf(f).a; c.fillRect(X, Y, TW, TH); }
-    }
-  }
-  c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(0, 0, 300, 160);
-  c.font = '800 200px ' + fam; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
-  const t = c.measureText(txt), size = Math.min(200 * 292 / t.width, 200 * 150 / (t.actualBoundingBoxAscent || 145));
-  c.font = '800 ' + size + 'px ' + fam;
-  const y = 80 + c.measureText(txt).actualBoundingBoxAscent / 2;
-  c.globalCompositeOperation = 'destination-in'; c.fillStyle = '#000'; c.fillText(txt, 150, y);
-  c.globalCompositeOperation = 'source-over'; c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 1.2; c.strokeText(txt, 150, y);
-}
-function stNumLive(cv) {
-  if (!cv || cv._on) return; cv._on = true;
-  const still = matchMedia('(prefers-reduced-motion:reduce)').matches; let last = performance.now();
-  const tick = now => {
-    if (!cv.isConnected || !ST.open) { cv._on = false; return; }
-    if (!ST.paused && !still) cv._t = (cv._t || 0) + Math.max(0, now - last) * .012;
-    last = now; stNumDraw(cv); requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
-ACT.stnum = () => {
-  const r = stRoot(), l = r && r.querySelector('.st-s.on .numl'); ST.num = ((ST.num || 0) + 1) % 3;
-  if (l) l.textContent = ['hours in the dark', 'films this year', 'days, non-stop'][ST.num];
-};
-
 /* ---- slides ---- */
 function stSlides(m) {
   const L = [], yr = m.yr, wk = n => (n / 52).toFixed(1);
@@ -8602,9 +8621,23 @@ function stSlides(m) {
     html: () => '<div class="ctr"><p class="kick">' + stBlur('The colour of your year', 0) + '</p><div class="strp">' + m.stripes.slice(0, 80).map((c, i) => '<i style="background:' + c + ';--d:' + (i * .018).toFixed(2) + 's"></i>').join('') + '</div><h1 class="big lg" style="color:' + m.hueHex + '">' + stBlur(m.hue, 1.1, .12) + '</h1><p class="sub fade" style="--d:1.9s">' + m.huePct + '% of your films, painted by their posters.</p></div>' });
   add({ id: 'persona', c: ['#a07cff', '#ff4f8b', '#2fd0c0'], dur: 7200, fs: [],
     html: () => '<div class="ctr"><p class="kick">' + stBlur('This year, you were', 0) + '</p><h1 class="big xl gt dec" data-t="' + E(m.persona.n) + '">' + E(m.persona.n) + '</h1><p class="sub fade" style="--d:1.6s">' + E(m.persona.w) + '</p></div>' });
-  add({ id: 'end', c: ['#ff9d3c', '#ff4f8b', '#6c5cff'], dur: 0, enter: root => { ST.num = 0; stNumLive(root.querySelector('.numc')); }, fs: Object.assign(stWallAll(m), { px: 130 }),
-    html: () => stMarquee(stWall(m), 3, (ST.wall || {}).p == null ? null : ST.wall.p, 24) + '<div class="ctr fin"><p class="kick">' + stBlur('Your ' + yr + ', in one frame', 0) + '</p><button type="button" class="numb fade" style="--d:.35s" data-act="stnum" aria-label="' + stNum(m.hours) + ' hours. Switch between hours, films and days"><canvas class="numc" width="900" height="480"></canvas><span class="numl">hours in the dark</span></button><p class="numf fade" style="--d:.7s"><b>' + stCU(m.n) + '</b> films' + (m.ratedN ? ', <b>' + m.avg.toFixed(1) + '★</b> on average' : '') + (m.genres[0] ? ',<br>and a lot of <b>' + E(m.genres[0].g) + '</b>' : '') + '</p>' + stWallCtl(m) + '<div class="acts2 nocap fade" style="--d:1s"><button type="button" class="btn pri" data-act="stshare">Share this</button><button type="button" class="btn" data-act="stall">Save all slides</button><button type="button" class="btn" data-act="streplay">Replay</button></div>' + (m.skipped ? '<button type="button" class="sbulk nocap" data-act="stbulk">' + (ST.incl ? 'Hide' : 'Include') + ' ' + plural(m.skipped, 'bulk-logged watch', 'bulk-logged watches') + '</button>' : '') + '</div>' });
+  add({ id: 'end', c: ['#ff9d3c', '#ff4f8b', '#6c5cff'], dur: 0, fs: Object.assign(stWallAll(m), { px: 130 }),
+    html: () => stMarquee(stWall(m), 3, (ST.wall || {}).p == null ? null : ST.wall.p, 24) + '<div class="fin-sc"></div>' + stFinal(m) });
   return L;
+}
+/* the last slide: the two big numbers, the shape of the year, then the credits */
+function stFinal(m) {
+  const cut = t => t.length > 25 ? t.slice(0, 24).trimEnd() + '\u2026' : t, MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const d = x => ' style="--d:' + x.toFixed(2) + 's"';
+  const mini = [m.ratedN ? [m.avg.toFixed(1) + '<i>\u2605</i>', 'average'] : [m.newN, 'first watches'], [m.streak, 'day streak'], [m.days, 'days non-stop']];
+  const cr = [m.best[0] && m.best[0].rating && ['Top film', m.best[0].title], m.act && ['Starring', m.act.name, m.act.fs.length], m.dir && ['Directed by', m.dir.name, m.dir.fs.length], m.genres[0] && ['Genre', m.genres[0].g]].filter(Boolean);
+  return '<div class="ctr fin"><p class="kick">' + stBlur('Your ' + m.yr + ' in film', 0) + '</p>' +
+    '<div class="fin-big fade"' + d(.25) + '><div>' + stCU(m.n) + '<span>' + (m.n === 1 ? 'film' : 'films') + '</span></div><u></u><div>' + stCU(m.hours) + '<span>' + (m.hours === 1 ? 'hour' : 'hours') + '</span></div></div>' +
+    '<div class="fin-mini fade"' + d(.5) + '>' + mini.map(([a, b]) => '<div><b>' + a + '</b><span>' + b + '</span></div>').join('') + '</div>' +
+    '<div class="fin-mo fade"' + d(.7) + '>' + stBars(m.months, 'JFMAMJJASOND'.split(''), m.pk, 66) + '<p>Busiest in <b>' + MN[m.pk] + '</b>, ' + plural(m.pkN, 'watch', 'watches') + '</p></div>' +
+    '<div class="fin-cr">' + cr.map(([k, v, n], i) => '<div class="fade"' + d(.95 + i * .13) + '><span>' + k + '</span><b>' + E(cut(v)) + (n ? '<em>\u00d7' + n + '</em>' : '') + '</b></div>').join('') + '</div>' +
+    stWallCtl(m) + '<div class="acts2 nocap fade" style="--d:1.2s"><button type="button" class="btn pri" data-act="stshare">Share</button><button type="button" class="btn" data-act="stall">Save all</button><button type="button" class="btn" data-act="streplay">Replay</button></div>' +
+    (m.skipped ? '<button type="button" class="sbulk nocap" data-act="stbulk">' + (ST.incl ? 'Hide' : 'Include') + ' ' + plural(m.skipped, 'bulk-logged watch', 'bulk-logged watches') + '</button>' : '') + '</div>';
 }
 const stBestSub = f => (f.rating ? '<span class="stars">' + stStars(f.rating) + '</span> ' : '') + (f.year || '');
 function stBestPaint(root, m) {
@@ -8744,6 +8777,7 @@ function stRR(c, x, y, w, h, r) { const m = Math.min(w, h) / 2, q = r.map(v => M
 function stRadii(cs, w, h, K) { const p = v => { const s = String(v).split(' ')[0]; return s.endsWith('%') ? parseFloat(s) / 100 * Math.min(w, h) : parseFloat(s) * K || 0; }; return [p(cs.borderTopLeftRadius), p(cs.borderTopRightRadius), p(cs.borderBottomRightRadius), p(cs.borderBottomLeftRadius)]; }
 const stRGBA0 = v => !v || v === 'transparent' || /rgba\(.*,\s*0\)$/.test(v);
 async function stCard(i) {
+  const shown = ST.fr && ST.fr.querySelector('.st-s.on'), wallAt = shown && ST.slides[i] && shown.dataset.id === ST.slides[i].id ? [...shown.querySelectorAll('.mqr')].map(r => getComputedStyle(r).transform) : [];
   await stFonts(); const sl = ST.slides[i], W = 1080, H = 1920, K = 3, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
   await stLoadFilms(sl.fs);
   const px0 = (sl.fs && sl.fs.px) || 330, lack = () => (sl.fs || []).filter(f => { const u = stPURL(f, px0); return u && !ST.imgs.has(u); });
@@ -8753,9 +8787,9 @@ async function stCard(i) {
   const sec = document.createElement('section'); sec.className = 'st-s on cap'; sl.c.forEach((v, k) => sec.style.setProperty('--' + 'abc'[k], v)); sec.dataset.id = sl.id; sec.innerHTML = stInner(sl, false); host.appendChild(sec); document.body.appendChild(host);
   try {
     const live = ST.fr && ST.fr.querySelector('.st-s.on'); if (live && live.dataset.id === sl.id) { const la = live.querySelectorAll('.gt,.shine'); sec.querySelectorAll('.gt,.shine').forEach((el, k) => { if (la[k]) el.style.backgroundPosition = getComputedStyle(la[k]).backgroundPosition; }); }
+    sec.querySelectorAll('.mqr').forEach((r, k) => { if (wallAt[k]) r.style.transform = wallAt[k]; });
     sec.querySelectorAll('.cu').forEach(stCUFinal); sec.querySelectorAll('.odr').forEach(r => { r.style.transform = 'translateY(' + (-(+r.dataset.d) * 10) + '%)'; }); sec.querySelectorAll('.dec').forEach(el => { el.textContent = el.dataset.t; });
     if (sl.id === 'best') stBestPaint(sec, ST.m);
-    if (sl.id === 'end') stNumDraw(sec.querySelector('.numc'));
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     const T = new Map(); sec.querySelectorAll('*').forEach(el => { const cs = getComputedStyle(el); T.set(el, { m: cs.transform, o: cs.transformOrigin }); });
     host.classList.add('flat'); await new Promise(r => requestAnimationFrame(r));
@@ -8773,7 +8807,7 @@ async function stCard(i) {
     };
     const walk = (node, alpha, grad) => {
       if (node.nodeType === 3) { drawText(node, grad); return; } if (node.nodeType !== 1) return;
-      const el = node, cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden' || el.classList.contains('nocap') || (el.tagName === 'CANVAS' && !el.classList.contains('numc'))) return;
+      const el = node, cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden' || el.classList.contains('nocap') || el.tagName === 'CANVAS') return;
       const op = parseFloat(cs.opacity); if (!(op > 0)) return; const a = alpha * op, r = R(el);
       c.save(); const t = T.get(el);
       if (t && t.m && t.m !== 'none') { const mx = new DOMMatrix(t.m), o = t.o.split(' ').map(parseFloat), cx = r.x + o[0] * K, cy = r.y + o[1] * K; c.translate(cx, cy); c.transform(mx.a, mx.b, mx.c, mx.d, mx.e * K, mx.f * K); c.translate(-cx, -cy); }
@@ -8790,8 +8824,7 @@ async function stCard(i) {
         if (cs.backgroundImage && cs.backgroundImage !== 'none') { const g = stGrad(c, cs.backgroundImage, r.x, r.y, r.w, r.h); if (g) { c.fillStyle = g; stRR(c, r.x, r.y, r.w, r.h, rad); c.fill(); } }
         const bw = parseFloat(cs.borderTopWidth); if (bw > 0 && cs.borderTopStyle !== 'none' && !stRGBA0(cs.borderTopColor)) { c.strokeStyle = cs.borderTopColor; c.lineWidth = bw * K; stRR(c, r.x + bw * K / 2, r.y + bw * K / 2, r.w - bw * K, r.h - bw * K, rad.map(v => Math.max(0, v - bw * K / 2))); c.stroke(); }
       }
-      if (el.tagName === 'CANVAS') c.drawImage(el, r.x, r.y, r.w, r.h);
-      else if (el.tagName === 'IMG') { const im = ST.imgs.get(el.dataset.u); if (im) { c.save(); stRR(c, r.x, r.y, r.w, r.h, rad); c.clip(); dlCover(c, im, r.x, r.y, r.w, r.h); c.restore(); } }
+      if (el.tagName === 'IMG') { const im = ST.imgs.get(el.dataset.u); if (im) { c.save(); stRR(c, r.x, r.y, r.w, r.h, rad); c.clip(); dlCover(c, im, r.x, r.y, r.w, r.h); c.restore(); } }
       else {
         if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') { stRR(c, r.x, r.y, r.w, r.h, rad); c.clip(); }
         el.childNodes.forEach(ch => walk(ch, a, g2));
