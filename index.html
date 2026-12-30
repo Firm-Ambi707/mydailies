@@ -2215,24 +2215,20 @@ body[data-route=doomsday],body[data-route=dune]{--artO:0}
 .st-s .mq{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:10px;opacity:.26;transform:rotate(-9deg) scale(1.4);pointer-events:none}
 .st-s .mqr{display:flex;gap:10px;width:max-content;animation:mqM var(--s,50s) linear infinite}.st-s .mqr img{height:130px;border-radius:7px;display:block}.st-s .mqr[style*="--dir:-1"]{animation-direction:reverse}
 @keyframes mqM{to{transform:translateX(-50%)}}
-.st-s .ef{width:100%;max-width:308px;background:rgba(9,9,12,.84);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:0 14px;text-align:left;color:#fff}
-.st-s .ef p{margin:0}
-.st-s .ef-h{display:flex;justify-content:space-between;padding:7px 0}.st-s .ef-h i{width:11px;height:7px;border-radius:2px;background:rgba(255,255,255,.34)}
-.st-s .ef-top{display:flex;gap:14px;align-items:center;padding:3px 0 10px}.st-s .ef-top>div:last-child{flex:1;min-width:0}
-.st-s .ef-pst{width:84px;height:126px;flex:none;border-radius:5px;overflow:hidden;background:#222;display:flex;align-items:center;justify-content:center;text-align:center;font:600 11px var(--f-u)}
-.st-s .ef-pst img{width:100%;height:100%;object-fit:cover;display:block}
-.st-s .ef-hrs b{display:block;font:800 60px/.95 var(--f-d);color:#ffc56b}.st-s .ef-hrs span{display:block;font:600 13px var(--f-u)}
-.st-s .ef-days{font:500 11px var(--f-u);color:rgba(255,255,255,.62)}
-.st-s .ef .ef-fav{margin-top:9px;font:500 10.5px var(--f-u);color:rgba(255,255,255,.62)}.st-s .ef-fav b{display:block;font:600 13px/1.25 var(--f-u);color:#fff}
-.st-s .ef-stats{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
-.st-s .ef-stats b{display:block;font:800 23px/1.1 var(--f-d)}.st-s .ef-stats span{display:block;font:500 10.5px var(--f-u);color:rgba(255,255,255,.62)}
-.st-s .ef-mo{display:flex;gap:4px;align-items:flex-end;padding:9px 0 6px}.st-s .ef-mo>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
-.st-s .ef-mo i{display:block;width:100%;border-radius:2px;background:rgba(255,255,255,.3)}.st-s .ef-mo span{font:500 8.5px var(--f-u);color:rgba(255,255,255,.55)}
-.st-s .ef-mo .hi i{background:#ffc56b}.st-s .ef-mo .hi span{color:#ffc56b}
-.st-s .ef-cr{text-align:center;padding:2px 0 1px}.st-s .ef-cr p{font:500 9px/1.55 var(--f-u);text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.6)}.st-s .ef-cr b{font:800 13px var(--f-d);color:#fff;margin-left:3px}
-.st-s .fin .wallc{margin:2px 0 0;gap:5px}.st-s .fin .wallc label span{display:none}
-.st-s .fin .ef-acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;max-width:270px;margin:2px 0 0}
-.st-s .fin .ef-acts .btn{width:100%;margin:0;min-height:36px;justify-content:center}.st-s .fin .ef-acts .pri{grid-column:1/-1}
+.st-s .sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 6px;width:100%;max-width:290px}
+.st-s .sum div{padding:12px 6px;border-radius:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18)}.st-s .sum b{display:block;font:800 34px/1 var(--f-d)}.st-s .sum span{display:block;margin-top:3px;font:600 10px var(--f-u);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.st-s .acts2{display:flex;flex-direction:column;gap:8px;width:100%;max-width:250px;margin-top:8px}.st-s .acts2 .btn{width:100%;justify-content:center}.st-s .acts2 .btn:not(.pri){background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.st-s .bn{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;margin:8px 0 4px;width:100%;max-width:290px;pointer-events:auto}
+.st-s .bc{position:relative;min-width:0;padding:11px 4px;border-radius:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.st-s .bc b{font:800 28px/1.05 var(--f-d);white-space:nowrap}.st-s .bc.long b{font-size:18px;white-space:normal;line-height:1}
+.st-s .bc span{margin-top:3px;font:600 9.5px var(--f-u);letter-spacing:.14em;text-transform:uppercase;opacity:.72}
+.st-s .bh{grid-column:1/-1;padding:10px 8px 11px}.st-s .bh>b{font-size:64px;line-height:1}.st-s .bh small{margin-top:5px;font:500 11px var(--f-u);opacity:.7}
+.st-s .bc::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(110px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.2),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.st-s .bc:hover::after{opacity:1}
+.st-s .bh::before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 60%,#ff9d3c 75%,#ff4f8b 86%,#6c5cff 94%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:bnSpin 4s linear infinite;pointer-events:none}
+@keyframes bnSpin{to{--ang:360deg}}
+@media (prefers-reduced-motion:reduce){.st-s .bh::before{animation:none}}
 .st-s .sbulk{margin-top:2px;background:none;border:0;color:rgba(255,255,255,.62);font:500 11.5px var(--f-u);text-decoration:underline;cursor:pointer}
 .st-cf{position:fixed;left:-5000px;top:0;width:360px;height:640px;overflow:hidden;pointer-events:none}
 .st-s.cap,.st-s.cap *{transition:none!important;animation:none!important}.st-s.cap .tilt{transform:none!important}.st-s.cap .shine{background-position:50% 0}
@@ -8543,27 +8539,11 @@ function stBars(vals, labels, pk, h = 150) {
 }
 const stCtyName = c => { try { return wmName(c); } catch (e) { return c; } };
 
-/* closing frame: the year as one strip of film */
-function stEndPoster(f) {
-  if (!f) return '';
-  const u = [330, 130].map(px => stPURL(f, px)).find(x => x && ST.imgs.get(x));
-  return '<div class="ef-pst" data-fid="' + E(f.id) + '">' + (u ? '<img src="' + E(ST.imgs.get(u).src) + '" data-u="' + E(u) + '" alt="' + E(f.title) + '" draggable="false">' : '<b>' + E(f.title) + '</b>') + '</div>';
-}
-function stEndFrame(m) {
-  const top = m.best[0], holes = '<div class="ef-h" aria-hidden="true">' + '<i></i>'.repeat(13) + '</div>', mx = Math.max(1, ...m.months);
-  const stats = [[stNum(m.n), m.n === 1 ? 'film' : 'films']];
-  if (m.ratedN) stats.push([m.avg.toFixed(1) + '★', 'average']);
-  if (m.genres[0]) stats.push([E(m.genres[0].g), 'top genre']);
-  const credit = (k, v) => '<p>' + k + ' <b>' + E(v) + '</b></p>';
-  return '<div class="ef fade" style="--d:.35s">' + holes
-    + '<div class="ef-top">' + stEndPoster(top) + '<div><div class="ef-hrs"><b>' + stNum(m.hours) + '</b><span>' + (m.hours === 1 ? 'hour' : 'hours') + ' in the dark</span></div>'
-    + (m.days >= 1 ? '<p class="ef-days">' + m.days + ' days, non-stop</p>' : '')
-    + (top ? '<p class="ef-fav">Top of the year<b>' + E(top.title) + '</b></p>' : '') + '</div></div>'
-    + '<div class="ef-stats">' + stats.map(([a, b]) => '<div><b>' + a + '</b><span>' + b + '</span></div>').join('') + '</div>'
-    + '<div class="ef-mo">' + m.months.map((v, k) => '<div' + (k === m.pk && v ? ' class="hi"' : '') + '><i style="height:' + (3 + Math.round(v / mx * 26)) + 'px"></i><span>' + ST_MON[k][0] + '</span></div>').join('') + '</div>'
-    + '<div class="ef-cr">' + (m.dir ? credit('Most watched director', m.dir.name) : '') + (m.act ? credit('Starring, again and again,', m.act.name) : '')
-    + (m.streak >= 2 ? credit('Longest streak', m.streak + ' days') : '') + credit('And you as', m.persona.n) + '</div>' + holes + '</div>';
-}
+/* spotlight that follows the pointer on the closing cards */
+document.addEventListener('pointermove', e => {
+  const c = e.target.closest && e.target.closest('.st-s .bc'); if (!c) return; const r = c.getBoundingClientRect();
+  c.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%'); c.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+});
 
 /* ---- slides ---- */
 function stSlides(m) {
@@ -8597,7 +8577,7 @@ function stSlides(m) {
   add({ id: 'persona', c: ['#a07cff', '#ff4f8b', '#2fd0c0'], dur: 7200, fs: [],
     html: () => '<div class="ctr"><p class="kick">' + stBlur('This year, you were', 0) + '</p><h1 class="big xl gt dec" data-t="' + E(m.persona.n) + '">' + E(m.persona.n) + '</h1><p class="sub fade" style="--d:1.6s">' + E(m.persona.w) + '</p></div>' });
   add({ id: 'end', c: ['#ff9d3c', '#ff4f8b', '#6c5cff'], dur: 0, fs: Object.assign(stWallAll(m), { px: 130 }),
-    html: () => stMarquee(stWall(m), 3, (ST.wall || {}).p == null ? null : ST.wall.p, 24) + '<div class="ctr fin"><p class="kick">' + stBlur('Your ' + yr + ', in one frame', 0) + '</p>' + stEndFrame(m) + stWallCtl(m) + '<div class="acts2 ef-acts nocap fade" style="--d:1s"><button type="button" class="btn pri" data-act="stshare">Share this</button><button type="button" class="btn" data-act="stall">Save all slides</button><button type="button" class="btn" data-act="streplay">Replay</button></div>' + (m.skipped ? '<button type="button" class="sbulk nocap" data-act="stbulk">' + (ST.incl ? 'Hide' : 'Include') + ' ' + plural(m.skipped, 'bulk-logged watch', 'bulk-logged watches') + '</button>' : '') + '</div>' });
+    html: () => stMarquee(stWall(m), 3, (ST.wall || {}).p == null ? null : ST.wall.p, 24) + '<div class="ctr fin"><p class="kick">' + stBlur('Your ' + yr + ', in one frame', 0) + '</p><div class="bn"><div class="bc bh fade" style="--d:.4s"><b class="gt">' + stCU(m.hours) + '</b><span>' + (m.hours === 1 ? 'hour' : 'hours') + ' of film</span>' + (m.days >= 1 ? '<small>' + m.days + ' days without blinking' + (m.pkN >= 2 ? ', busiest in ' + ST_MON[m.pk] : '') + '</small>' : '') + '</div>' + [[stCU(m.n), m.n === 1 ? 'film' : 'films', ''], [m.ratedN ? stCU(m.avg.toFixed(1), 1) : '-', 'avg stars', ''], [m.genres[0] ? E(m.genres[0].g) : '-', 'top genre', m.genres[0] && m.genres[0].g.length > 7 ? ' long' : '']].map(([a, b, c], i) => '<div class="bc' + c + ' fade" style="--d:' + (.52 + i * .1).toFixed(2) + 's"><b>' + a + '</b><span>' + b + '</span></div>').join('') + '</div>' + stWallCtl(m) + '<div class="acts2 nocap fade" style="--d:1s"><button type="button" class="btn pri" data-act="stshare">Share this</button><button type="button" class="btn" data-act="stall">Save all slides</button><button type="button" class="btn" data-act="streplay">Replay</button></div>' + (m.skipped ? '<button type="button" class="sbulk nocap" data-act="stbulk">' + (ST.incl ? 'Hide' : 'Include') + ' ' + plural(m.skipped, 'bulk-logged watch', 'bulk-logged watches') + '</button>' : '') + '</div>' });
   return L;
 }
 const stBestSub = f => (f.rating ? '<span class="stars">' + stStars(f.rating) + '</span> ' : '') + (f.year || '');
@@ -8670,7 +8650,6 @@ async function stGo(i) {
   stLoadFilms(sl.fs).then(() => {
     if (tok !== ST.tok || !ST.open) return;
     s.querySelectorAll('.pst[data-fid] .nf').forEach(nf => { const d = nf.parentNode, f = (sl.fs || []).find(x => String(x.id) === d.dataset.fid), u = f && stPURL(f), im = u && ST.imgs.get(u); if (im) { d.innerHTML = '<img src="' + E(im.src) + '" data-u="' + E(u) + '" alt="' + E(f.title) + '" draggable="false">'; } });
-    const ep = sl.id === 'end' && s.querySelector('.ef-pst'); if (ep && !ep.querySelector('img') && ST.m.best[0]) ep.outerHTML = stEndPoster(ST.m.best[0]);
     if (sl.id === 'end' || sl.id === 'intro') { const mq = s.querySelector('.mq'), have = mq ? mq.querySelectorAll('.mqr:first-child img').length : 0; const t = document.createElement('div'); t.innerHTML = sl.id === 'end' ? stMarquee(stWall(ST.m), 3, ST.wall.p, 24) : stMarquee(ST.m.best.concat(ST.m.fs), 3); const nm = t.firstChild; if (nm && (!mq || nm.querySelectorAll('.mqr:first-child img').length > have)) { if (mq) mq.replaceWith(nm); else s.insertBefore(nm, s.firstChild); } }
   });
 }
