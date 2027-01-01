@@ -3060,6 +3060,61 @@ html.rm .tx-hero.anim *{animation:none!important}
 }
 @media (prefers-reduced-motion:reduce){.tx-hero.anim *{animation:none!important}}
 
+/* ===== usher cat ===== */
+#kt{--kt-floor:0px;--kt-w:156px;position:fixed;left:10px;bottom:var(--kt-floor);z-index:58;display:flex;align-items:flex-end;gap:6px;pointer-events:none;max-width:calc(calc(100vw / var(--z)) - 20px)}
+#kt[hidden]{display:none}
+#kt.top{z-index:60}
+#kt .kt-win{width:var(--kt-w);flex:none;overflow:hidden;padding-top:6px}
+#kt .kt-cat{display:block;width:100%;border:0;background:none;padding:0;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;animation:ktUp .65s cubic-bezier(.22,1.5,.38,1) both;transform-origin:50% 100%}
+#kt .kt-cat svg{display:block;width:100%;height:auto;overflow:visible}
+#kt .kt-cat:focus-visible{outline:2px solid #FFD766;outline-offset:-4px;border-radius:24px}
+#kt.out .kt-cat{animation:ktDown .4s cubic-bezier(.5,-.3,.8,.6) both}
+#kt .kt-cat.boing svg{animation:ktBoing .5s ease}
+#kt .kt-say{position:relative;pointer-events:auto;margin-bottom:calc(var(--kt-w) * .52);max-width:270px;min-width:150px;background:#FFF7E8;color:#4B2E27;border:2.5px solid #4B2E27;border-radius:20px;padding:10px 14px 8px;box-shadow:0 14px 30px -14px rgba(0,0,0,.65);animation:ktSay .45s .28s cubic-bezier(.22,1.6,.38,1) both;transform-origin:0 100%}
+#kt .kt-say::before{content:"";position:absolute;left:-9px;bottom:14px;width:14px;height:14px;background:#FFF7E8;border-left:2.5px solid #4B2E27;border-bottom:2.5px solid #4B2E27;transform:rotate(45deg);border-bottom-left-radius:4px}
+#kt.out .kt-say{animation:ktGone .25s ease both}
+#kt .kt-say b{display:block;font:800 12px/1.2 var(--f-u);color:#D9474B;margin-bottom:3px}
+#kt .kt-say p{margin:0;font:600 14.5px/1.42 var(--f-u);overflow-wrap:anywhere}
+#kt .kt-acts{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:5px}
+#kt .kt-acts button{border:0;background:none;color:#8A6A5F;cursor:pointer;font:600 11.5px/1 var(--f-u);padding:5px 2px}
+#kt .kt-bye{font-size:19px!important;padding:2px 4px!important}
+#kt .kt-acts button:hover{color:#4B2E27}
+/* which face she is wearing */
+#kt .kt-e,#kt .kt-m,#kt .kt-x,#kt .kt-pop{display:none}
+#kt.e-open .e-open,#kt.e-happy .e-happy,#kt.e-sleep .e-sleep,#kt.e-love .e-love,#kt.e-star .e-star,#kt.e-wink .e-wink,#kt.e-scared .e-scared,#kt.e-teary .e-teary,#kt.m-cat .m-cat,#kt.m-open .m-open,#kt.m-o .m-o,#kt.x-love .x-love,#kt.x-star .x-star,#kt.x-zzz .x-zzz,#kt.x-sweat .x-sweat,#kt.popc .kt-pop{display:inline}
+#kt.popc .kt-torch,#kt.popc .kt-beam{display:none}
+#kt .kt-pawL,#kt .kt-pawR{transition:transform .45s cubic-bezier(.22,1.4,.38,1)}
+#kt.hide .kt-pawL{transform:translate(15px,-71px)}#kt.hide .kt-pawR{transform:translate(-11px,-59px)}
+#kt.hide .kt-torch,#kt.hide .kt-beam{display:none}
+/* little life signs, only while she is on screen */
+#kt .kt-head{animation:ktBreathe 3s ease-in-out infinite;transform-origin:90px 140px}
+#kt .kt-tail{animation:ktTail 2.2s ease-in-out infinite;transform-origin:130px 158px}
+#kt .kt-earR{animation:ktEar 4.6s ease-in-out infinite;transform-origin:126px 60px}
+#kt .e-open,#kt .e-star{animation:ktBlink 4.2s infinite;transform-origin:90px 90px}
+#kt .kt-beam{animation:ktBeam 2.6s ease-in-out infinite}
+#kt .kt-x{animation:ktFloat 2s ease-in-out infinite}
+#kt .kt-tear{animation:ktTear 1.8s ease-in infinite}
+#kt.clap .kt-pawL{animation:ktClapL .42s ease-in-out .3s 5}#kt.clap .kt-pawR{animation:ktClapR .42s ease-in-out .3s 5}
+#kt.scared .kt-head,#kt.e-scared .kt-head{animation:ktShiver .22s linear infinite}
+@keyframes ktUp{from{transform:translateY(104%)}}
+@keyframes ktDown{to{transform:translateY(104%)}}
+@keyframes ktSay{from{opacity:0;transform:scale(.5) translateY(10px)}}
+@keyframes ktGone{to{opacity:0;transform:scale(.8)}}
+@keyframes ktBoing{30%{transform:scale(1.07,.9)}60%{transform:scale(.96,1.06)}}
+@keyframes ktBreathe{50%{transform:translateY(2.5px) rotate(1.2deg)}}
+@keyframes ktTail{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
+@keyframes ktEar{0%,86%,100%{transform:none}90%{transform:rotate(9deg)}94%{transform:rotate(-2deg)}}
+@keyframes ktBlink{0%,93%,100%{transform:none}96%{transform:scaleY(.08)}}
+@keyframes ktBeam{50%{opacity:.5}}
+@keyframes ktFloat{50%{transform:translateY(-6px)}}
+@keyframes ktTear{from{transform:none;opacity:1}to{transform:translateY(16px);opacity:0}}
+@keyframes ktClapL{50%{transform:translate(28px,-14px)}}
+@keyframes ktClapR{50%{transform:translate(-28px,-14px)}}
+@keyframes ktShiver{25%{transform:translateX(-1.4px)}75%{transform:translateX(1.4px)}}
+#kt.still *{animation:none!important;transition:none!important}
+@media (max-width:760px){#kt{--kt-w:114px;left:4px}#kt .kt-say{max-width:230px}#kt .kt-say p{font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){#kt *{animation:none!important;transition:none!important}}
+@media print{#kt{display:none}}
 </style></head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -5219,6 +5274,9 @@ function openSettings() {
     row('Count-up numbers', 'Stat cards count up from zero when a page opens.', sw('stog', 'cntUp', s.cntUp, 'Count-up numbers')) +
     row('Motion effects', 'Cards that light up under the pointer, posters that tilt, big cards that rise as you scroll and small sparks on click.', sw('stog', 'fx', s.fx !== false, 'Motion effects')) +
     row('Back to top and scroll line', 'The round button and thin progress line while you scroll.', sw('stog', 'scrollAid', s.scrollAid, 'Back to top and scroll line')) +
+    row('Usher cat', 'A small cat who pops up now and then. She only reads the journal saved in this browser.', sw('stog', 'cat', s.cat !== false, 'Usher cat')) +
+    row('How often she visits', 'Rarely is once each time you open the app.', so('catFreq', s.catFreq || 'some', [['rare', 'Rarely'], ['some', 'Sometimes'], ['often', 'Often']])) +
+    row('Her name', 'What she calls herself.', '<input class="inp" data-ctl="catname" maxlength="14" autocomplete="off" aria-label="Cat name" placeholder="Mochi" value="' + E(s.catName || '') + '" style="width:130px"><button type="button" class="btn sm" data-act="cathi">Say hi</button>') +
     row('Time format', 'Used for Tonight start and end times.', so('clock', s.clock, [['auto', 'Device'], ['12', '12-hour'], ['24', '24-hour']]));
   const lib = row('Watch goals', 'Set a yearly or monthly target, in films or hours.', '<button type="button" class="btn sm" data-act="gdopen">Set goals</button>') +
     row('Shelf view', 'What the Shelf opens with.', so('view', u.view, [['spines', 'Spines'], ['posters', 'Posters'], ['carousel', 'Carousel'], ['list', 'List']])) +
@@ -5300,7 +5358,7 @@ ACT.testkey = async () => {
   catch (e) { S.set.key = old; m.textContent = errMsg(e); }
 };
 function exportData() {
-  const o = { app: 'dailies', v: 1, at: new Date().toISOString(), films: S.films, entries: S.entries, lists: S.lists, progs: S.progs, series: S.series, slog: S.slog, badges: S.badges || {}, badgeV: S.badgeV || 0, ui: S.ui, set: { bdPins: S.set.bdPins, theme: S.set.theme, region: S.set.region, tint: S.set.tint, rm: S.set.rm, dq: S.set.dq, clock: S.set.clock, keys: S.set.keys, autoLog: S.set.autoLog, bk: S.set.bk, svc: S.set.svc } };
+  const o = { app: 'dailies', v: 1, at: new Date().toISOString(), films: S.films, entries: S.entries, lists: S.lists, progs: S.progs, series: S.series, slog: S.slog, badges: S.badges || {}, badgeV: S.badgeV || 0, ui: S.ui, set: { bdPins: S.set.bdPins, theme: S.set.theme, region: S.set.region, tint: S.set.tint, rm: S.set.rm, dq: S.set.dq, clock: S.set.clock, keys: S.set.keys, cat: S.set.cat, catFreq: S.set.catFreq, catName: S.set.catName, autoLog: S.set.autoLog, bk: S.set.bk, svc: S.set.svc } };
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], { type: 'application/json' })); a.download = 'dailies-' + today() + '.json';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); S.set.lastBackup = Date.now(); S.set.nudgeAt = Date.now() + 21 * 864e5; save(); toast('Library exported');
 }
@@ -12960,6 +13018,1172 @@ addEventListener('resize', () => { if (route === 'downloads' && $('.pr-ring')) {
 /* Keep this last: the first draw of the page. Series, Badges and several add-ons are defined after boot(), so drawing any earlier left
    them blank or incomplete after a reload. */
 try { refresh(); lastW = $('#view').clientWidth; } catch (err) { console.error(err); document.body.insertAdjacentHTML('afterbegin', '<p style="padding:20px;font:14px sans-serif">Something went wrong starting Dailies. Open the browser console for details.</p>'); }
+
+/* ===== Mochi, the usher cat: everything she can say ===== */
+const CAT_L = (() => {
+const raw = {
+first: `Hi! I'm {me}, your usher. Tap me for pats, or switch me off in Settings.`,
+
+morning: `Good morning! I fluffed your seat.
+Morning! My whiskers say it's a good day.
+You're up! I was only pretending to nap.
+Good morning. I saved you the sunny spot.
+Rise and shine. I did the shine part already.
+Morning, sunshine. I brought you a blink.
+A morning film? How wonderfully rebellious.
+Stretch first. I'll wait. Biiig stretch.
+Did you drink water? I had three sips. Show-off, I know.
+Hello, early bird. I am an early cat. We are different.
+The projector is still yawning.
+I dreamed about a popcorn mountain. I climbed it.
+Morning! I polished my little hat for you.
+Breakfast first, opening credits second.
+Today smells like a four star day.
+I chased a sunbeam and lost. How are you?
+Your shelf slept well. I checked on every spine.
+Good morning! I only knocked over one thing.
+Hi hi hi. It's too early for my indoor voice.
+I hope today is gentle with you.`,
+
+afternoon: `Afternoon! Is it nap o'clock yet?
+Hello again. I was guarding the snacks.
+A matinee sounds nice, doesn't it?
+I sat in a warm spot and forgot my own name. It came back.
+Afternoon check: are your shoulders up by your ears?
+I counted the seats. There's one with your name.
+Hi! I'm on my lunch break. It's the whole day.
+Sip some water. Tiny sips count.
+The afternoon is long. We could fill two hours of it.
+I tried to fold myself into a popcorn tub. Almost.
+You're doing well. I've been watching. Politely.
+Psst. Blink. Your eyes work so hard.
+I made you a paper ticket. Then I sat on it.
+Halfway through the day. Gold star, sticky paw.
+If you need me, I'm being small over here.
+The curtains are very soft today. I tested them.
+Good afternoon. My tail says hello too.
+A little break won't hurt. Cats invented it.
+I was practising my serious usher face. Look. :3
+Warm tea and an old film. Just saying.`,
+
+evening: `Evening! The best seat is wherever you are.
+Lights low, paws tucked. Ready when you are.
+Good evening. Tonight's weather indoors: cosy.
+Is it showtime? It feels like showtime.
+I warmed your seat. With my whole self.
+Blanket check. Do you have one? Get one.
+Dinner and a film is a perfect plan.
+The credits of your day can start now.
+I put on my evening whiskers.
+Welcome back. I kept the torch charged.
+Shhh, the evening is doing its quiet thing.
+Pick something that makes your insides warm.
+Snacks assembled? I will inspect them. Closely.
+You made it through the day. I'm proud of you.
+Tuck in your toes. Films can tell.
+I'll walk you to your seat. Follow the wiggly light.
+Evening show! No talking, except me, a little.
+If the day was heavy, choose something soft.
+I brought two cushions. One is me.
+This is my favourite part of the day. You're in it.`,
+
+night: `It's very late. I'm yawning with my whole face.
+Still up? Me too. I'm made for this.
+One more film is a trick the night plays.
+Psst. Your pillow misses you.
+Night owl mode. I'm the night cat, at your service.
+The moon says hi. It told me to tell you.
+If you start a long one now, I'll be asleep by act two.
+Keep the volume low. The popcorn is sleeping.
+Your eyes are doing the slow blink. That's cat for love.
+Last show of the night. Make it a kind one.
+I tucked in your watchlist. It's dreaming.
+Rest is a very good film. No spoilers.
+I'll keep the torch on until you're done.
+Whisper mode: hi.
+Tomorrow-you would like some sleep, please.
+The night shift suits my hat.
+It's okay to stop in the middle. The film will wait.
+Soft paws, soft voice, soft bedtime.
+I'm not sleepy. I'm resting my eyes very hard.
+Sweet dreams whenever you get there.`,
+
+idle: `Hi. I just wanted to see your face.
+Boop.
+I'm small but I have big opinions about cushions.
+Your presence has been noted and celebrated.
+I practised waving. Did it work?
+I peeked! You're still here. Yay.
+Do not mind me. I live here now.
+My job is torch. My hobby is you.
+I found a popcorn kernel. We're friends now.
+Meow. That means: you're nice.
+If I had thumbs, I'd give you both.
+I'm on duty. Very serious. Extremely fluffy.
+You look like someone with excellent snacks.
+I tried to read the credits but they ran away.
+Your cursor is very fun to not chase.
+Pats are free for the first thousand.
+I ironed my ears today.
+Just a tiny hello. Bye. Hi again.
+I was a loaf for an hour. It was productive.
+I hope something small and lovely happens to you today.
+My whiskers twitched. That means a good film is near.
+I keep the aisle clear and the hearts full.
+Sometimes I sit in the dark and think about fish.
+You can ignore me. I'll be adorable anyway.
+I'm made of code and affection. Mostly affection.
+I sneezed and startled myself.
+This hat is not too small. My head is too big.
+I believe in you and also in naps.
+A film is a blanket for the brain.
+I would share my popcorn. Some of it. One piece.
+Your taste is yours. That's what makes it good.
+I've been practising my spooky face. See? Terrifying.
+If you smile, my torch gets brighter. Science.
+Currently accepting compliments and chin scratches.
+I can't reach the top shelf. I simply admire it.
+Just checking the exits. And your mood.
+I made a wish on a projector beam. It's a secret.
+I love the little hush before a film begins.
+You're my favourite audience.
+There's a lint ball I must defeat. Wish me luck.
+I tried to knit you a ticket stub. It became a knot.
+Did you know I can purr in surround sound?
+Somebody has to guard the beanbag. Nobly.
+I'm not lost. I'm exploring the corner.
+Thank you for keeping such a lovely little journal.
+I wiggle, therefore I am.
+Quick stretch with me? Arms up. Now paws.
+Unclench your jaw. Yes, you. So cute.
+Take a slow breath. In. Out. Lovely.
+You don't have to watch the important ones. Watch the fun ones too.
+It's fine to love a silly film with your whole heart.
+It's fine to not like the famous one.
+A rewatch is just visiting an old friend.
+Half a film is still a nice little evening.
+My favourite genre is "with a cat in it".
+Every film is better with one cushion more.
+I'm short, so every screen is a big screen.
+I rate this moment five paws.
+If lost, return me to the nearest warm laptop.
+I was going to say something clever. Then: butterfly.
+Beep boop. Just kidding. Mrrp.
+I'd fight a vacuum cleaner for you. From far away.
+I brought you this: a very small wave.
+Your journal is my favourite bedtime story.
+I keep my secrets in my cheek fluff.
+My tail has a mind of its own. It likes you too.
+I'm doing my best and it is very fluffy best.
+You're allowed to take up the whole sofa.
+Films end. Feelings can stay a while.
+I saved a tiny sparkle for you. Here.
+Have you told someone about a film you loved lately?
+I can hold the torch and your worries. One paw each.
+Gentle reminder: you're doing fine.
+I'm a professional. Watch me professionally flop.
+Somewhere a projector is humming. I hum back.
+The best spoiler: you're going to be okay with this snack.
+I practised saying your favourite word. It's "popcorn", right?
+Hello from the bottom of the screen. It's nice down here.
+I polished the stars before you rate anything.
+If a film makes you cry, I'll pretend I didn't see. Then hug.
+I like your scrolling. Very smooth. Ten out of ten.`,
+
+shelf: `So many spines. I want to nap between them.
+I dusted your shelf with my tail.
+Which one is the comfort film? I bet I know the type.
+A shelf is a scrapbook that stands up.
+I could reorganise these by how cuddly they look.
+Run your cursor along them. It's satisfying.
+Nobody touches the shelf without saying hi to it.
+This shelf has excellent posture.
+I hid behind one of these. Guess which. Wrong.
+Every spine here is a little evening you own.
+I'd put the feel-good ones at cat height.
+Look at all that. You've been busy being delighted.`,
+
+series: `One more episode, they said. It was a lie.
+I remember the plot so you don't have to. Just kidding. I don't.
+Skipping the intro is allowed. Humming it is better.
+Season finales make my fur stand up.
+I'm invested in these people now.
+If it ends on a cliffhanger, hold my paw.
+Autoplay is a sneaky little creature.
+A series is a film that refuses to go to bed.
+Which character would feed me? I like that one.
+Track them here, so nobody forgets where they were.`,
+
+tonight: `Ooh, picking time. My favourite part.
+Can't choose? Press "Another" until your tummy says yes.
+I sniffed this pick. Smells promising.
+Trust your first little "ooh".
+Tonight's menu: one film, snacks, zero pressure.
+If you're tired, shorter is sweeter.
+I vote for whatever lets me sit on you.
+Double bill? A brave and beautiful choice.
+Deciding can take longer than the film. I've seen it.
+Close your eyes and tap. Fate loves a little drama.`,
+
+explore: `Exploring! I packed a tiny map.
+So many doors. Let's peek behind one.
+Add it to the watchlist before it gets away.
+I found a film with a good poster. That's science.
+New things are scary and fun. Like bubbles.
+Somewhere in here is your next favourite.
+Careful, the watchlist grows when you're not looking.
+Follow the director. It's a lovely trail.`,
+
+diary: `Your diary smells like good evenings.
+Each little square is a night you kept.
+Write one line. Future-you will squeal.
+I won't peek. I peeked. It's sweet.
+Empty days are fine. Life happens between films.
+A date, a film, a feeling. That's a whole memory.
+Add a note about the snacks. History needs it.
+Look how much you've remembered.`,
+
+people: `So many faces! I'm shy now.
+Those are the people who keep you company.
+Somebody here has made you cry. In a nice way.
+Directors: tiny wizards with clipboards.
+Composers make you feel things and then run away.
+I'd like to be listed under "Cat".
+Everyone on this page worked really hard. Clap clap.
+You have favourites. It shows. It's cute.`,
+
+insights: `Numbers! I can count to several.
+Your taste has a shape. It's a soft one.
+Charts make me want to knock things off them.
+Look, data about your joy.
+You're more consistent than my nap schedule.
+No grades here. Only little discoveries.
+The graph goes up, my tail goes up.
+I did the maths. The maths says: nice.`,
+
+badges: `Shiny! Do not let me near the shiny.
+You earn pins just by enjoying yourself. What a deal.
+I have one badge. It says "Good Girl". I made it.
+Some of these are rare. So are you.
+Polish your pins. I'll supervise.
+The next one will sneak up on you.`,
+
+downloads: `Make something pretty and show it off.
+I'd like this one framed above my bed.
+Your year, but wearing nice clothes.
+Send one to a friend. Friends like pictures.
+Pick the format. I'll hold the torch for lighting.
+Art! I am the subject now. Kidding.`,
+
+logged: `Logged! I stamped it with my paw.
+Yay, another one in the diary.
+Clap clap clap. That's all my clapping.
+Saved it. It's safe with me.
+Done! How did it leave your heart?
+A new little memory. Tucked in.
+Ticket torn. Welcome to the diary.
+Ooh, fresh entry. Still warm.
+I wrote it down in my best pawwriting.
+One more evening, officially kept.
+Good watching. Excellent sitting.
+The diary just purred.
+Noted, filed, adored.
+Another! Your shelf is doing a happy wiggle.
+Did you stay for the credits? I did. I was asleep.
+Was it snack-worthy?
+I hope the ending was kind to you.
+There it goes, into forever. Or at least into here.
+Tell me one thing you liked. Quietly. I'm listening.
+High paw!`,
+
+r5: `FIVE STARS! I fell off the chair.
+A perfect score. My whiskers are vibrating.
+Five! Frame it. Hug it.
+That's the good stuff. The really good stuff.
+You loved it loved it. I can tell.
+Five stars. I'm throwing popcorn. Gently.
+This one lives in your heart now, rent free, with me.
+Top shelf material. Literally, please.
+I've never seen you this sparkly.
+A five! Quick, tell someone.
+Masterpiece, says you. Agreed, says cat.
+All five. No notes. Many purrs.`,
+
+r4: `Four stars! A very happy evening.
+Ooh, you really liked that.
+Four is "I'd happily go again".
+Nice pick. Your taste buds are smiling.
+A solid, cuddly four.
+Lovely. That one earned a head bonk.
+Four stars. My tail approves.
+So good. Nearly a full purr.
+A warm little four.`,
+
+r3: `Three stars. A perfectly nice nap companion.
+Some films are just pleasant, and that's okay.
+Three: not a hug, but a friendly nod.
+Middle of the shelf, still invited.
+Fine is a feeling too.
+Three stars. The snacks probably carried it a bit.
+Not every night needs fireworks.
+A gentle "sure". Noted.`,
+
+rlow: `Oh no. Come here, have a pat.
+That one didn't work. The next one will try harder.
+I'll hiss at it for you. Hss.
+You gave it a fair go. Very brave.
+Not for you, and that's completely fine.
+We shall never speak of it. Unless you want to grumble.
+I knocked its poster off the table. Justice.
+Bad film, good company. Still a win?
+Here, a palate cleanser: one cat face.
+Two hours you'll spend better next time.`,
+
+rewatch: `A rewatch! Back for another cuddle.
+Old friend, new evening.
+You know all the good bits and you still came.
+Comfort film detected. Deploying blanket.
+Going back is a kind of love.
+Did you notice something new this time?
+Again! Again! My favourite word.
+Some stories fit like a worn-in sweater.
+It missed you too.
+Second helpings. Very wise.`,
+
+fav: `A new favourite! I gave it a little crown.
+Into the heart pile it goes.
+Glowing! Look at it glow.
+Favourite! I'll guard this one extra.
+Aww. You two are cute together.
+This one gets the velvet cushion.
+A heart for this one. And one for you.
+Chosen. Adored. Slightly sparkly.`,
+
+wish: `Onto the watchlist! I'll keep its seat warm.
+Saved for later. Later is going to be lovely.
+Ooh, something to look forward to.
+I wrote it on a sticky note and stuck it to my ear.
+The queue grows. The joy grows.
+One day soon, little film. One day.
+Good find. I sniffed it. Approved.
+Your future evenings say thank you.`,
+
+added: `A new arrival! Everyone make room.
+Fresh on the shelf. Smells like a new box.
+Welcome, little film.
+The shelf got a sibling.
+I fluffed a spot for the newcomer.
+Added! I love a growing family.`,
+
+bulk: `Whoa, that's a whole stack! My paws are busy.
+So many at once. I need a sit down.
+Catalogue day! I'm wearing my librarian face.
+Big tidy-up. I'm very impressed and slightly dizzy.
+All tucked in. Phew.`,
+
+episode: `Episode ticked. Tiny victory!
+One more down. What a cliffhanger, probably.
+Progress! The characters thank you.
+Noted. No spoilers from me, ever.
+Tick! Such a satisfying little sound I made.
+Onward to the next one. Or to bed. Your call.`,
+
+Horror: `Is it over? Tell me when it's over.
+I'm not scared. I'm hiding professionally.
+Keep the lights on. For me. Not for you.
+Don't open that door. Why do they always open it?
+I'll watch this one through my paws.
+Something creaked. It was me. I'm still scared.
+You're very brave. Hold me.
+My fur is standing all the way up.`,
+
+Comedy: `Giggle warning. I snort when I laugh.
+A funny one! Laughing is cardio.
+I laughed so hard my hat fell off.
+Good choice. Your face needed that.
+Comedy night: do not drink during the good bit.
+Hee. Hee hee. Sorry. Still going.
+A silly film is very serious medicine.
+I love the sound of your laugh, probably.`,
+
+Romance: `Ooh, a love one. I'm covering one eye only.
+My heart went squish.
+Will they? Won't they? I'm chewing my tail.
+Kissing in the rain. Think of the wet fur.
+So soft. So squishy. So much sighing.
+I brought tissues and a heart-shaped kernel.
+Love is when you share the last snack.
+Aww. Aww. Aww. That's the review.`,
+
+Drama: `Feelings ahead. Tissues deployed.
+Big emotions, small cat. Scoot closer.
+If your eyes leak, that's the film working.
+A quiet one can hit the loudest.
+I'm not crying. My whiskers are just damp.
+Some stories stay for days. Be gentle with yourself.
+That's the kind you think about while brushing teeth.
+Deep stuff. I'll purr to keep us steady.`,
+
+Animation: `Cartoons! Finally, my people.
+Is there a cat in it? Asking for me.
+Animation is just drawings being very brave.
+Every frame was made by somebody's patient paws.
+Bright colours! My pupils are huge.
+Grown-ups can love cartoons. It's the law. My law.
+So squishy and round. Like me.
+I want to jump into that background.`,
+
+Thriller: `My claws are out. Only a little.
+Who did it? I didn't. Look elsewhere.
+I can't blink. Help me blink.
+Trust nobody. Except your usher.
+The music is doing the scary thing again.
+I chewed the whole cushion corner.
+Plot twist incoming? My ears say maybe.
+Edge of the seat. I'm small, so it's a cliff.`,
+
+Action: `Pew pew! Sorry. Got excited.
+Explosions! My tail has gone enormous.
+I'm doing kicks. Tiny ones.
+Nobody walks away from a blast that slowly. So cool.
+That car chase made me dizzy in a good way.
+Adrenaline snack time.
+I'd do my own stunts. From this cushion.
+Hiyah! That's me helping.`,
+
+'Science Fiction': `Space! Do they have fish up there?
+Beep. I am now a space cat.
+My brain did a loop.
+If there's a robot, I want to sit on it.
+Time travel: I'd go back to before dinner, and eat again.
+Aliens would love me. Obviously.
+So many blinking buttons. Must press.
+That idea is going to follow you to bed.`,
+
+Fantasy: `Magic! I've been doing it all along. I call it napping.
+Dragons are just spicy cats.
+I'd be the wise talking animal. Correct casting.
+A wand! Wave it near the snacks.
+There's a map at the start. This is serious.
+My hat is now a wizard hat. Spiritually.
+I believe in every bit of it.`,
+
+Crime: `Detective cat on the case. Where's my tiny magnifier?
+I've already suspected everyone.
+The clue was the snacks. It's always the snacks.
+Nobody move. I'm sniffing.
+Never trust the one who seems too nice. Except me.
+Case file: very gripping.
+I'd make a great getaway driver. No thumbs, though.`,
+
+Documentary: `Learning! My head is getting bigger. It was already big.
+True stories hit different.
+I now know a fact. Only one. It's precious.
+Is it about cats? It should be about cats.
+Curious minds get extra pats.
+I'm taking notes with my tail.`,
+
+Family: `A cosy one for everybody.
+Pile on the sofa. All of us.
+Soft and sweet. Like a warm bun.
+This is blanket fort material.
+Good for all ages, including nine lives.
+My heart is a marshmallow now.`,
+
+Mystery: `I solved it. It was the butler. There is no butler.
+Shh. I'm thinking with my ears.
+Every little thing is a clue. Even that lamp.
+Write your theory down before the end.
+I love a question that purrs.
+Suspicious. Very suspicious. I like it.`,
+
+War: `A heavy one. I'll sit close.
+Take a breather after if you need it.
+Some stories are hard and worth it.
+I'm holding your hand with my whole paw.
+Quiet purring, for company.`,
+
+Western: `Howdy, partner. My hat qualifies.
+This town is big enough for two cats.
+Tumbleweed! Must chase.
+Squinty eyes on. Can you tell?
+Yee... mrow.`,
+
+Music: `My tail is keeping time.
+Toe beans tapping.
+I will sing along, badly and with confidence.
+That song is going to live in your head.
+Dance break! Just a little wiggle.
+Turn it up. Gently. I have ears.`,
+
+History: `Old times! No screens, many hats.
+I was there. In a past life. Probably.
+History, but with better lighting.
+Look at all those costumes.
+I'd have been a very important palace cat.`,
+
+Adventure: `Adventure! I packed one kernel for the road.
+Maps, ropes, snacks. We're ready.
+I'd follow you anywhere warm.
+What a journey. My paws are tired from watching.
+Onward! After this stretch.`,
+
+pet: `Purrrrr.
+Oh! Right behind the ears. Perfect.
+Hehe. That tickles.
+More. I mean, if you like.
+My whole body is a motor now.
+You found the good spot.
+I melt. I am melted.
+Chin scratches accepted.
+Mrrp!
+I love you a normal amount. A lot is normal.
+Boop received. Returning boop.
+My toe beans are curling.
+Eee! Hi!
+Careful, I'll follow you around forever.
+You have very kind clicking.
+That was a ten out of ten pat.
+Aww, you like me.
+I'm going to think about that pat all day.
+Happy wiggle activated.
+Don't stop believing in pats.
+Soft paws, soft heart.
+I'm blushing under all this fluff.
+One for the hat, too?
+You may pet. It's in my contract.
+Slow blink. That means I love you.
+Squeak.
+I was hoping you'd do that.
+Warm. So warm.
+My day is made.
+Again, again!`,
+
+pet5: `Five pats! You're my person now. No returns.
+Okay, I'm officially spoiled.`,
+pet10: `Ten pats. I've written your name inside my hat.
+Ten! You may now call me by my secret name: Also {me}.`,
+pet25: `Twenty five pats. We are basically married to the sofa together.
+So many pats. I have become a puddle with ears.`,
+
+empty: `Your shelf is empty and full of possibility.
+Add your first film and I'll throw a tiny party.
+What's a film you love? Start there.
+I polished the shelf. It's waiting.
+One film. Just one. I'll do a spin.
+Find anything is your friend. I'm your other friend.
+A blank journal is a very polite invitation.
+Tell me what you watched last. I'm nosy.
+I'll learn your taste as you go. Promise to be gentle.
+Nothing to dust yet. I'm dusting anyway.`,
+
+backHome: `You're back! I missed your whole face.
+There you are. I kept everything where you left it.
+Welcome home. I only napped most of the time.
+Oh good, it's you. I was practising on the cursor.`,
+
+newyear: `Happy new year! I wish you so many good films.
+New year, same cat, fresh whiskers.
+A whole new diary to fill. Paws ready.
+May this year be kind to you.
+First film of the year matters a bit. No pressure. Some pressure.
+Confetti in my fur. It's staying there.`,
+valentine: `Be my seatmate? I made a paper heart.
+Love is in the air. Also popcorn.
+You deserve something sweet today.`,
+halloween: `Boo! Did I get you?
+I'm a very frightening cat today. Observe the fright.
+Spooky season. Pumpkins are just round orange friends.`,
+friday: `It's Friday! Double snacks.
+Friday night has a special smell.
+No alarm tomorrow? Maybe? Long film time.`,
+weekend: `Weekend! The sofa is calling both of us.
+Slow day, soft socks, long film.
+Weekends are for second features.`,
+monday: `Monday is a lot. Be soft with yourself.
+A small film can fix a small Monday.
+I'd hiss at Monday for you.`,
+
+/* ---- lines that know your journal. {…} is filled from your own films ---- */
+s_total: `{n} films on your shelf. I counted twice and got distracted once.
+Your shelf holds {n} films. That's a lot of evenings.
+{n} films! I'd need all nine lives.`,
+s_seen: `You've seen {n} films. Your eyes deserve a medal.
+{n} films watched. Professional sitter.`,
+s_hours: `About {n} hours of films seen. I napped through none. Okay, some.
+That's roughly {n} hours of stories inside your head.`,
+s_month: `{n} watches this month. Busy little bean.
+This month so far: {n}. I approve.`,
+s_year: `{n} watches this year. Keep being delighted.
+{n} in the diary this year. Look at you go.`,
+s_director: `You've seen {n} films by {who}. Is it love?
+{who} keeps showing up. {n} times. I noticed.
+{n} films from {who}. You two should get tea.`,
+s_actor: `{who} again? {n} films now. I see you.
+You've spent {n} films with {who}. Basically roommates.
+{n} films with {who}. My ears are taking notes.`,
+s_genre: `{g} is your most watched. {n} of them!
+You and {g}: {n} films and counting.`,
+s_decade: `You keep visiting the {d}s. Nice hats back then.
+The {d}s are your favourite place to be. {n} films.`,
+s_fav: `Still thinking about {f}? It's one of your hearts.
+{f} is on your favourites. Give it a little wave.
+I polished {f} for you. It's a favourite, after all.
+If today needs fixing, {f} is right there.`,
+s_five: `You gave {f} a full five. I remember that sparkle.
+{f}: five stars. Excellent taste, if I may purr.`,
+s_old_love: `It's been a while since {f}. It would like a visit.
+You loved {f}, and it's been over a year. Rewatch?
+{f} misses you. It told me. Very quietly.`,
+s_wish: `{f} is still waiting on your watchlist. So patient.
+Psst. {f}. Whenever you're ready.
+I sat beside {f} in the watchlist. It seems nice.
+What about {f}? You saved it for a reason.`,
+s_wishn: `{n} films on your watchlist. We'd better get comfy.
+A queue of {n}. No rush. Some rush.`,
+s_anniv: `A year ago today you watched {f}. Happy little anniversary.
+On this day last year: {f}. Aww.`,
+s_recent: `How's {f} sitting with you?
+{f} was a recent one. Any leftover feelings?
+I'm still a bit inside {f}. You?`,
+s_away: `It's been {n} days since a watch. No rush. Your seat is warm.
+I've missed movie night. Whenever you like.`,
+s_streak: `{n} days in a row! I'm doing the happy paws.
+A {n} day streak. Don't lose sleep over it. Just enjoy.`,
+s_long: `{f} is the longest one you've seen: {t}. Your legs, brave.
+{t} of {f}. Did you stretch?`,
+s_oldest: `{f} from {y} is the oldest one you've seen. Vintage!
+You've gone back to {y} for {f}. Time traveller.`,
+s_avg: `Your average rating is {n}. A kind but honest judge.`,
+s_again: `{f}: {n} watches. That's a relationship.
+You've watched {f} {n} times. It's officially home.`,
+s_series: `{f} is waiting at {ep}. I didn't peek ahead.
+Next up in {f}: {ep}. Ready when you are.`,
+s_reviews: `You've written {n} reviews. I've read them all twice. Lovely.`
+};
+const o = {};
+for (const k in raw) o[k] = raw[k].split('\n').map(x => x.trim()).filter(Boolean);
+return o;
+})();
+/* a second basket of lines */
+(() => {
+const more = {
+morning: `Morning! I stretched so far I became a noodle.
+I saved you the first blink of the day.
+Socks on? Toes are important.
+Good morning! I've already had a very big thought. It was "hat".
+The sun poked me. I poked it back.
+Start slow. Slow is allowed here.
+I wagged good morning at the window.
+Did you sleep nicely? I hope your pillow behaved.
+New day. Same cat. Still delighted.
+Breakfast smells brave. Make some.`,
+afternoon: `Snack time is a state of mind.
+I've been sitting like a loaf for science.
+A little walk, a little water, a little me.
+Your afternoon called. It wants a cushion.
+I found a sunbeam big enough for two.
+If you're busy, I'll wave very quietly.
+Chin up. Also, chin scratches, please.
+The day is still good. I checked under the sofa.`,
+evening: `I switched on the little lamp of my heart.
+Pyjamas count as formal wear at this cinema.
+Dinner check: was there something green? Proud either way.
+The sky went all pink. I took it personally, in a nice way.
+Let's put the day in its bed.
+Slippers on. Worries off. Well, quieter.
+Evening purr, delivered on time.
+Two cups of something warm. One is imaginary. Mine.`,
+night: `The stars are the oldest projector.
+I fluffed your dreams in advance.
+Brush teeth, then one yawn, then off you go.
+Still here? I'll stay too.
+Night night is just "see you soon" in pyjamas.
+The screen is bright. Be kind to your eyes.
+I'm curled around the off button. Just a suggestion.
+Quiet night. Nice night. You did enough today.`,
+idle: `I made eye contact with a dust speck. I won.
+Today's special: one cat, lightly toasted.
+I've decided your laptop is a warm rock.
+My left ear is the funny one.
+I tried to meow in cursive.
+You're the main character. I'm the fluffy side one.
+I have a very small hat and very large dreams.
+Hello! I have no news. Only love.
+A gentle reminder that you're nice to look at a journal with.
+I measured you. You're exactly enough.
+If I hide my eyes, you can't see me. That's the rule.
+I alphabetised my whiskers.
+One of my paws is slightly shy.
+I brought you the concept of a biscuit.
+Everything is better after a nap. I've tested this hourly.
+I'm wearing my best bow. For no reason. For you.
+Shhh. I'm pretending to be a teapot.
+I give this screen a solid lick. Not really. Mostly not.
+A cat's job is to be round and present.
+I'll be in the corner, believing in you.
+Did you know you smile with your eyes? I assume.
+I've got a pocket full of good wishes. Take two.
+Small steps count. Cats take very small ones.
+You can start again at any time of day.
+I'm not clingy. I'm attentively nearby.
+I like how you collect little evenings.
+Wiggle your fingers. Lovely. Now pet me with them.
+My favourite sound is a page turning. Second: crisps.
+If you're waiting for a sign, here's a small fluffy one.
+I tried to be mysterious. I sneezed.
+Somewhere, someone is glad you exist. Also here.
+I keep a list of nice things. You're on it twice.
+Be as gentle with yourself as you'd be with a kitten.
+My tail drew a heart. It looked like a potato. Same thing.
+I've never seen a bad day survive a blanket.
+Hold on, I'm having a cute moment. Okay. Done.
+I'd like to thank the cushion, without whom I could not sit.
+Can you hear that? That's me being very quiet.
+Pop quiz: who's adorable? Trick question. It's both of us.
+I'm on a strict diet of compliments.
+I pawed at a pixel. It was soft.
+Tiny announcement: you matter.
+I came all the way from the bottom of the page to say hi.
+Your chair and I had a talk. It says sit up a bit.
+Roll your shoulders. Beautiful form.
+I've got nothing to do and I'm doing it with you.
+A good film and a good cry are old friends.
+Somebody made each film with care. Nice to notice.
+Opening titles are my favourite little door.
+I like films where nothing happens very beautifully.
+I also like films where everything happens at once.
+Subtitles on? I like to read along with my nose.
+The popcorn at the bottom is the most loyal popcorn.
+I always clap at the end. It startles me every time.`,
+shelf: `I'd sleep on the top board if it were real.
+Look how the colours sit together. Cosy.
+Pull one out. Remember that night?
+I've named three of the spines. They don't mind.
+Favourites glow. So do I when you visit.
+A full shelf makes a room feel friendly.`,
+tonight: `If the first pick feels wrong, that's useful too.
+Check the finish time. Beauty sleep is real.
+A rewatch is a very safe bet.
+I've reserved the aisle seat for my tail.
+Whatever you pick, the snacks will be great.`,
+diary: `Tiny notes become treasures later.
+Flip back a month. Surprise!
+This is the nicest kind of homework.
+Your past self left you presents here.`,
+logged: `The stamp went "bonk". Very official.
+Your diary got one evening richer.
+Done and dusted. I did the dusting.
+I hope you got the comfy seat.
+A fresh memory! Handle gently.
+Hooray for finishing things.
+Saved with a little kiss on the corner.
+Did anyone else watch with you? I was there. Obviously.
+Worth it? Your face will know.
+Another square lights up.`,
+rlow: `Some films are just practice for liking others.
+I'll blow a raspberry at it. Pffft.
+Let's never invite that one again. Unless you miss it.
+Sorry about your evening. Here's my softest paw.`,
+r5: `I need a moment. And a tissue. And a five.
+You don't give those to just anyone, do you?`,
+pet: `Yes, hello, that's the spot.
+I'm vibrating like an old fridge. A cute one.
+My hat is falling off from joy.
+You're getting very good at this.
+I shall now headbutt the screen.
+Ooh, a surprise pat.
+Tail says thank you.
+Heart goes boom boom.
+Nose boop achieved.
+I'm keeping this one in my cheek.
+Pat me and make a wish.
+Hee hee, whiskers!`,
+empty: `Every great shelf started with one.
+I'll keep your spot until you're ready.`,
+s_total: `{n} films live here. I've fluffed every one.
+I tried to nap on all {n}. I'm still going.
+{n} films. That's a proper little library.
+Somewhere in those {n} is tonight's mood.`,
+s_seen: `{n} films seen. That's a lot of end credits.
+You've sat through {n}. Championship sitting.
+{n} stories finished. My hat is off. Briefly.`,
+s_hours: `{n} hours of films. That's a very long purr.
+Around {n} hours well snuggled.
+If I napped {n} hours, I'd call that a good week.`,
+s_month: `{n} this month already. Snack budget, beware.
+Month check: {n} in the diary. Lovely.
+{n} little movie nights this month.`,
+s_year: `This year's tally: {n}. I'm keeping count on my beans.
+{n} so far this year. What a cosy habit.
+Year in progress: {n} watches, many purrs.`,
+s_director: `{n} films by {who}. I think they'd be pleased.
+Your shelf and {who} go way back. {n} films.
+Note to self: you like how {who} tells things. {n} times over.`,
+s_actor: `I keep spotting {who}. {n} films, by my count.
+{who} has {n} films on your seen list. Hello again, friend.
+{n} times with {who}. That's a familiar face.`,
+s_genre: `{n} {g} films. That's a favourite flavour.
+When in doubt you reach for {g}. {n} times so far.
+{g}: {n}. My whiskers are not surprised.`,
+s_decade: `{n} films from the {d}s. You like that weather.
+The {d}s and you: {n} dates and going strong.
+If I had a time machine, I'd drop you in the {d}s.`,
+s_fav: `{f}. Just saying the name because you love it.
+A little heart for {f} today.
+Is it a {f} kind of night? Could be.
+I'd nap through {f} very respectfully. It's your favourite.`,
+s_five: `{f} got all your stars. Lucky film.
+Five stars for {f}. I still hear them jingling.
+What was the best bit of {f}? I bet you remember.`,
+s_old_love: `Remember {f}? You two used to be close.
+{f} is ready for a second hug whenever you are.
+Over a year since {f}. I dusted it, just in case.`,
+s_wish: `{f} keeps glancing at you from the watchlist.
+I vote {f}, one of these evenings.
+Someday has a name, and it's {f}.`,
+s_wishn: `{n} films waiting politely in line.
+Your watchlist has {n}. I've met them all. Nice bunch.`,
+s_anniv: `One year since {f}. Happy filmiversary!
+{f}, exactly a year back. Time is a zoomy thing.`,
+s_recent: `{f} was not long ago. Did it stay with you?
+If {f} left a thought behind, write it down.
+I liked sitting with you for {f}. I assume I did.`,
+s_away: `{n} days since a film. Your cushion says hi.
+No films for {n} days, and that's perfectly fine.`,
+s_streak: `{n} in a row! Look at your little rhythm.
+Day after day, {n} of them. Cosy champion.`,
+s_long: `{f}, {t}. I napped twice just thinking about it.
+Your longest sit: {f}. A hero's bladder.`,
+s_oldest: `{f} is from {y}. Older than any cat I know.
+A film from {y} on your seen list. {f}. Classy.`,
+s_avg: `You average {n} stars. Fair, with soft paws.
+{n} on average. You like things, sensibly.`,
+s_again: `{f} again and again: {n} so far.
+{n} visits to {f}. It knows your footsteps.`,
+s_series: `{ep} of {f} is sitting there, looking at you.
+Whenever you like: {f}, {ep}. I'll bring the blanket.
+Your place in {f} is saved. {ep} is next.`,
+s_reviews: `{n} reviews in your own words. That's precious.
+Your {n} reviews are my favourite reading.`
+};
+for (const k in more) CAT_L[k].push(...more[k].split('\n').map(x => x.trim()).filter(Boolean));
+})();
+
+/* ===== Mochi, the usher cat: drawing, moods and manners ===== */
+(function () {
+  const KEY = 'dailies.cat';
+  const mem_ = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
+  if (!Array.isArray(mem_.said)) mem_.said = [];
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(mem_)); } catch (e) { /* storage full: she just forgets */ } };
+  const on = () => S.set.cat !== false;
+  const me = () => (S.set.catName || '').trim() || 'Mochi';
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || S.set.rm === 'on' || S.set.anim === 'off';
+  const rnd = n => Math.floor(Math.random() * n), one = a => a[rnd(a.length)];
+  const napping = () => mem_.nap === today();
+
+  /* ---------- the drawing ---------- */
+  const INK = '#4B2E27', FUR = '#FFF0D9', GIN = '#F6AE62', PINK = '#FF9DAE';
+  const eye = (cx) => '<g><ellipse cx="' + cx + '" cy="90" rx="11.5" ry="13.5" fill="#2F1C19"/><circle cx="' + (cx - 4) + '" cy="84.5" r="4.6" fill="#fff"/><circle cx="' + (cx + 4.5) + '" cy="96" r="2.3" fill="#fff"/><circle cx="' + (cx + 5) + '" cy="86" r="1.2" fill="#fff" opacity=".8"/></g>';
+  const heart = (x, y, s, c) => '<path transform="translate(' + x + ' ' + y + ') scale(' + s + ')" d="M0 7C-9 1-11-5-6-8c3-2 5 0 6 2 1-2 3-4 6-2 5 3 3 9-6 15Z" fill="' + c + '"/>';
+  const star = (x, y, s) => '<path transform="translate(' + x + ' ' + y + ') scale(' + s + ')" d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z" fill="#FFD766"/>';
+  const paw = (x, y, cls) => '<g class="' + cls + '"><ellipse cx="' + x + '" cy="' + y + '" rx="17" ry="13.5" fill="' + FUR + '" stroke="' + INK + '" stroke-width="3.2"/><path d="M' + (x - 5) + ' ' + (y + 3) + 'q1 6 0 9M' + (x + 5) + ' ' + (y + 3) + 'q1 6 0 9" fill="none" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round"/></g>';
+  const SVG = '<svg viewBox="-4 0 196 178" aria-hidden="true">' +
+    /* tail */
+    '<g class="kt-tail"><path d="M128 158c30 4 42-14 36-34-3-10 6-17 11-11" fill="none" stroke="' + INK + '" stroke-width="19" stroke-linecap="round"/><path d="M128 158c30 4 42-14 36-34-3-10 6-17 11-11" fill="none" stroke="' + GIN + '" stroke-width="13" stroke-linecap="round"/></g>' +
+    /* body in a little usher jacket */
+    '<path d="M48 184c-2-34 12-52 42-52s44 18 42 52Z" fill="#D9474B" stroke="' + INK + '" stroke-width="3.2"/>' +
+    '<path d="M77 134q13 22 26 0" fill="' + FUR + '" stroke="' + INK + '" stroke-width="2.6"/>' +
+    '<circle cx="90" cy="157" r="3.6" fill="#FFD766" stroke="' + INK + '" stroke-width="1.8"/><circle cx="90" cy="170" r="3.6" fill="#FFD766" stroke="' + INK + '" stroke-width="1.8"/>' +
+    '<g class="kt-head">' +
+    /* ears */
+    '<g class="kt-earL"><path d="M34 70C27 47 28 26 37 24c9-1 25 13 36 27Z" fill="' + FUR + '" stroke="' + INK + '" stroke-width="3.2" stroke-linejoin="round"/><path d="M39 56c-3-12-3-21 1-22s12 7 18 15Z" fill="' + PINK + '"/></g>' +
+    '<g class="kt-earR"><path d="M146 70c7-23 6-44-3-46-9-1-25 13-36 27Z" fill="' + GIN + '" stroke="' + INK + '" stroke-width="3.2" stroke-linejoin="round"/><path d="M141 56c3-12 3-21-1-22s-12 7-18 15Z" fill="' + PINK + '"/></g>' +
+    /* head with cheek tufts */
+    '<path d="M90 42c40 0 64 22 65 51 1 8 3 12 9 16-5 2-9 2-12 1 1 5 4 8 8 10-6 3-13 3-17 1-11 13-30 19-53 19s-42-6-53-19c-4 2-11 2-17-1 4-2 7-5 8-10-3 1-7 1-12-1 6-4 8-8 9-16 1-29 25-51 65-51Z" fill="' + FUR + '" stroke="' + INK + '" stroke-width="3.4" stroke-linejoin="round"/>' +
+    '<path d="M108 45c24 6 41 22 45 42-14 2-27-4-31-14-3-8-9-18-14-28Z" fill="' + GIN + '"/>' +
+    '<path d="M83 47q2 9 1 15M93 45q1 11 0 19M103 47q-1 9-2 14" fill="none" stroke="' + GIN + '" stroke-width="4" stroke-linecap="round"/>' +
+    /* blush */
+    '<g class="kt-blush"><ellipse cx="44" cy="108" rx="12" ry="7" fill="' + PINK + '" opacity=".62"/><ellipse cx="136" cy="108" rx="12" ry="7" fill="' + PINK + '" opacity=".62"/><path d="M39 105l-3 6M46 105l-3 6M53 105l-3 6M132 105l-3 6M139 105l-3 6M146 105l-3 6" stroke="#F0718A" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></g>' +
+    /* whiskers */
+    '<path d="M36 99L12 95M36 108l-23 3M144 99l24-4M144 108l23 3" stroke="' + INK + '" stroke-width="2" stroke-linecap="round" opacity=".55"/>' +
+    /* eyes, one set per mood */
+    '<g class="kt-e e-open">' + eye(64) + eye(116) + '</g>' +
+    '<g class="kt-e e-happy" fill="none" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"><path d="M53 94q11-15 22 0M105 94q11-15 22 0"/></g>' +
+    '<g class="kt-e e-sleep" fill="none" stroke="' + INK + '" stroke-width="4.4" stroke-linecap="round"><path d="M53 90q11 10 22 0M105 90q11 10 22 0"/></g>' +
+    '<g class="kt-e e-love">' + heart(64, 90, 1.55, '#F0546F') + heart(116, 90, 1.55, '#F0546F') + '<circle cx="59" cy="85" r="2.6" fill="#fff"/><circle cx="111" cy="85" r="2.6" fill="#fff"/></g>' +
+    '<g class="kt-e e-star">' + eye(64) + eye(116) + star(64, 90, 1.05) + star(116, 90, 1.05) + '</g>' +
+    '<g class="kt-e e-wink">' + eye(64) + '<path d="M105 92q11-13 22 0" fill="none" stroke="' + INK + '" stroke-width="5" stroke-linecap="round"/></g>' +
+    '<g class="kt-e e-scared"><circle cx="64" cy="90" r="13" fill="#fff" stroke="' + INK + '" stroke-width="3"/><circle cx="116" cy="90" r="13" fill="#fff" stroke="' + INK + '" stroke-width="3"/><circle cx="64" cy="91" r="4" fill="#2F1C19"/><circle cx="116" cy="91" r="4" fill="#2F1C19"/></g>' +
+    '<g class="kt-e e-teary">' + eye(64) + eye(116) + '<path d="M53 101q11 7 22 0M105 101q11 7 22 0" fill="none" stroke="#9FD8FF" stroke-width="5" stroke-linecap="round"/><path class="kt-tear" d="M50 104c-5 8-6 12-1 14s8-4 1-14Z" fill="#9FD8FF"/></g>' +
+    /* nose and mouths */
+    '<path d="M85.5 104q4.500-2.500 9 0-1.5 4-4.5 5-3-1-4.500-5Z" fill="#F07F90" stroke="' + INK + '" stroke-width="1.6" stroke-linejoin="round"/>' +
+    '<g class="kt-m m-cat" fill="none" stroke="' + INK + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M90 109q-1 8-8 7-4-1-5-4M90 109q1 8 8 7 4-1 5-4"/></g>' +
+    '<g class="kt-m m-open"><path d="M79 112q11 2 22 0-1 15-11 15t-11-15Z" fill="#8E3B46" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/><path d="M83 122q7-6 14 0-3 5-7 5t-7-5Z" fill="' + PINK + '"/></g>' +
+    '<g class="kt-m m-o"><ellipse cx="90" cy="118" rx="6" ry="7.5" fill="#8E3B46" stroke="' + INK + '" stroke-width="2.6"/></g>' +
+    /* usher cap, slightly crooked */
+    '<g class="kt-hat" transform="rotate(-11 74 42)"><path d="M54 27q20-8 40 0l-2 20q-18 7-36 0Z" fill="#D9474B" stroke="' + INK + '" stroke-width="3.2" stroke-linejoin="round"/><path d="M55.5 39q18 7 37 0l-.6 7q-18 7-36 0Z" fill="#FFD766" stroke="' + INK + '" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="74" cy="27" rx="20" ry="6.5" fill="#E96266" stroke="' + INK + '" stroke-width="2.8"/><circle cx="74" cy="25.500" r="3.4" fill="#FFD766" stroke="' + INK + '" stroke-width="1.8"/></g>' +
+    '</g>' +
+    /* bow tie */
+    '<path d="M90 139c-7-6-16-9-17-3s1 11 4 11 9-4 13-8Zm0 0c7-6 16-9 17-3s-1 11-4 11-9-4-13-8Z" fill="#FFD766" stroke="' + INK + '" stroke-width="2.6" stroke-linejoin="round"/><circle cx="90" cy="139" r="4.2" fill="#F5B93B" stroke="' + INK + '" stroke-width="2.2"/>' +
+    /* torch and beam */
+    '<g class="kt-torch"><g transform="rotate(34 138 150)"><rect x="131" y="138" width="14" height="32" rx="4" fill="#7E8CA8" stroke="' + INK + '" stroke-width="2.8"/><path d="M127 126h22l-4 13h-14Z" fill="#AAB7D1" stroke="' + INK + '" stroke-width="2.8" stroke-linejoin="round"/><ellipse cx="138" cy="126" rx="11" ry="3.6" fill="#FFF3B0" stroke="' + INK + '" stroke-width="2.4"/></g></g>' +
+    '<path class="kt-beam" d="M153 118l2-11M162 124l9-8M165 136l12-2" fill="none" stroke="#FFE08A" stroke-width="3.6" stroke-linecap="round"/>' +
+    /* popcorn, for clapping-free occasions */
+    '<g class="kt-pop"><path d="M122 140h34l-5 36h-24Z" fill="#fff" stroke="' + INK + '" stroke-width="2.8" stroke-linejoin="round"/><path d="M129 141l2 34M139 141v34M149 141l-2 34" stroke="#D9474B" stroke-width="5"/><g fill="#FFE9A8" stroke="' + INK + '" stroke-width="2.2"><circle cx="127" cy="137" r="7"/><circle cx="139" cy="133" r="8.500"/><circle cx="151" cy="137" r="7"/></g></g>' +
+    paw(48, 163, 'kt-pawL') + paw(132, 163, 'kt-pawR') +
+    /* extras */
+    '<g class="kt-x x-love">' + heart(22, 52, 1.1, '#FF7C93') + heart(164, 44, .85, '#FF9DAE') + heart(150, 18, .65, '#FF7C93') + '</g>' +
+    '<g class="kt-x x-star">' + star(20, 50, .9) + star(162, 40, 1.2) + star(140, 14, .7) + '</g>' +
+    '<g class="kt-x x-zzz" fill="none" stroke="#C9D6FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M148 52h12l-12 13h12"/><path d="M164 30h9l-9 10h9"/><path d="M156 12h6l-6 7h6"/></g>' +
+    '<g class="kt-x x-sweat"><path d="M152 60c-7 11-8 17 0 19s11-7 0-19Z" fill="#BFE6FF" stroke="' + INK + '" stroke-width="2"/></g>' +
+    '</svg>';
+
+  /* each mood: eyes, mouth, extras and what the paws do */
+  const MOOD = { idle: 'e-open m-cat', happy: 'e-happy m-open', love: 'e-love m-open x-love', star: 'e-star m-open x-star', sleepy: 'e-sleep m-cat x-zzz', wink: 'e-wink m-open', scared: 'e-scared m-o x-sweat', hide: 'e-scared m-o x-sweat hide', teary: 'e-teary m-cat', clap: 'e-happy m-open clap', pop: 'e-happy m-cat popc' };
+
+  let el = null, face, say, hideT = 0, watchT = 0, hovering = false, shownAt = 0;
+  function build() {
+    el = document.createElement('div'); el.id = 'kt'; el.hidden = true;
+    el.innerHTML = '<div class="kt-win"><button type="button" class="kt-cat" aria-label="Pet the usher cat">' + SVG + '</button></div>' +
+      '<div class="kt-say" role="status" aria-live="polite"><b></b><p></p><div class="kt-acts"><button type="button" class="kt-nap">Nap till tomorrow</button><button type="button" class="kt-bye" aria-label="Send her away">&times;</button></div></div>';
+    document.body.appendChild(el);
+    face = el.querySelector('.kt-cat'); say = el.querySelector('.kt-say');
+    face.addEventListener('click', pet);
+    el.querySelector('.kt-bye').addEventListener('click', () => leave());
+    el.querySelector('.kt-nap').addEventListener('click', () => { mem_.nap = today(); keep(); show('sleepy', 'Okay. Curling up now. See you tomorrow.', { force: true, ms: 2600 }); });
+    el.addEventListener('pointerenter', () => { hovering = true; clearTimeout(hideT); });
+    el.addEventListener('pointerleave', () => { hovering = false; if (!el.hidden && !el.classList.contains('out')) arm(3500); });
+  }
+
+  /* ---------- manners: when she must not appear ---------- */
+  const seenEl = id => { const x = document.getElementById(id); return !!(x && !x.hidden && x.getClientRects().length); };
+  let lastScroll = 0;
+  addEventListener('scroll', () => { lastScroll = Date.now(); }, { passive: true });
+  function covered(over) {
+    if (layerN() - (over && PS.open ? PS.stack.length : 0) > 0) return true;
+    if (['cf', 'ny', 'nm', 'lockscr', 'st', 'srd', 'xlb', 'ntPop'].some(seenEl) || (!over && seenEl('panel'))) return true;
+    const b = document.getElementById('bdPop'); if (b && b.childElementCount) return true;
+    return document.body.classList.contains('bk-mode');
+  }
+  function busy(over) {
+    if (document.hidden || covered(over)) return true;
+    const a = document.activeElement;
+    if (a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)) return true;
+    const tb = document.querySelector('.tabbar'); if (tb && tb.offsetHeight && document.querySelector('#toasts .toast')) return true; /* phones: a toast sits where she would */
+    return Date.now() - lastScroll < 900;
+  }
+
+  function arm(ms) { clearTimeout(hideT); if (!hovering) hideT = setTimeout(leave, ms); }
+  function show(mood, text, o = {}) {
+    if (!o.force && (!on() || busy(o.over))) return false;
+    if (!el) build();
+    const tb = document.querySelector('.tabbar');
+    el.style.setProperty('--kt-floor', (tb ? tb.offsetHeight : 0) + 'px');
+    const over = !!(PS.open && (o.over || o.force));
+    el.className = (MOOD[mood] || MOOD.idle) + (still() ? ' still' : '') + (over ? ' top' : '');
+    say.querySelector('b').textContent = me();
+    say.querySelector('p').textContent = text.replace(/\{me\}/g, me());
+    say.style.animation = 'none'; el.hidden = false; void say.offsetWidth; say.style.animation = '';
+    shownAt = Date.now();
+    arm(o.ms || Math.min(11000, 4600 + text.length * 55));
+    clearInterval(watchT); watchT = setInterval(() => { if (covered(over)) leave(true); }, 500);
+    return true;
+  }
+  function leave(now) {
+    if (!el || el.hidden) return;
+    clearTimeout(hideT); clearInterval(watchT); hovering = false;
+    const done = () => { el.hidden = true; el.classList.remove('out'); };
+    if (now === true || still()) { done(); return; }
+    el.classList.add('out'); clearTimeout(leave.t); leave.t = setTimeout(() => { if (el.classList.contains('out')) done(); }, 420);
+  }
+
+  /* ---------- choosing a line without repeating herself ---------- */
+  const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+  function pick(pool) {
+    const said = new Set(mem_.said), fresh = pool.filter(x => !said.has(hash(x)));
+    let x;
+    if (fresh.length) x = one(fresh);
+    else { const order = pool.map(p => mem_.said.lastIndexOf(hash(p))); x = pool[order.indexOf(Math.min(...order))]; }
+    mem_.said.push(hash(x)); if (mem_.said.length > 600) mem_.said.splice(0, mem_.said.length - 600); keep();
+    return x;
+  }
+  const L = k => CAT_L[k] || [];
+  const fill = (t, v) => t.replace(/\{(\w+)\}/g, (m, k) => k in v ? v[k] : m);
+
+  /* ---------- what she knows: only this browser's own journal ---------- */
+  const films = () => S.films.filter(f => !f.sample);
+  function facts() {
+    const t = today(), F = films(), out = [];
+    if (!F.length) return out;
+    const ids = new Map(F.map(f => [String(f.id), f]));
+    const E_ = S.entries.filter(e => ids.has(String(e.fid)) && e.date && e.date <= t);
+    const perDay = new Map(); E_.forEach(e => perDay.set(e.date, (perDay.get(e.date) || 0) + 1));
+    const real = E_.filter(e => perDay.get(e.date) < ST_BULK); /* bulk-logged catalogue days are not "a night in" */
+    const seen = F.filter(f => f.seen);
+    const add = (k, v, mood) => { const pool = L(k); if (pool.length) out.push({ k, mood: mood || 'idle', text: () => fill(pick(pool), v) }); };
+    const top = (list, keys) => { const m = new Map(); list.forEach(f => new Set(keys(f)).forEach(n => n && m.set(n, (m.get(n) || 0) + 1))); return [...m].sort((a, b) => b[1] - a[1]); };
+    if (F.length >= 5) add('s_total', { n: F.length }, 'star');
+    if (seen.length >= 5) add('s_seen', { n: seen.length }, 'happy');
+    const mins = seen.reduce((a, f) => a + (f.runtime || 0), 0); if (mins >= 600) add('s_hours', { n: Math.round(mins / 60) }, 'wink');
+    const m = real.filter(e => e.date.slice(0, 7) === t.slice(0, 7)).length; if (m >= 2) add('s_month', { n: m }, 'happy');
+    const y = real.filter(e => e.date.slice(0, 4) === t.slice(0, 4)).length; if (y >= 3) add('s_year', { n: y }, 'happy');
+    const d = top(seen, f => (f.directors || []).map(x => x.name)).filter(x => x[1] >= 2); if (d.length) { const p = one(d.slice(0, 6)); add('s_director', { who: p[0], n: p[1] }, 'wink'); }
+    const a = top(seen, f => (f.cast || []).map(x => x.name)).filter(x => x[1] >= 3); if (a.length) { const p = one(a.slice(0, 8)); add('s_actor', { who: p[0], n: p[1] }, 'wink'); }
+    const g = top(seen, f => f.genres || []); if (g.length && g[0][1] >= 3) add('s_genre', { g: g[0][0], n: g[0][1] }, 'star');
+    const dc = top(seen, f => f.year ? [String(Math.floor(f.year / 10) * 10)] : []); if (dc.length && dc[0][1] >= 5) add('s_decade', { d: dc[0][0], n: dc[0][1] });
+    const fav = F.filter(f => f.fav && f.seen); if (fav.length) add('s_fav', { f: one(fav).title }, 'love');
+    const five = seen.filter(f => f.rating === 5); if (five.length) add('s_five', { f: one(five).title }, 'star');
+    const last = new Map(); E_.forEach(e => { const k = String(e.fid); if (!last.has(k) || e.date > last.get(k)) last.set(k, e.date); });
+    const old = seen.filter(f => (f.rating >= 4.5 || f.fav) && last.get(String(f.id)) && last.get(String(f.id)) < addDays(t, -365)); if (old.length) add('s_old_love', { f: one(old).title }, 'love');
+    const w = F.filter(f => f.wish && !f.seen && !unrel(f)); if (w.length) add('s_wish', { f: one(w).title }, 'wink'); if (w.length >= 5) add('s_wishn', { n: w.length });
+    const ya = (+t.slice(0, 4) - 1) + t.slice(4), an = real.filter(e => e.date === ya); if (an.length) add('s_anniv', { f: ids.get(String(one(an).fid)).title }, 'love');
+    const rec = real.filter(e => e.date >= addDays(t, -3)); if (rec.length) add('s_recent', { f: ids.get(String(one(rec).fid)).title });
+    const newest = real.reduce((a2, e) => e.date > a2 ? e.date : a2, '');
+    if (newest) { const gap = Math.round((new Date(t + 'T12:00:00') - new Date(newest + 'T12:00:00')) / 864e5); if (gap >= 7 && gap < 400) add('s_away', { n: gap }, 'sleepy'); }
+    const days = new Set(real.map(e => e.date)); let run = 0, c = days.has(t) ? t : addDays(t, -1); while (days.has(c)) { run++; c = addDays(c, -1); } if (run >= 2) add('s_streak', { n: run }, 'clap');
+    const lg = seen.filter(f => f.runtime > 150).sort((x, z) => z.runtime - x.runtime)[0]; if (lg) add('s_long', { f: lg.title, t: fmtRt(lg.runtime) }, 'scared');
+    const od = seen.filter(f => f.year > 1870).sort((x, z) => x.year - z.year)[0]; if (od && od.year < 1990) add('s_oldest', { f: od.title, y: od.year });
+    const rt = seen.filter(f => f.rating > 0); if (rt.length >= 10) add('s_avg', { n: avg(rt.map(f => f.rating)).toFixed(1) }, 'wink');
+    const times = new Map(); real.forEach(e => times.set(String(e.fid), (times.get(String(e.fid)) || 0) + 1)); const ag = [...times].filter(x => x[1] >= 2); if (ag.length) { const p = one(ag); add('s_again', { f: ids.get(p[0]).title, n: p[1] }, 'love'); }
+    const sr = S.series.filter(s => srPhase(s) === 'watch' && srStats(s).seen && srNext(s)); if (sr.length) { const s = one(sr), nx = srNext(s); add('s_series', { f: s.name, ep: srEpCode(nx.s, nx.e) }, 'pop'); }
+    const rv = F.filter(f => (f.review || '').trim()).length; if (rv >= 3) add('s_reviews', { n: rv }, 'love');
+    return out;
+  }
+
+  /* ---------- a random visit ---------- */
+  const PAGE_MOOD = { shelf: 'star', series: 'pop', tonight: 'wink', explore: 'star', diary: 'love', people: 'happy', insights: 'wink', badges: 'star', downloads: 'happy' };
+  const timeKey = h => h >= 5 && h < 12 ? 'morning' : h < 17 && h >= 12 ? 'afternoon' : h >= 17 && h < 22 ? 'evening' : 'night';
+  function occasion() {
+    const d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate(), wd = d.getDay();
+    if (md >= 101 && md <= 103) return 'newyear';
+    if (md === 214) return 'valentine';
+    if (md === 1031) return 'halloween';
+    return wd === 5 ? 'friday' : wd === 6 || wd === 0 ? 'weekend' : wd === 1 ? 'monday' : '';
+  }
+  function chatter() {
+    if (!mem_.met) return { mood: 'happy', text: () => L('first')[0], after: () => { mem_.met = 1; keep(); } };
+    const h = new Date().getHours(), tk = timeKey(h), r = Math.random();
+    const plain = (k, mood) => ({ mood, text: () => pick(L(k)) });
+    if (!films().length) return S.films.length ? plain('idle', 'happy') : plain('empty', 'happy');
+    const oc = occasion();
+    if (oc && r < .1) return plain(oc, 'star');
+    if (r < .4) { const f = facts(); if (f.length) return one(f); }
+    if (r < .56) return plain(tk, tk === 'night' ? 'sleepy' : 'happy');
+    if (r < .66 && CAT_L[route]) return plain(route, PAGE_MOOD[route] || 'idle');
+    return plain('idle', one(['idle', 'idle', 'happy', 'wink', 'pop']));
+  }
+  function speak(c, o) { if (busy() && !(o && o.force)) return false; const ok = show(c.mood, c.text(), o); if (ok && c.after) c.after(); return ok; }
+
+  let next = 0, visits = 0;
+  const GAP = { rare: null, some: [210, 420], often: [60, 130] };
+  function schedule(first) {
+    clearTimeout(next);
+    if (!on()) return;
+    const f = S.set.catFreq || 'some';
+    let s = first ? (f === 'often' ? 5 : f === 'rare' ? 25 : 9) : null;
+    if (s == null) { const g = GAP[f]; if (!g) return; s = g[0] + rnd(g[1] - g[0]); }
+    next = setTimeout(visit, s * 1000);
+  }
+  function visit() {
+    if (!on()) return;
+    if (napping()) { schedule(); return; }
+    if ((el && !el.hidden) || !speak(chatter())) { next = setTimeout(visit, 12000); return; }
+    visits++; schedule();
+  }
+
+  /* ---------- petting ---------- */
+  let pets = 0;
+  function pet() {
+    pets++;
+    const k = pets === 25 ? 'pet25' : pets === 10 ? 'pet10' : pets === 5 ? 'pet5' : 'pet';
+    face.classList.remove('boing'); void face.offsetWidth; face.classList.add('boing');
+    show(one(['love', 'happy', 'love', 'wink', 'clap']), pick(L(k)), { force: true, ms: 4200 });
+  }
+
+  /* ---------- reactions to what you just did ---------- */
+  let want = null, wantT = 0, lastReact = 0;
+  function react(mood, text) {
+    if (!on() || napping()) return;
+    want = { mood, text, until: Date.now() + 40000 };
+    clearTimeout(wantT); wantT = setTimeout(tryReact, 900);
+  }
+  function tryReact() {
+    if (!want || Date.now() > want.until) { want = null; return; }
+    if (Date.now() - lastReact < 7000 || busy(true)) { wantT = setTimeout(tryReact, 1200); return; }
+    const w = want; want = null;
+    if (show(w.mood, w.text(), { over: true })) { lastReact = Date.now(); schedule(); }
+  }
+  const GMOOD = { Horror: 'hide', Comedy: 'happy', Romance: 'love', Drama: 'teary', Animation: 'star', Thriller: 'scared', Action: 'clap', 'Science Fiction': 'star', Fantasy: 'star', Crime: 'wink', Documentary: 'wink', Family: 'love', Mystery: 'wink', War: 'teary', Western: 'wink', Music: 'clap', History: 'wink', Adventure: 'happy' };
+  const genreOf = f => { const g = (f.genres || []).filter(x => CAT_L[x]); if (!g.length) return ''; return g.includes('Horror') ? 'Horror' : g.includes('Animation') ? 'Animation' : one(g.slice(0, 2)); };
+
+  let snap = null;
+  function take() {
+    const s = { e: snap ? snap.e : new Set(), l: snap ? snap.l : new Set(), r: new Map(), fav: new Set(), wish: new Set(), ids: new Set() };
+    const fresh = { e: [], l: [] };
+    for (const e of S.entries) if (!s.e.has(e.id)) { s.e.add(e.id); fresh.e.push(e); }
+    for (const l of S.slog) { const k = l.id || (l.sid + ':' + l.s + ':' + l.e + ':' + (l.ts || l.date)); if (!s.l.has(k)) { s.l.add(k); fresh.l.push(l); } }
+    for (const f of S.films) { const k = String(f.id); s.ids.add(k); if (f.rating) s.r.set(k, f.rating); if (f.fav) s.fav.add(k); if (f.wish && !f.seen) s.wish.add(k); }
+    return { s, fresh };
+  }
+  function notice() {
+    if (!snap) return;
+    const old = snap, { s, fresh } = take(); snap = s;
+    const ents = fresh.e.filter(e => { const f = byId(e.fid); return f && !f.sample; });
+    const diff = (a, b) => { const o = []; for (const k of a) if (!b.has(k)) o.push(k); return o; };
+    const rated = [...s.r].filter(([k, v]) => old.r.get(k) !== v && old.ids.has(k));
+    const favs = diff(s.fav, old.fav), wished = diff(s.wish, old.wish), added = diff(s.ids, old.ids);
+    const line = k => () => pick(L(k));
+    if (ents.length > 3 || added.length > 3 || rated.length > 3) return react('star', line('bulk'));
+    if (rated.length) { const v = rated[0][1]; return v >= 5 ? react('star', line('r5')) : v >= 4 ? react('love', line('r4')) : v >= 3 ? react('wink', line('r3')) : react('teary', line('rlow')); }
+    if (ents.length) {
+      const e = ents[ents.length - 1], f = byId(e.fid), g = genreOf(f);
+      if (e.rewatch) return react('love', line('rewatch'));
+      if (g && Math.random() < .6) return react(GMOOD[g] || 'happy', line(g));
+      return react('clap', line('logged'));
+    }
+    if (favs.length) return react('love', line('fav'));
+    if (wished.length) return react('wink', line('wish'));
+    if (added.length) { const f = byId(added[0]); if (f && !f.sample) return react('star', line('added')); }
+    if (fresh.l.length) return react('pop', line('episode'));
+  }
+
+  /* ---------- page changes ---------- */
+  let lastRoute = '', lastPage = 0; const peeked = new Set();
+  function page() {
+    if (route === lastRoute) return;
+    const was = lastRoute; lastRoute = route;
+    if (!was || !on() || napping() || !CAT_L[route] || !films().length) return;
+    const p = peeked.has(route) ? .06 : .22; peeked.add(route);
+    if (Date.now() - Math.max(lastPage, shownAt) < 120000 || Math.random() > p) return;
+    lastPage = Date.now();
+    const r = route;
+    setTimeout(() => {
+      if (route !== r) return;
+      if (r === 'tonight') { const b = document.querySelector('.tx-title [data-id]'), f = b && byId(b.dataset.id), g = f && genreOf(f); if (g && Math.random() < .6) { if (speak({ mood: GMOOD[g] || 'happy', text: () => pick(L(g)) })) schedule(); return; } }
+      if (speak({ mood: PAGE_MOOD[r] || 'idle', text: () => pick(L(r)) })) schedule();
+    }, 1500);
+  }
+
+  /* ---------- wiring ---------- */
+  let noteT = 0;
+  const sv = save; save = function () { const r = sv.apply(this, arguments); clearTimeout(noteT); noteT = setTimeout(() => { if (!on()) { leave(true); clearTimeout(next); want = null; } notice(); }, 250); return r; };
+  const rf = refresh; refresh = function () { const r = rf.apply(this, arguments); try { page(); } catch (e) { console.warn(e); } return r; };
+  ACT.cathi = () => { S.set.cat = true; mem_.nap = ''; keep(); closeDlg(); setTimeout(() => { const c = chatter(); if (speak(c, { force: true })) schedule(); }, 250); };
+  CTL.catname = v => { S.set.catName = String(v).trim().slice(0, 14); save(); };
+  const so_ = ACT.sopt; if (so_) ACT.sopt = function (a) { const r = so_.apply(this, arguments); if (a && a.dataset && a.dataset.k === 'catFreq') schedule(true); return r; };
+  const st_ = ACT.stog; ACT.stog = function (a) { const r = st_.apply(this, arguments); if (a.dataset.k === 'cat') { if (a.checked) { mem_.nap = ''; keep(); schedule(true); } else { leave(true); clearTimeout(next); } } return r; };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && el && !el.hidden && !layerN()) leave(); });
+  let away = 0;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { away = Date.now(); clearTimeout(next); leave(true); return; }
+    if (away && Date.now() - away > 30 * 60000 && films().length) react('happy', () => pick(L('backHome')));
+    schedule();
+  });
+  snap = take().s; lastRoute = route;
+  window.CAT = { show, pet, speak, chatter, facts, leave, busy, moods: Object.keys(MOOD), count: () => Object.values(CAT_L).reduce((a, b) => a + b.length, 0) };
+  schedule(true);
+})();
 </script>
 <script>
 'use strict';
