@@ -3078,7 +3078,7 @@ html.rm .tx-hero.anim *{animation:none!important}
 #kt .kt-acts{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:5px}
 #kt .kt-acts button{border:0;background:none;color:#8A6A5F;cursor:pointer;font:600 11.5px/1 var(--f-u);padding:5px 2px}
 #kt .kt-bye{font-size:19px!important;padding:2px 4px!important}
-#kt .kt-acts button:hover{color:#4B2E27}
+@media (hover:hover){#kt .kt-acts button:hover{color:#4B2E27}}
 /* which face she is wearing */
 #kt .kt-e,#kt .kt-m,#kt .kt-x,#kt .kt-pop{display:none}
 #kt.e-open .e-open,#kt.e-happy .e-happy,#kt.e-sleep .e-sleep,#kt.e-love .e-love,#kt.e-star .e-star,#kt.e-wink .e-wink,#kt.e-scared .e-scared,#kt.e-teary .e-teary,#kt.m-cat .m-cat,#kt.m-open .m-open,#kt.m-o .m-o,#kt.x-love .x-love,#kt.x-star .x-star,#kt.x-zzz .x-zzz,#kt.x-sweat .x-sweat,#kt.popc .kt-pop{display:inline}
@@ -3115,6 +3115,83 @@ html.rm .tx-hero.anim *{animation:none!important}
 @media (max-width:760px){#kt{--kt-w:114px;left:4px}#kt .kt-say{max-width:230px}#kt .kt-say p{font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){#kt *{animation:none!important;transition:none!important}}
 @media print{#kt{display:none}}
+
+/* ---- tricks ---- */
+#kt .kt-say{max-width:290px}
+#kt .kt-acts{justify-content:flex-start;flex-wrap:wrap;column-gap:11px}
+#kt .kt-acts .kt-bye{margin-left:auto}
+#kt .kt-ex:empty{display:none}
+#kt .kt-ex{margin-top:8px}
+#kt .kt-ex button{font-family:var(--f-u);cursor:pointer;color:#4B2E27}
+#kt .kt-choices{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#kt .kt-choices button,#kt .kt-opts button{border:2px solid #4B2E27;background:#FFE7B8;border-radius:999px;padding:5px 11px;font-weight:700;font-size:12px;line-height:1.2}
+@media (hover:hover){#kt .kt-choices button:hover,#kt .kt-opts button:not(:disabled):hover{background:#FFD766}}
+#kt .kt-card{display:flex;gap:10px;align-items:center;animation:ktHang .9s cubic-bezier(.22,1.3,.4,1);transform-origin:32px -40px}
+#kt .kt-po{flex:none;width:64px;height:96px;border:2px solid #4B2E27;border-radius:9px;overflow:hidden;padding:0;background:#E9D3B0;display:flex;align-items:center;justify-content:center}
+#kt .kt-po img,#kt .kt-pair img{width:100%;height:100%;object-fit:cover;display:block}
+#kt .kt-noart{font:800 30px var(--f-d)}
+#kt .kt-inf{min-width:0}#kt .kt-inf b{display:block;font:800 14px/1.25 var(--f-u);color:#4B2E27;margin:0}#kt .kt-inf span{display:block;font:500 11.5px/1.4 var(--f-u);color:#8A6A5F;margin-top:3px}
+#kt .kt-opts{display:flex;flex-direction:column;gap:5px;margin-top:8px}#kt .kt-opts button{text-align:left}
+#kt .kt-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}#kt .kt-pair button{border:2.5px solid #4B2E27;border-radius:10px;overflow:hidden;background:#FFF;padding:0;display:flex;flex-direction:column}
+#kt .kt-pair img{height:124px}#kt .kt-pair span:not(.kt-noart){font:700 11px/1.25 var(--f-u);padding:5px 6px;display:block}
+#kt .kt-ex button.ok{background:#BFEBB0!important}#kt .kt-ex button.no{background:#FFC2C2!important}#kt .kt-ex button:disabled{cursor:default;color:#4B2E27}
+#kt .kt-peek{width:104px;height:104px;border:2.5px solid #4B2E27;border-radius:14px;overflow:hidden;margin:0 auto}
+#kt .kt-peek img{width:100%;height:100%;object-fit:cover;transform:scale(3.4);transition:transform .8s}
+#kt .kt-peek.open img{transform:none}
+#kt .kt-gift{display:block;margin:0 auto;border:0;background:none;padding:2px;width:86px;animation:ktWig 1.1s ease-in-out infinite}
+#kt .kt-gift svg{display:block;width:100%}
+#kt .kt-ticket{border:2px dashed #4B2E27;border-radius:10px;background:#FFE7B8;padding:10px 12px;font:italic 600 14px/1.45 var(--f-p);text-align:center;animation:ktSay .45s cubic-bezier(.22,1.6,.38,1)}
+#kt.quiet .kt-say{visibility:hidden}
+#kt.cross .e-star,#kt.cross .e-open{translate:0 4px!important}
+#kt.bat .kt-pawR{transform:translate(26px,-18px) rotate(-20deg)}
+/* upside down from the top */
+#kt.at-top{top:var(--kt-ceil,0px);bottom:auto;left:auto;right:22px;flex-direction:row-reverse;align-items:flex-start}
+#kt.at-top .kt-win{padding:0 0 8px}#kt.at-top .kt-cat{animation-name:ktDrop}#kt.at-top.out .kt-cat{animation-name:ktRaise}
+#kt.at-top .kt-cat svg{rotate:180deg}
+#kt.at-top .kt-say{margin:18px 0 0;transform-origin:100% 0}
+#kt.at-top .kt-say::before,#kt.at-side .kt-say::before{left:auto;right:-9px;transform:rotate(225deg);bottom:auto;top:18px}
+/* sideways from the right edge */
+#kt.at-side{left:auto;right:0;bottom:32%;flex-direction:row-reverse;align-items:center}
+#kt.at-side .kt-win{height:var(--kt-w);padding:0;display:flex;align-items:center}
+#kt.at-side .kt-cat{animation-name:ktSide}#kt.at-side.out .kt-cat{animation-name:ktSideOut}
+#kt.at-side .kt-cat svg{rotate:-90deg}
+#kt.at-side .kt-say{margin:0;transform-origin:100% 50%}
+#kt.at-side .kt-say::before{top:calc(50% - 7px)}
+@keyframes ktDrop{from{transform:translateY(-104%)}}@keyframes ktRaise{to{transform:translateY(-104%)}}
+@keyframes ktSide{from{transform:translateX(104%)}}@keyframes ktSideOut{to{transform:translateX(104%)}}
+@keyframes ktHang{0%{transform:translateY(-22px) rotate(-16deg);opacity:0}35%{opacity:1;transform:rotate(9deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(2deg)}}
+@keyframes ktWig{0%,60%,100%{transform:none}68%{transform:rotate(-9deg)}76%{transform:rotate(9deg)}84%{transform:rotate(-5deg)}}
+/* things that leave the bubble */
+.kt-fx{position:fixed;z-index:59;pointer-events:none}
+.kt-fx svg{display:block;width:100%;height:100%;overflow:visible}
+.kt-arm{height:18px;box-sizing:border-box;background:#D9474B;border:3px solid #4B2E27;border-radius:10px;transform-origin:0 50%;width:0}
+.kt-paw{width:44px;height:36px}
+.kt-letter{z-index:60;text-align:center;color:#FFD766;text-shadow:0 2px 0 #4B2E27;white-space:pre}
+.kt-letter i{display:block;font-style:normal}
+.kt-letter.wob i{animation:ktWob .9s ease-in-out infinite}
+@keyframes ktWob{50%{rotate:14deg}}
+.kt-run{left:0;width:130px;height:92px}
+.kt-run .kt-bob{animation:ktBob .22s ease-in-out infinite alternate}
+.kt-run .lg{transform-box:fill-box;transform-origin:50% 0;animation:ktLeg .22s linear infinite alternate}
+.kt-run .lg.b{animation-direction:alternate-reverse}
+@keyframes ktBob{to{transform:translateY(-6px)}}@keyframes ktLeg{from{transform:rotate(26deg)}to{transform:rotate(-26deg)}}
+.kt-dust{width:50px;height:20px}
+.kt-dust i{position:absolute;bottom:0;width:12px;height:12px;border-radius:50%;background:#E9DFCB;opacity:.6;animation:ktDust .65s ease-out forwards}
+.kt-dust i:nth-child(2){left:14px;width:18px;height:18px;animation-delay:.05s}.kt-dust i:nth-child(3){left:32px}
+@keyframes ktDust{to{transform:translate(-14px,-16px) scale(.3);opacity:0}}
+.kt-print{width:30px;height:30px;color:#F3DFC0;opacity:0;animation:ktPrint 3.6s ease forwards}
+@keyframes ktPrint{0%{opacity:0;scale:1.5}8%{opacity:.85;scale:1}70%{opacity:.7}100%{opacity:0}}
+.kt-fly{left:0;top:0;width:40px;height:34px;z-index:60}
+.kt-fly .wl,.kt-fly .wr{transform-origin:20px 17px;animation:ktFlap .22s ease-in-out infinite alternate}
+@keyframes ktFlap{to{transform:scaleX(.35)}}
+.kt-yarn{left:0;width:40px;height:40px}
+.kt-rain{inset:0;overflow:hidden;z-index:3050}
+.kt-rain i{position:absolute;top:0;width:14px;height:13px;transform:translateY(-40px)}
+.kt-rain i.c{background:#FFE9A8;border-radius:50% 45% 55% 40%;box-shadow:inset -3px -3px 0 #F3C45A,7px 3px 0 -3px #FFF4CF}
+.kt-rain i.h{width:12px;height:12px;background:#FF7C93;clip-path:path('M6 12C-2 6 0 0 3.500 1.500 5 2 6 3.500 6 3.500S7 2 8.500 1.500C12 0 14 6 6 12Z')}
+.kt-rain i.s{width:14px;height:14px;background:#FFD766;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@media (max-width:760px){#kt .kt-say{max-width:250px}#kt .kt-pair img{height:108px}#kt.at-side{bottom:38%}#kt .kt-peek{width:92px;height:92px}#kt .kt-po{width:54px;height:81px}}
+@media print{.kt-fx{display:none}}
 </style></head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -5277,6 +5354,7 @@ function openSettings() {
     row('Usher cat', 'A small cat who pops up now and then. She only reads the journal saved in this browser.', sw('stog', 'cat', s.cat !== false, 'Usher cat')) +
     row('How often she visits', 'Rarely is once each time you open the app.', so('catFreq', s.catFreq || 'some', [['rare', 'Rarely'], ['some', 'Sometimes'], ['often', 'Often']])) +
     row('Her name', 'What she calls herself.', '<input class="inp" data-ctl="catname" maxlength="14" autocomplete="off" aria-label="Cat name" placeholder="Mochi" value="' + E(s.catName || '') + '" style="width:130px"><button type="button" class="btn sm" data-act="cathi">Say hi</button>') +
+    row('Play with her', 'Try a trick right now.', '<button type="button" class="btn sm" data-act="cattrick" data-t="suggest">Pick a film</button><button type="button" class="btn sm" data-act="cattrick" data-t="game">Quiz me</button><button type="button" class="btn sm" data-act="cattrick" data-t="steal">Steal a letter</button><button type="button" class="btn sm" data-act="cattrick">Surprise me</button>') +
     row('Time format', 'Used for Tonight start and end times.', so('clock', s.clock, [['auto', 'Device'], ['12', '12-hour'], ['24', '24-hour']]));
   const lib = row('Watch goals', 'Set a yearly or monthly target, in films or hours.', '<button type="button" class="btn sm" data-act="gdopen">Set goals</button>') +
     row('Shelf view', 'What the Shelf opens with.', so('view', u.view, [['spines', 'Spines'], ['posters', 'Posters'], ['carousel', 'Carousel'], ['list', 'List']])) +
@@ -13869,6 +13947,115 @@ Your {n} reviews are my favourite reading.`
 };
 for (const k in more) CAT_L[k].push(...more[k].split('\n').map(x => x.trim()).filter(Boolean));
 })();
+/* lines for her tricks */
+Object.assign(CAT_L, Object.fromEntries(Object.entries({
+sug_wish: `I went fishing and caught this one from your watchlist.
+This one's been waiting so nicely. Tonight?
+I pulled a ticket from your watchlist. Ta-da!
+You saved it. I fetched it. Teamwork.
+It was sitting at the front of the queue, doing big eyes.
+My whiskers pointed at this one.`,
+sug_again: `You loved this one. Fancy another go?
+It's been a while for this old friend.
+Comfort pick, delivered by paw.
+I dug this up from your good memories.
+A rewatch? I already warmed the seat.
+Remember how this one felt?`,
+sug_any: `How about this? I sniffed it first.
+Random pick! Very scientific. I closed my eyes.
+I knocked this off the shelf for you.
+The cat has spoken.
+Spin the wheel... it's this one.
+I choose you. The film, not the sofa.`,
+sug_none: `Add a film or two and I'll fetch you one.
+Nothing to fetch yet. I brought a leaf instead.`,
+steal_pre: `Ooh. That letter looks very stealable.
+Don't look. I'm doing nothing.
+What a nice letter you have there.
+Hold still, little letter.`,
+steal_got: `Mine now. I've named it Gerald.
+Yoink! One "{c}", freshly stolen.
+You weren't using this "{c}", right?
+I will treasure this "{c}" forever. Or ten seconds.
+Tax collected: one letter.
+This "{c}" lives with me now.`,
+steal_back: `Fine, fine. I put it back. Mostly straight.
+There. Good as new. Slightly licked.
+Returned! I was only borrowing.
+You win this round.`,
+zoom: `Zoomies! Sorry. It had to happen.
+I don't know why I did that either.
+Did you see how fast I was? Tell me.
+That was my exercise for the year.
+Nyoom! Okay. I'm normal now.`,
+paws: `Those paw prints? No idea. Not mine.
+I walked all over your nice screen. Oops.
+Follow the prints. They lead to cuteness.
+I left you a trail of compliments, paw shaped.`,
+top: `Hello from up here. How did I get up here?
+Upside down is also a way to watch.
+The blood is rushing to my hat.
+I'm the ceiling cat today.
+Everything's funnier this way up.`,
+side: `Peek!
+I'm just leaning. Very casually.
+You didn't see me. I'm a wall.
+Is this the exit? Asking for a friend.
+Sideways hello!`,
+butterfly: `Don't. Move. It's on my nose.
+A visitor! Is this seat taken?
+I almost had it. I almost had it every time.
+It likes me. Nobody tell the other butterflies.`,
+yarn: `Got it! ...no I didn't.
+Yarn is my nemesis and my best friend.
+I had a plan. The yarn had another.
+Bap! Did you see that bap?`,
+gift: `I brought you something. Tap it!
+A tiny present, wrapped by paw.
+Surprise delivery for my favourite person.
+No reason. Just a gift.`,
+fortune: `A film you don't expect much from will surprise you.
+Your next snack will be unusually excellent.
+You will find the remote on the first try. Rare.
+A rewatch is going to feel brand new.
+Someone would love a film recommendation from you.
+Soon: a very good ending.
+Your blanket game is about to peak.
+A black and white film is curious about you.
+Lucky genre today: whatever makes you grin.
+The middle of your watchlist hides a gem.
+A small plan will turn into a lovely evening.
+You will laugh at a very silly moment.
+Good things are buffering. Almost there.
+The next title card will feel like a hug.
+Your lucky seat is the one you're in.
+A soundtrack will follow you around tomorrow.
+Be brave: pick the one with the odd poster.
+A cat approves of your choices. This is confirmed.
+You deserve a long, easy night.
+Something you lost will turn up in the sofa.
+Your taste will make someone's day.
+A short film can hold a big feeling.
+Tonight the popcorn will not have hard bits.
+You'll remember a scene and smile for no reason.`,
+g_year: `Pop quiz! What year is this one from?
+Guess the year. No peeking at the spine.`,
+g_old: `Which one came out first? Tap it.
+Time test: tap the older film.`,
+g_dir: `Who directed this? Think with your whiskers.
+Director quiz! I believe in you.`,
+g_peek: `Which film is this a tiny piece of?
+I zoomed in too close. Which film?`,
+g_right: `YES. You know your stuff. Paws up!
+Correct! I'm so proud I could loaf.
+Right! You beautiful film brain.
+Nailed it. Here's an invisible trophy.
+Correct. I definitely knew that too.`,
+g_wrong: `Almost! Well. Not almost. But bravely done.
+Nope. It was {a}. I'd have said fish.
+Wrong but adorable. It's {a}.
+Oopsie. The answer was {a}.`
+}).map(([k, v]) => [k, v.split('\n').map(x => x.trim()).filter(Boolean)])));
 
 /* ===== Mochi, the usher cat: drawing, moods and manners ===== */
 (function () {
@@ -13946,10 +14133,12 @@ for (const k in more) CAT_L[k].push(...more[k].split('\n').map(x => x.trim()).fi
   function build() {
     el = document.createElement('div'); el.id = 'kt'; el.hidden = true;
     el.innerHTML = '<div class="kt-win"><button type="button" class="kt-cat" aria-label="Pet the usher cat">' + SVG + '</button></div>' +
-      '<div class="kt-say" role="status" aria-live="polite"><b></b><p></p><div class="kt-acts"><button type="button" class="kt-nap">Nap till tomorrow</button><button type="button" class="kt-bye" aria-label="Send her away">&times;</button></div></div>';
+      '<div class="kt-say" role="status" aria-live="polite"><b></b><p></p><div class="kt-ex"></div><div class="kt-acts"><button type="button" data-m="suggest">Pick a film</button><button type="button" data-m="game">Play</button><button type="button" data-m="">Trick</button><button type="button" class="kt-nap" title="Nap till tomorrow">Nap</button><button type="button" class="kt-bye" aria-label="Send her away">&times;</button></div></div>';
     document.body.appendChild(el);
     face = el.querySelector('.kt-cat'); say = el.querySelector('.kt-say');
     face.addEventListener('click', pet);
+    el.querySelector('.kt-ex').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && acts[b.dataset.a]) acts[b.dataset.a](b); });
+    el.querySelector('.kt-acts').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) manual(b.dataset.m || undefined); });
     el.querySelector('.kt-bye').addEventListener('click', () => leave());
     el.querySelector('.kt-nap').addEventListener('click', () => { mem_.nap = today(); keep(); show('sleepy', 'Okay. Curling up now. See you tomorrow.', { force: true, ms: 2600 }); });
     el.addEventListener('pointerenter', () => { hovering = true; clearTimeout(hideT); });
@@ -13960,10 +14149,10 @@ for (const k in more) CAT_L[k].push(...more[k].split('\n').map(x => x.trim()).fi
   const seenEl = id => { const x = document.getElementById(id); return !!(x && !x.hidden && x.getClientRects().length); };
   let lastScroll = 0;
   addEventListener('scroll', () => { lastScroll = Date.now(); }, { passive: true });
-  function covered(over) {
+  function covered(over, staying) {
     if (layerN() - (over && PS.open ? PS.stack.length : 0) > 0) return true;
     if (['cf', 'ny', 'nm', 'lockscr', 'st', 'srd', 'xlb', 'ntPop'].some(seenEl) || (!over && seenEl('panel'))) return true;
-    const b = document.getElementById('bdPop'); if (b && b.childElementCount) return true;
+    const b = document.getElementById('bdPop'); if (!staying && b && b.childElementCount) return true; /* a badge banner only delays her, it never shoos her off */
     return document.body.classList.contains('bk-mode');
   }
   function busy(over) {
@@ -13978,20 +14167,25 @@ for (const k in more) CAT_L[k].push(...more[k].split('\n').map(x => x.trim()).fi
   function show(mood, text, o = {}) {
     if (!o.force && (!on() || busy(o.over))) return false;
     if (!el) build();
+    if (loot && !o.keep) restore();
     const tb = document.querySelector('.tabbar');
     el.style.setProperty('--kt-floor', (tb ? tb.offsetHeight : 0) + 'px');
     const over = !!(PS.open && (o.over || o.force));
-    el.className = (MOOD[mood] || MOOD.idle) + (still() ? ' still' : '') + (over ? ' top' : '');
+    el.className = (MOOD[mood] || MOOD.idle) + (still() ? ' still' : '') + (over ? ' top' : '') + (o.pos ? ' at-' + o.pos : '') + (o.quiet ? ' quiet' : '');
+    if (o.pos === 'top') el.style.setProperty('--kt-ceil', ceiling() + 'px');
+    shelf(''); el.querySelectorAll('.e-open,.e-star').forEach(g => { g.style.translate = ''; }); watchEyes(true);
     say.querySelector('b').textContent = me();
     say.querySelector('p').textContent = text.replace(/\{me\}/g, me());
-    say.style.animation = 'none'; el.hidden = false; void say.offsetWidth; say.style.animation = '';
+    say.style.animation = 'none'; face.style.animation = 'none'; el.hidden = false; void say.offsetWidth; say.style.animation = ''; face.style.animation = '';
     shownAt = Date.now();
     arm(o.ms || Math.min(11000, 4600 + text.length * 55));
-    clearInterval(watchT); watchT = setInterval(() => { if (covered(over)) leave(true); }, 500);
+    clearInterval(watchT); watchT = setInterval(() => { if (loot && !loot.span.isConnected) restore(); if (covered(over, true)) leave(true); }, 500);
     return true;
   }
   function leave(now) {
+    calm();
     if (!el || el.hidden) return;
+    watchEyes(false);
     clearTimeout(hideT); clearInterval(watchT); hovering = false;
     const done = () => { el.hidden = true; el.classList.remove('out'); };
     if (now === true || still()) { done(); return; }
@@ -14088,13 +14282,16 @@ for (const k in more) CAT_L[k].push(...more[k].split('\n').map(x => x.trim()).fi
   function visit() {
     if (!on()) return;
     if (napping()) { schedule(); return; }
-    if ((el && !el.hidden) || !speak(chatter())) { next = setTimeout(visit, 12000); return; }
+    if ((el && !el.hidden) || document.querySelector('.kt-fx') || busy()) { next = setTimeout(visit, 12000); return; }
+    const done = mem_.met && films().length && Math.random() < .55 ? trick() : speak(chatter());
+    if (!done) { next = setTimeout(visit, 12000); return; }
     visits++; schedule();
   }
 
   /* ---------- petting ---------- */
   let pets = 0;
   function pet() {
+    if (loot) { giveBack(); return; }
     pets++;
     const k = pets === 25 ? 'pet25' : pets === 10 ? 'pet10' : pets === 5 ? 'pet5' : 'pet';
     face.classList.remove('boing'); void face.offsetWidth; face.classList.add('boing');
@@ -14135,7 +14332,7 @@ for (const k in more) CAT_L[k].push(...more[k].split('\n').map(x => x.trim()).fi
     const favs = diff(s.fav, old.fav), wished = diff(s.wish, old.wish), added = diff(s.ids, old.ids);
     const line = k => () => pick(L(k));
     if (ents.length > 3 || added.length > 3 || rated.length > 3) return react('star', line('bulk'));
-    if (rated.length) { const v = rated[0][1]; return v >= 5 ? react('star', line('r5')) : v >= 4 ? react('love', line('r4')) : v >= 3 ? react('wink', line('r3')) : react('teary', line('rlow')); }
+    if (rated.length) { const v = rated[0][1]; if (v >= 5) rain(); return v >= 5 ? react('star', line('r5')) : v >= 4 ? react('love', line('r4')) : v >= 3 ? react('wink', line('r3')) : react('teary', line('rlow')); }
     if (ents.length) {
       const e = ents[ents.length - 1], f = byId(e.fid), g = genreOf(f);
       if (e.rewatch) return react('love', line('rewatch'));
@@ -14153,6 +14350,7 @@ for (const k in more) CAT_L[k].push(...more[k].split('\n').map(x => x.trim()).fi
   function page() {
     if (route === lastRoute) return;
     const was = lastRoute; lastRoute = route;
+    if (loot) restore(); /* a new page: the letter goes home */
     if (!was || !on() || napping() || !CAT_L[route] || !films().length) return;
     const p = peeked.has(route) ? .06 : .22; peeked.add(route);
     if (Date.now() - Math.max(lastPage, shownAt) < 120000 || Math.random() > p) return;
@@ -14165,10 +14363,327 @@ for (const k in more) CAT_L[k].push(...more[k].split('\n').map(x => x.trim()).fi
     }, 1500);
   }
 
+
+  /* ===================== her tricks ===================== */
+  let trickN = 0, lastTrick = '', loot = null;
+  const T = [];
+  const later = (fn, ms) => { const id = setTimeout(fn, ms); T.push(id); return id; };
+  function calm() { trickN++; T.splice(0).forEach(clearTimeout); restore(); document.querySelectorAll('.kt-fx:not(.kt-rain)').forEach(n => n.remove()); }
+
+  /* screen maths that stays right when the interface is scaled */
+  function scale() { const p = document.createElement('i'); p.style.cssText = 'position:fixed;left:0;top:0;width:100px;height:1px;visibility:hidden'; document.body.appendChild(p); const k = p.getBoundingClientRect().width / 100 || 1; p.remove(); return k; }
+  const box = (n, k) => { const r = n.getBoundingClientRect(); return { x: r.left / k, y: r.top / k, w: r.width / k, h: r.height / k }; };
+  const VW = k => innerWidth / k, VH = k => innerHeight / k;
+  const floorPx = () => { const tb = document.querySelector('.tabbar'); return tb ? tb.offsetHeight : 0; };
+  function fx(cls, html) { const n = document.createElement('div'); n.className = 'kt-fx ' + cls; n.setAttribute('aria-hidden', 'true'); n.innerHTML = html || ''; document.body.appendChild(n); return n; }
+  const anim = (n, frames, opt) => n.animate(frames, Object.assign({ fill: 'forwards', easing: 'ease-in-out' }, opt));
+
+  /* where she sits once she has finished popping up */
+  const seat = k => box(el.querySelector('.kt-win'), k);
+
+  /* ---------- eyes that follow the pointer ---------- */
+  let raf = 0, px = 0, py = 0;
+  function look(x, y) {
+    if (!el || el.hidden) return;
+    const k = scale(), c = box(face, k); if (!c.w) return;
+    let dx = x - (c.x + c.w / 2), dy = y - (c.y + c.h / 2); const d = Math.hypot(dx, dy) || 1, m = Math.min(1, d / 260); dx = dx / d * m; dy = dy / d * m;
+    const flip = el.classList.contains('at-top') ? -1 : 1, side = el.classList.contains('at-side');
+    const ex = side ? -dy : dx * flip, ey = side ? dx : dy * flip;
+    el.querySelectorAll('.e-open,.e-star').forEach(g => { g.style.translate = (ex * 4.5).toFixed(1) + 'px ' + (ey * 3.5).toFixed(1) + 'px'; });
+  }
+  const onMove = e => { const k = scale(); px = e.clientX / k; py = e.clientY / k; if (!raf) raf = requestAnimationFrame(() => { raf = 0; look(px, py); }); };
+  function watchEyes(yes) {
+    removeEventListener('pointermove', onMove); removeEventListener('pointerdown', onMove);
+    if (yes && !still()) { addEventListener('pointermove', onMove, { passive: true }); addEventListener('pointerdown', onMove, { passive: true }); }
+  }
+
+  /* ---------- the bubble's extra shelf: cards and buttons ---------- */
+  let acts = {};
+  function shelf(html, handlers) {
+    const ex = el.querySelector('.kt-ex'); ex.innerHTML = html || ''; acts = handlers || {};
+    ex.querySelectorAll('img').forEach(i => i.addEventListener('error', () => { i.style.visibility = 'hidden'; }));
+  }
+  const btns = list => '<div class="kt-choices">' + list.map(([a, t]) => '<button type="button" data-a="' + a + '">' + E(t) + '</button>').join('') + '</div>';
+  const words = t => { el.querySelector('.kt-say p').textContent = t.replace(/\{me\}/g, me()); };
+  const poster = f => f.poster ? '<img alt="" src="' + E(img('thumb', f.poster)) + '">' : '<span class="kt-noart">' + E(f.title.slice(0, 1)) + '</span>';
+
+  /* ---------- trick: fetch a film ---------- */
+  function fetchFilm() {
+    const F = films().filter(f => !unrel(f)); if (!F.length) return null;
+    const t = today(), last = new Map(); S.entries.forEach(e => { const k = String(e.fid); if (!last.has(k) || e.date > last.get(k)) last.set(k, e.date); });
+    const recent = new Set(mem_.sug || []), free = a => a.filter(f => !recent.has(String(f.id)));
+    const w = free(F.filter(f => f.wish && !f.seen));
+    const a = free(F.filter(f => f.seen && (f.rating >= 4 || f.fav) && !(last.get(String(f.id)) > addDays(t, -180))));
+    const u = free(F.filter(f => !f.seen && !f.wish));
+    const r = Math.random();
+    let kind = w.length && r < .5 ? 'sug_wish' : a.length && r < .92 ? 'sug_again' : u.length ? 'sug_any' : w.length ? 'sug_wish' : a.length ? 'sug_again' : 'sug_any';
+    const pool = kind === 'sug_wish' ? w : kind === 'sug_again' ? a : u.length ? u : free(F).length ? free(F) : F;
+    const f = one(pool);
+    mem_.sug = (mem_.sug || []).concat(String(f.id)).slice(-40); keep();
+    return { f, kind };
+  }
+  function filmCard(s) {
+    const f = s.f, meta = [f.year || '', fmtRt(f.runtime), (f.genres || [])[0] || ''].filter(Boolean).join(' · ');
+    return '<div class="kt-card"><button type="button" class="kt-po" data-a="open" aria-label="Open ' + E(f.title) + '">' + poster(f) + '</button><div class="kt-inf"><b>' + E(f.title) + '</b><span>' + E(meta) + '</span></div></div>' + btns([['open', 'Open it'], ['more', 'Another']]);
+  }
+  function suggest(o = {}) {
+    let s = fetchFilm();
+    if (!s) return show('teary', pick(L('sug_none')), o);
+    const deal = () => shelf(filmCard(s), {
+      open: () => { const id = s.f.id; leave(true); openFilm(id); },
+      more: () => { s = fetchFilm(); words(pick(L(s.kind))); deal(); arm(22000); }
+    });
+    if (!show(s.kind === 'sug_again' ? 'love' : 'star', pick(L(s.kind)), Object.assign({ ms: 22000 }, o))) return false;
+    deal(); return true;
+  }
+
+  /* ---------- trick: steal a letter ---------- */
+  function prey(k) {
+    const vh = VH(k), out = [];
+    document.querySelectorAll('#view .pagehead h1, #view h2, .brand b').forEach(n => {
+      if (!n.getClientRects().length) return; const r = box(n, k); if (r.y < 0 || r.y > vh - 230 || !r.w) return;
+      const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let t;
+      while ((t = w.nextNode())) for (let i = 0; i < t.length; i++) if (/[A-Za-z]/.test(t.data[i])) out.push({ node: t, i });
+    });
+    return out;
+  }
+  function restore() {
+    if (!loot) return; const l = loot; loot = null;
+    if (l.copy) l.copy.remove();
+    const s = l.span, p = s.parentNode; if (p) { p.replaceChild(document.createTextNode(s.textContent), s); p.normalize(); }
+  }
+  const PAW = '<svg viewBox="0 0 44 36"><ellipse cx="22" cy="19" rx="19" ry="15" fill="' + FUR + '" stroke="' + INK + '" stroke-width="3"/><path d="M15 25q1 5 0 8M29 25q-1 5 0 8" stroke="' + INK + '" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>';
+  function steal(o = {}) {
+    if (still()) return false;
+    const k = scale(), all = prey(k); if (!all.length) return false;
+    const pickd = one(all);
+    if (!show('wink', pick(L('steal_pre')), Object.assign({ ms: 30000 }, o))) return false;
+    const range = document.createRange(); range.setStart(pickd.node, pickd.i); range.setEnd(pickd.node, pickd.i + 1);
+    const span = document.createElement('span'); span.className = 'kt-hole'; range.surroundContents(span);
+    loot = { span, ch: span.textContent, copy: null }; const mine = loot, n = trickN;
+    later(() => {
+      if (n !== trickN || loot !== mine) return;
+      if (!span.isConnected) { restore(); return; }
+      const K = scale(), c = seat(K), r = box(span, K);
+      const from = { x: c.x + c.w * .72, y: c.y + c.h * .72 }, to = { x: r.x + r.w / 2, y: r.y + r.h / 2 };
+      const dist = Math.hypot(to.x - from.x, to.y - from.y), ang = Math.atan2(to.y - from.y, to.x - from.x);
+      const arm_ = fx('kt-arm'), paw_ = fx('kt-paw', PAW);
+      arm_.style.cssText = 'left:' + from.x + 'px;top:' + (from.y - 9) + 'px;transform:rotate(' + ang + 'rad)';
+      paw_.style.cssText = 'left:' + (from.x - 22) + 'px;top:' + (from.y - 18) + 'px';
+      const go = 'translate(' + (to.x - from.x) + 'px,' + (to.y - from.y) + 'px)';
+      anim(arm_, [{ width: '0px' }, { width: dist + 'px' }], { duration: 560, easing: 'cubic-bezier(.3,1.35,.5,1)' });
+      anim(paw_, [{ transform: 'none' }, { transform: go }], { duration: 560, easing: 'cubic-bezier(.3,1.35,.5,1)' });
+      later(() => {
+        if (n !== trickN || loot !== mine || !span.isConnected) return;
+        const cs = getComputedStyle(span), copy = fx('kt-letter');
+        copy.appendChild(document.createElement('i')).textContent = cs.textTransform === 'uppercase' ? mine.ch.toUpperCase() : mine.ch;
+        copy.style.cssText = 'left:' + r.x + 'px;top:' + r.y + 'px;width:' + r.w + 'px;height:' + r.h + 'px;line-height:' + r.h + 'px;font-family:' + cs.fontFamily + ';font-size:' + cs.fontSize + ';font-weight:' + cs.fontWeight;
+        mine.copy = copy; span.style.visibility = 'hidden';
+        /* carry it home */
+        const c2 = seat(scale()), hold = { x: c2.x + c2.w * .5, y: c2.y + c2.h * .86 };
+        mine.home = { x: r.x + r.w / 2, y: r.y + r.h / 2 };
+        const s = Math.min(1.5, Math.max(.75, 44 / r.h));
+        mine.held = 'translate(' + (hold.x - mine.home.x) + 'px,' + (hold.y - mine.home.y) + 'px) rotate(-14deg) scale(' + s + ')';
+        anim(arm_, [{ width: dist + 'px' }, { width: '0px' }], { duration: 620 });
+        anim(paw_, [{ transform: go }, { transform: 'none' }], { duration: 620 }).onfinish = () => { arm_.remove(); paw_.remove(); };
+        anim(copy, [{ transform: 'none' }, { transform: mine.held }], { duration: 640 }).onfinish = () => copy.classList.add('wob');
+        later(() => {
+          if (n !== trickN || loot !== mine) return;
+          el.className = el.className.replace(/e-wink/, 'e-happy');
+          words(pick(L('steal_got')).replace(/\{c\}/g, copy.textContent));
+          shelf(btns([['give', 'Give it back']]), { give: () => giveBack() });
+        }, 650);
+        later(() => { if (n === trickN && loot === mine) giveBack(); }, 11000);
+      }, 580);
+    }, 1300);
+    return true;
+  }
+  function giveBack() {
+    const l = loot; if (!l) return;
+    if (!l.copy || !l.span.isConnected || l.going) { if (!l.going) restore(); return; }
+    l.going = true; shelf('');
+    l.copy.classList.remove('wob');
+    anim(l.copy, [{ transform: l.held }, { transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.5,-.3,.3,1.2)' }).onfinish = () => { if (loot === l) { restore(); words(pick(L('steal_back'))); arm(3800); } };
+  }
+
+  /* ---------- trick: zoomies ---------- */
+  const RUNNER = '<svg viewBox="0 0 130 92"><g class="kt-bob">' +
+    '<path d="M30 48C8 46 6 24 18 14" fill="none" stroke="' + INK + '" stroke-width="15" stroke-linecap="round"/><path d="M30 48C8 46 6 24 18 14" fill="none" stroke="' + GIN + '" stroke-width="10" stroke-linecap="round"/>' +
+    '<g stroke="' + INK + '" stroke-width="10" stroke-linecap="round"><path class="lg a" d="M40 62l-9 18"/><path class="lg b" d="M50 64l5 18"/><path class="lg b" d="M74 64l-6 18"/><path class="lg a" d="M84 62l11 17"/></g>' +
+    '<g stroke="' + FUR + '" stroke-width="5" stroke-linecap="round"><path class="lg a" d="M40 62l-9 18"/><path class="lg b" d="M50 64l5 18"/><path class="lg b" d="M74 64l-6 18"/><path class="lg a" d="M84 62l11 17"/></g>' +
+    '<ellipse cx="60" cy="52" rx="36" ry="21" fill="' + FUR + '" stroke="' + INK + '" stroke-width="3"/><path d="M44 33c12-4 26-2 32 5-6 10-26 12-32-5Z" fill="' + GIN + '"/>' +
+    '<path d="M80 30L78 8l19 13M104 22l17-12 1 24" fill="' + FUR + '" stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"/>' +
+    '<circle cx="99" cy="40" r="25" fill="' + FUR + '" stroke="' + INK + '" stroke-width="3"/>' +
+    '<path d="M87 39q5-8 11 0M106 39q5-8 11 0" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/><path d="M98 47q8 0 10 0-1 9-5 9t-5-9Z" fill="#8E3B46" stroke="' + INK + '" stroke-width="2"/>' +
+    '<ellipse cx="86" cy="48" rx="5" ry="3" fill="' + PINK + '" opacity=".7"/><ellipse cx="119" cy="47" rx="4" ry="3" fill="' + PINK + '" opacity=".7"/>' +
+    '<g transform="rotate(-18 92 17)"><path d="M82 11h20l-1 10H83Z" fill="#D9474B" stroke="' + INK + '" stroke-width="2.4"/><path d="M83 17h18v4H83Z" fill="#FFD766"/></g></g></svg>';
+  function zoomies(o = {}) {
+    if (still()) return false;
+    leave(true);
+    const k = scale(), w = VW(k), n = trickN;
+    const r = fx('kt-run', RUNNER); r.style.bottom = floorPx() + 'px';
+    const dur = Math.min(2600, 1300 + w);
+    anim(r, [{ transform: 'translateX(-150px)' }, { transform: 'translateX(' + (w + 40) + 'px)' }], { duration: dur, easing: 'linear' });
+    for (let i = 1; i < 7; i++) later(() => { if (n !== trickN) return; const d = fx('kt-dust', '<i></i><i></i><i></i>'); d.style.left = (w * i / 7 - 60) + 'px'; d.style.bottom = (floorPx() + 2) + 'px'; later(() => d.remove(), 700); }, dur * i / 7.2);
+    later(() => {
+      if (n !== trickN) return;
+      anim(r, [{ transform: 'translateX(' + (w + 40) + 'px) scaleX(-1)' }, { transform: 'translateX(-170px) scaleX(-1)' }], { duration: dur * .8, easing: 'linear' }).onfinish = () => { r.remove(); if (n === trickN) show('happy', pick(L('zoom')), o); };
+    }, dur + 300);
+    return true;
+  }
+
+  /* ---------- trick: paw prints across the screen ---------- */
+  const PRINT = '<svg viewBox="0 0 30 30"><g fill="currentColor"><ellipse cx="15" cy="20" rx="8" ry="7"/><circle cx="5" cy="12" r="3.6"/><circle cx="11" cy="6" r="3.8"/><circle cx="19" cy="6" r="3.8"/><circle cx="25" cy="12" r="3.6"/></g></svg>';
+  function pawWalk(o = {}) {
+    if (still()) return false;
+    leave(true);
+    const k = scale(), w = VW(k), h = VH(k), n = trickN, N = 16;
+    const x0 = w + 30, y0 = h * (.25 + Math.random() * .3), x1 = 120, y1 = h - floorPx() - 90;
+    const ang = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI + 90;
+    for (let i = 0; i < N; i++) {
+      const t = i / (N - 1), p = fx('kt-print', PRINT), side = i % 2 ? 14 : -14;
+      p.style.cssText = 'left:' + (x0 + (x1 - x0) * t) + 'px;top:' + (y0 + (y1 - y0) * t + Math.sin(t * 7) * 40 + side) + 'px;rotate:' + ang + 'deg;animation-delay:' + (i * .17) + 's';
+      later(() => p.remove(), 4200 + i * 170);
+    }
+    later(() => { if (n === trickN) show('wink', pick(L('paws')), o); }, N * 170 + 200);
+    return true;
+  }
+
+  /* ---------- tricks: peeking from other edges ---------- */
+  function ceiling() { let h = 0; document.querySelectorAll('.topbar,.rail').forEach(n => { const r = n.getBoundingClientRect(); if (r.height && r.height < 110 && r.top <= 1) h = Math.max(h, n.offsetHeight); }); return h; }
+  const peekTop = (o = {}) => show(one(['happy', 'wink', 'idle']), pick(L('top')), Object.assign({ pos: 'top' }, o));
+  const peekSide = (o = {}) => show(one(['idle', 'wink', 'star']), pick(L('side')), Object.assign({ pos: 'side' }, o));
+
+  /* ---------- trick: a butterfly ---------- */
+  const FLY = '<svg viewBox="0 0 40 34"><g class="wl"><path d="M20 17C8-4-3 6 6 17c-8 9 4 21 14 0Z" fill="#8FD3FF" stroke="' + INK + '" stroke-width="2"/><circle cx="9" cy="12" r="3" fill="#fff"/></g><g class="wr"><path d="M20 17C32-4 43 6 34 17c8 9-4 21-14 0Z" fill="#8FD3FF" stroke="' + INK + '" stroke-width="2"/><circle cx="31" cy="12" r="3" fill="#fff"/></g><path d="M20 9v17M20 10q-3-6-6-7M20 10q3-6 6-7" stroke="' + INK + '" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+  function butterfly(o = {}) {
+    if (still()) return false;
+    if (!show('star', '!', Object.assign({ ms: 15000, quiet: true }, o))) return false;
+    const k = scale(), w = VW(k), c = seat(k), n = trickN;
+    const b = fx('kt-fly', FLY), nose = { x: c.x + c.w * .5 - 20, y: c.y + c.h * .54 - 22 };
+    const P = [[w * .7, c.y - 260], [w * .45, c.y - 90], [c.x + 280, c.y - 190], [c.x + 40, c.y - 70], [nose.x, nose.y]];
+    anim(b, P.map(p => ({ transform: 'translate(' + p[0] + 'px,' + p[1] + 'px)' })), { duration: 4200 });
+    const follow = () => { if (n !== trickN || !b.isConnected) return; const r = box(b, scale()); look(r.x + r.w / 2, r.y + r.h / 2); requestAnimationFrame(follow); };
+    requestAnimationFrame(follow);
+    later(() => { if (n !== trickN) return; el.classList.add('cross'); el.classList.remove('quiet'); words(pick(L('butterfly'))); }, 4250);
+    later(() => { if (n !== trickN) return; el.classList.remove('cross'); anim(b, [{ transform: 'translate(' + nose.x + 'px,' + nose.y + 'px)' }, { transform: 'translate(' + (nose.x + 140) + 'px,' + (nose.y - 190) + 'px)' }, { transform: 'translate(' + (w + 60) + 'px,' + (nose.y - 300) + 'px)' }], { duration: 2400 }).onfinish = () => b.remove(); }, 7200);
+    return true;
+  }
+
+  /* ---------- trick: yarn ---------- */
+  const BALL = '<svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#FF8FA3" stroke="' + INK + '" stroke-width="3"/><path d="M7 14q17 2 27 24M13 7q18 6 27 20M4 25q12 0 20 16M8 33q14-8 28-24M5 19q10-9 25-14" fill="none" stroke="#D95F78" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  function yarn(o = {}) {
+    if (still()) return false;
+    if (!show('star', '!', Object.assign({ ms: 13000, quiet: true }, o))) return false;
+    const k = scale(), w = VW(k), c = seat(k), n = trickN, y = c.y + c.h - 40, at = c.x + c.w - 22;
+    const b = fx('kt-yarn', BALL); b.style.top = y + 'px';
+    anim(b, [{ transform: 'translateX(' + (w + 30) + 'px) rotate(0deg)' }, { transform: 'translateX(' + at + 'px) rotate(-1080deg)' }], { duration: 1900, easing: 'cubic-bezier(.3,.6,.4,1)' });
+    later(() => {
+      if (n !== trickN) return;
+      el.classList.add('bat'); face.classList.remove('boing'); void face.offsetWidth; face.classList.add('boing');
+      anim(b, [{ transform: 'translateX(' + at + 'px) rotate(0deg)' }, { transform: 'translateX(' + (at + 140) + 'px) translateY(-60px) rotate(360deg)', offset: .25 }, { transform: 'translateX(' + (at + 260) + 'px) translateY(0) rotate(700deg)', offset: .5 }, { transform: 'translateX(' + (w + 60) + 'px) rotate(1600deg)' }], { duration: 2200 }).onfinish = () => b.remove();
+      el.classList.remove('quiet'); words(pick(L('yarn')));
+    }, 1950);
+    later(() => { if (n === trickN) el.classList.remove('bat'); }, 2700);
+    return true;
+  }
+
+  /* ---------- trick: popcorn rain ---------- */
+  function rain() {
+    if (still() || document.hidden) return;
+    document.querySelectorAll('.kt-rain').forEach(n => n.remove());
+    const k = scale(), w = VW(k), h = VH(k), r = fx('kt-rain');
+    for (let i = 0; i < 34; i++) {
+      const p = document.createElement('i'); p.className = i % 5 === 0 ? 'h' : i % 7 === 0 ? 's' : 'c';
+      p.style.left = Math.random() * w + 'px'; r.appendChild(p);
+      const d = (Math.random() - .5) * 160, rot = (Math.random() - .5) * 720;
+      anim(p, [{ transform: 'translate(0,-40px) rotate(0deg)' }, { transform: 'translate(' + d + 'px,' + (h + 40) + 'px) rotate(' + rot + 'deg)' }], { duration: 1500 + Math.random() * 1500, delay: Math.random() * 600, easing: 'cubic-bezier(.35,0,.7,1)' });
+    }
+    setTimeout(() => r.remove(), 3800);
+  }
+
+  /* ---------- trick: a present ---------- */
+  function gift(o = {}) {
+    if (!show('happy', pick(L('gift')), Object.assign({ ms: 20000 }, o))) return false;
+    shelf('<button type="button" class="kt-gift" data-a="unwrap" aria-label="Open the present"><svg viewBox="0 0 80 74"><g stroke="' + INK + '" stroke-width="3" stroke-linejoin="round"><path d="M10 30h60v40H10Z" fill="#8FD3FF"/><path d="M6 20h68v13H6Z" fill="#B7E3FF"/><path d="M34 20h12v50H34Z" fill="#FFD766"/><path d="M40 20C28 2 14 8 20 16c4 5 20 4 20 4Zm0 0C52 2 66 8 60 16c-4 5-20 4-20 4Z" fill="#FFD766"/></g></svg></button>', {
+      unwrap: () => { rain(); el.className = el.className.replace(/e-\w+/, 'e-star'); words('Your cat fortune:'); shelf('<div class="kt-ticket">' + E(pick(L('fortune'))) + '</div>'); arm(11000); }
+    });
+    return true;
+  }
+
+  /* ---------- tricks: little guessing games ---------- */
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function question() {
+    const F = films().filter(f => f.seen && f.poster && f.year && f.title);
+    if (F.length < 6) return null;
+    const f = one(F), kinds = ['g_year', 'g_old', 'g_peek'];
+    const dirs = [...new Set(F.map(x => (x.directors || [])[0]).filter(Boolean).map(d => d.name))];
+    if ((f.directors || []).length && dirs.length >= 6) kinds.push('g_dir');
+    const q = { kind: one(kinds), f };
+    if (q.kind === 'g_year') {
+      const set = new Set([f.year]), now = +today().slice(0, 4); while (set.size < 3) { const y = f.year + (rnd(2) ? 1 : -1) * (1 + rnd(8)); if (y <= now) set.add(y); }
+      q.opts = shuffle([...set]).map(String); q.a = String(f.year); q.head = '<div class="kt-card"><span class="kt-po">' + poster(f) + '</span><div class="kt-inf"><b>' + E(f.title) + '</b></div></div>';
+    } else if (q.kind === 'g_old') {
+      const g = one(F.filter(x => x.year !== f.year)); if (!g) return null;
+      q.pair = shuffle([f, g]); q.a = (f.year < g.year ? f : g).title; q.head = '';
+    } else if (q.kind === 'g_dir') {
+      const mine = (f.directors || []).map(d => d.name), set = new Set([mine[0]]); while (set.size < 3) { const d = one(dirs); if (!mine.includes(d)) set.add(d); }
+      q.opts = shuffle([...set]); q.a = mine[0]; q.head = '<div class="kt-card"><span class="kt-po">' + poster(f) + '</span><div class="kt-inf"><b>' + E(f.title) + '</b><span>' + f.year + '</span></div></div>';
+    } else {
+      const set = new Set([f.title]); while (set.size < 3) set.add(one(F).title);
+      q.opts = shuffle([...set]); q.a = f.title;
+      q.head = '<div class="kt-peek"><img alt="" src="' + E(img('poster', f.poster)) + '" style="transform-origin:' + (20 + rnd(60)) + '% ' + (15 + rnd(55)) + '%"></div>';
+    }
+    return q;
+  }
+  function game(o = {}) {
+    let q = question();
+    if (!q) return o.force ? show('teary', 'Mark a few more films as seen and I can quiz you.', o) : false;
+    const deal = () => {
+      const handlers = {}; let done = false;
+      const answer = (val, node) => {
+        if (done) return; done = true; const ok = val === q.a;
+        mem_.run = ok ? (mem_.run || 0) + 1 : 0; keep();
+        el.querySelectorAll('.kt-ex [data-a^="o"]').forEach(b => { b.disabled = true; if (b.dataset.v === q.a) b.classList.add('ok'); }); if (!ok) node.classList.add('no');
+        el.className = el.className.replace(/e-\w+/, ok ? 'e-star' : 'e-teary');
+        words(pick(L(ok ? 'g_right' : 'g_wrong')).replace(/\{a\}/g, q.a) + (ok && mem_.run > 1 ? ' That is ' + mem_.run + ' in a row.' : ''));
+        const pk = el.querySelector('.kt-peek'); if (pk) pk.classList.add('open');
+        el.querySelector('.kt-ex').insertAdjacentHTML('beforeend', btns([['again', 'One more']]));
+        if (ok) rain(); arm(16000);
+      };
+      let html = q.head;
+      if (q.pair) html += '<div class="kt-pair">' + q.pair.map((f, i) => '<button type="button" data-a="o' + i + '" data-v="' + E(f.title) + '">' + poster(f) + '<span>' + E(f.title) + '</span></button>').join('') + '</div>';
+      else html += '<div class="kt-opts">' + q.opts.map((t, i) => '<button type="button" data-a="o' + i + '" data-v="' + E(t) + '">' + E(t) + '</button>').join('') + '</div>';
+      (q.pair ? q.pair.map(f => f.title) : q.opts).forEach((v, i) => { handlers['o' + i] = node => answer(v, node); });
+      handlers.again = () => { q = question(); el.className = el.className.replace(/e-\w+/, 'e-wink'); words(pick(L(q.kind))); deal(); arm(45000); };
+      shelf(html, handlers);
+    };
+    if (!show('wink', pick(L(q.kind)), Object.assign({ ms: 45000 }, o))) return false;
+    deal(); return true;
+  }
+
+  /* ---------- choosing what to do ---------- */
+  const TRICKS = { suggest, steal, zoom: zoomies, paws: pawWalk, top: peekTop, side: peekSide, butterfly, yarn, gift, game };
+  const WEIGHT = { suggest: 22, steal: 16, zoom: 10, paws: 8, top: 9, side: 9, butterfly: 8, yarn: 8, gift: 8, game: 12 };
+  function trick(name, o = {}) {
+    if (!o.force && (!on() || busy())) return false;
+    calm();
+    let pool = name ? [name] : Object.keys(TRICKS).filter(x => x !== lastTrick);
+    while (pool.length) {
+      let x = pool[0];
+      if (!name) { let r = Math.random() * pool.reduce((a, t) => a + WEIGHT[t], 0); for (const t of pool) { r -= WEIGHT[t]; if (r <= 0) { x = t; break; } } }
+      if (TRICKS[x](o)) { lastTrick = x; return x; }
+      pool = pool.filter(t => t !== x);
+    }
+    return false;
+  }
+  const manual = name => { if (el && !el.hidden) leave(true); if (!trick(name, { force: true })) show('happy', pick(L('idle')), { force: true }); schedule(); };
+
   /* ---------- wiring ---------- */
   let noteT = 0;
   const sv = save; save = function () { const r = sv.apply(this, arguments); clearTimeout(noteT); noteT = setTimeout(() => { if (!on()) { leave(true); clearTimeout(next); want = null; } notice(); }, 250); return r; };
   const rf = refresh; refresh = function () { const r = rf.apply(this, arguments); try { page(); } catch (e) { console.warn(e); } return r; };
+  ACT.cattrick = a => { S.set.cat = true; mem_.nap = ''; keep(); const t = a && a.dataset ? a.dataset.t || undefined : undefined; closeDlg(); setTimeout(() => manual(t), 300); };
   ACT.cathi = () => { S.set.cat = true; mem_.nap = ''; keep(); closeDlg(); setTimeout(() => { const c = chatter(); if (speak(c, { force: true })) schedule(); }, 250); };
   CTL.catname = v => { S.set.catName = String(v).trim().slice(0, 14); save(); };
   const so_ = ACT.sopt; if (so_) ACT.sopt = function (a) { const r = so_.apply(this, arguments); if (a && a.dataset && a.dataset.k === 'catFreq') schedule(true); return r; };
@@ -14181,7 +14696,7 @@ for (const k in more) CAT_L[k].push(...more[k].split('\n').map(x => x.trim()).fi
     schedule();
   });
   snap = take().s; lastRoute = route;
-  window.CAT = { show, pet, speak, chatter, facts, leave, busy, moods: Object.keys(MOOD), count: () => Object.values(CAT_L).reduce((a, b) => a + b.length, 0) };
+  window.CAT = { trick, calm, rain, loot: () => !!loot, show, pet, speak, chatter, facts, leave, busy, moods: Object.keys(MOOD), count: () => Object.values(CAT_L).reduce((a, b) => a + b.length, 0) };
   schedule(true);
 })();
 </script>
