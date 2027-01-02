@@ -3192,6 +3192,31 @@ html.rm .tx-hero.anim *{animation:none!important}
 .kt-rain i.s{width:14px;height:14px;background:#FFD766;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 @media (max-width:760px){#kt .kt-say{max-width:250px}#kt .kt-pair img{height:108px}#kt.at-side{bottom:38%}#kt .kt-peek{width:92px;height:92px}#kt .kt-po{width:54px;height:81px}}
 @media print{.kt-fx{display:none}}
+/* ===== Shelf: tapes (cassette rack) ===== */
+.fbar .seg [data-v=tapes]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm4 4.7a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6Zm8 0a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6Z'/%3E%3C/svg%3E")}
+#view[data-sv=tapes] .fbar .psz{display:none!important}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:3px 12px;margin-top:6px;padding:8px 14px 8px 8px;border-radius:4px;background:#111013}
+@media (max-width:700px){.vgrid{grid-template-columns:minmax(0,1fr);padding:6px 10px 6px 6px}}
+/* a printed cassette inlay: flat ink on paper, the poster fading into it, a clear case edge */
+.tpc{position:relative;display:flex;align-items:stretch;min-width:0;height:38px;margin:0;padding:0;overflow:hidden;border:0;border-radius:2px;background:color-mix(in srgb,var(--a,#777) 66%,#1c1915);color:#f4eddd;text-align:left;cursor:pointer;transition:transform .16s cubic-bezier(.2,.7,.3,1);content-visibility:auto;contain-intrinsic-size:auto 320px auto 38px}
+.tpc-a{flex:none;width:74px;height:100%;object-fit:cover;object-position:50% 24%;-webkit-mask-image:linear-gradient(90deg,#000 42%,transparent);mask-image:linear-gradient(90deg,#000 42%,transparent)}
+.tpc::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:url(data:image/png;base64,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);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 2px 0 rgba(255,255,255,.08)}
+.tpc-t{display:flex;flex:1;flex-direction:column;justify-content:center;gap:1px;min-width:0;padding:0 8px 0 2px}
+.tpc-t b{font:800 15.5px/1.12 var(--f-d);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tpc-t small{font:500 9.5px/1.2 var(--f-u);letter-spacing:.05em;color:rgba(244,237,221,.72);white-space:nowrap;overflow:hidden}
+.tpc em{flex:none;display:flex;align-items:center;justify-content:center;width:38px;border-left:1px solid rgba(244,237,221,.3);font:800 15px/1 var(--f-d);font-style:normal}
+.tpc.fav em{background:#b8362c;border-left:0;color:#fff4e4}
+.tpc.wl em{font:700 8px/1.15 var(--f-u);letter-spacing:.06em;text-transform:uppercase;text-align:center}
+/* not watched yet: nothing printed in colour */
+.tpc.un{background:#242226;color:#bdb8c0}
+.tpc.un .tpc-a{filter:grayscale(1) brightness(.7)}
+.tpc.un .tpc-t small{color:#8d8892}
+/* pull one out */
+.tpc:focus-visible{transform:translateX(8px);outline:2px solid #fff;outline-offset:1px}
+@media (hover:hover){.tpc:hover{transform:translateX(8px)}}
+html.rm .tpc,html.noanim .tpc{transition:none}
+.tpc.bk-on{outline:2px solid #fff;outline-offset:1px}
+.legend.vh-leg{display:block}
 </style></head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
@@ -4025,6 +4050,14 @@ function faceHTML(f, dm) {
   return '<button type="button" class="face' + (f.seen ? '' : ' un') + (f.fav ? ' fav' : '') + '" data-f="' + f.id + '" data-act="film" data-id="' + f.id + '" style="--w:' + dm.w + 'px;--h:' + dm.h + 'px;' + palStyle(f) + '" aria-label="' + E(labelOf(f)) + '"><span class="fb">' + E(f.title) + '</span>' +
     (f.poster ? '<img src="' + img('poster', f.poster) + '" alt="" loading="lazy">' : '') + (f.wish && !f.seen ? '<i class="cap"></i>' : '') + '</button>';
 }
+/* ---------- shelf: cassette rack ---------- */
+function tapeHTML(f) {
+  const wl = f.wish && !f.seen, tab = f.seen ? (f.rating ? f.rating : '✓') : wl ? 'to<br>watch' : '';
+  const meta = [f.year || '', f.runtime ? fmtRt(f.runtime) : ''].filter(Boolean).join(' · ');
+  return '<button type="button" class="tpc' + (f.seen ? '' : ' un') + (f.fav ? ' fav' : '') + (wl ? ' wl' : '') + '" data-f="' + f.id + '" data-act="film" data-id="' + f.id + '" style="' + palStyle(f) + '" title="' + E(f.title) + '" aria-label="' + E(labelOf(f)) + '">' +
+    (f.poster ? '<img class="tpc-a" src="' + img('thumb', f.poster) + '" alt="" loading="lazy" decoding="async">' : '') +
+    '<span class="tpc-t"><b>' + E(f.title) + '</b><small>' + meta + '</small></span><em>' + tab + '</em></button>';
+}
 function packRows(items, W) {
   const rows = []; let row = [], used = 0;
   for (const it of items) { const w = it.w + it.gap; if (row.length && used + w > W) { rows.push(row); row = []; used = 0; } row.push(it); used += w; }
@@ -4067,7 +4100,7 @@ function lzMore(el) {
   const it = SHLZ.items[+el.dataset.lz]; if (!it) { el.remove(); return; }
   const chunk = it.p.slice(it.i, it.i + it.step).join(''); it.i += it.step; SHLZ.keep.set(it.gi, Math.min(it.i, it.p.length));
   const prev = el.previousElementSibling;
-  if (prev && (prev.classList.contains('pgrid') || prev.classList.contains('pgrid2'))) prev.insertAdjacentHTML('beforeend', chunk);
+  if (prev && (prev.classList.contains('pgrid') || prev.classList.contains('pgrid2') || prev.classList.contains('vgrid'))) prev.insertAdjacentHTML('beforeend', chunk);
   else if (prev && prev.tagName === 'TABLE') prev.tBodies[0].insertAdjacentHTML('beforeend', chunk);
   else el.insertAdjacentHTML('beforebegin', chunk);
   if (route === 'people') facePaint($('#view'));
@@ -4086,6 +4119,7 @@ function shelfBodyHTML() {
   return groups.map((g, gi) => '<section class="grp"' + (g.label ? '' : ' style="margin-top:8px"') + '>' + (g.label ? '<h2>' + E(g.label) + '<small>' + plural(g.items.length, 'film') + '</small></h2>' : '') +
     (() => {
       if (v === 'spines') { const r = lzPack(shelfRowsA(g.items, W, H), 7, 6, gi); return r.head + r.tail; }
+      if (v === 'tapes') { const r = lzPack(g.items.map(tapeHTML), 180, 180, gi); return '<div class="vgrid">' + r.head + '</div>' + r.tail; }
       if (v === 'posters') { const r = lzPack(g.items.map(tileHTML), 72, 72, gi); return '<div class="pgrid">' + r.head + '</div>' + r.tail; }
       const r = lzPack(listRowsA(g.items), 70, 80, gi); return listHTML(g.items, r.head) + r.tail;
     })() + '</section>').join('');
@@ -4094,7 +4128,7 @@ function renderShelfBody() {
   const b = $('#shelfBody'); if (!b) return;
   b.style.setProperty('--H', shelfH() + 'px'); b.innerHTML = shelfBodyHTML(); lzWatch(b);
   const n = visibleFilms().length, c = $('#shelfCount'); if (c) c.textContent = n === S.films.length ? '' : n + ' shown';
-  if (S.ui.view === 'spines') ensurePals();
+  if (S.ui.view === 'spines' || S.ui.view === 'tapes') ensurePals();
 }
 /* ===== Dailies: shelf page, dock, controls ===== */
 const optList = (list, cur, all) => '<option value="">' + all + '</option>' + list.map(([v, l]) => '<option value="' + E(v) + '"' + (String(v) === String(cur) ? ' selected' : '') + '>' + E(l) + '</option>').join('');
@@ -4116,7 +4150,7 @@ PAGES.shelf = {
       (hasSample ? '<div class="banner"><span>These ten films are samples so the shelf isn’t empty.<span class="wide-only"> Rate them, log them or clear them whenever you like.</span></span><span class="sp"></span><button class="btn sm" type="button" data-act="rmsamples">Remove samples</button><button class="btn sm ghost" type="button" data-act="bannerx">Keep them</button></div>' : '') +
       '<div class="tools"><div class="chips dchips">' + chip('all', 'All') + chip('seen', 'Seen') + chip('wish', 'Wishlist') + chip('fav', 'Favourites') + lists + '<button type="button" class="chip" data-act="newlist">New shelf</button>' +
       (u.list ? '<button type="button" class="chip" data-act="explist">Export</button><button type="button" class="chip" data-act="renlist">Rename</button><button type="button" class="chip" data-act="dellist">Delete shelf</button>' : '') + '</div>' + shelfMenuHTML(u, cnt) + '<span class="sp"></span>' +
-      '<div class="seg" role="group" aria-label="View">' + vb('spines', 'Spines') + vb('posters', 'Posters') + vb('carousel', 'Carousel') + vb('list', 'List') + '</div></div>' +
+      '<div class="seg" role="group" aria-label="View">' + vb('spines', 'Spines') + vb('posters', 'Posters') + vb('carousel', 'Carousel') + vb('tapes', 'Tapes') + vb('list', 'List') + '</div></div>' +
       '<div class="fbar' + (u.moref ? ' mf' : '') + '">' +
         '<div class="fb-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input class="inp" type="search" data-ctl="q" placeholder="Search this shelf" aria-label="Search this shelf" value="' + E(shelfQ) + '"></div>' +
         sel('sort', 'Sort', SORTS.filter(([k]) => k !== 'custom' || u.sort === 'custom' || !matchMedia('(pointer:coarse)').matches).map(([k, l]) => '<option value="' + k + '"' + (u.sort === k ? ' selected' : '') + '>' + l + '</option>').join('')) +
@@ -4125,7 +4159,7 @@ PAGES.shelf = {
         '<button type="button" class="btn sm' + (u.moref ? ' on' : '') + '" data-act="moref" aria-expanded="' + !!u.moref + '" aria-controls="fmore"><span class="dsk">Filters</span><span class="mob">Sort &amp; filter</span>' + (extra ? ' (' + extra + ')' : '') + '</button>' +
       '</div>' +
       (u.moref ? '<div class="fmore" id="fmore">' + sel('genre', 'Genre', optList(genres, u.genre, 'Any genre')) + sel('decade', 'Decade', optList(decades, u.decade, 'Any decade')) + sel('director', 'Director', optList(dirs, u.director, 'Any director')) + sel('rate', 'Rating', optList([10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map(n => [String(n / 2), n / 2 + (n === 2 ? ' star' : ' stars')]), u.rate, 'Any rating')) + '<button type="button" class="btn sm ghost" data-act="clearf">Clear filters</button></div>' : '') +
-      (u.view === 'spines' ? '<p class="legend"><span><i></i>Seen</span><span><i class="g"></i>Not seen yet</span><span><i class="c"></i>On the wishlist</span><span>Taller is a longer film, wider is a higher rating<span class="wide-only">, favourites face out</span>.</span></p>' : '') +
+      (u.view === 'spines' ? '<p class="legend"><span><i></i>Seen</span><span><i class="g"></i>Not seen yet</span><span><i class="c"></i>On the wishlist</span><span>Taller is a longer film, wider is a higher rating<span class="wide-only">, favourites face out</span>.</span></p>' : u.view === 'tapes' ? '<p class="legend vh-leg">Tapes in colour are watched, grey ones are still waiting. The end number is your rating, red for favourites.</p>' : '') +
       '<div id="shelfBody"></div>';
     renderShelfBody();
     if (fk) { const el = $('[data-ctl="' + fk + '"]'); if (el) { el.focus(); if (el.setSelectionRange && el.type !== 'search') { try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) { } } } }
@@ -5357,7 +5391,7 @@ function openSettings() {
     row('Play with her', 'Try a trick right now.', '<button type="button" class="btn sm" data-act="cattrick" data-t="suggest">Pick a film</button><button type="button" class="btn sm" data-act="cattrick" data-t="game">Quiz me</button><button type="button" class="btn sm" data-act="cattrick" data-t="steal">Steal a letter</button><button type="button" class="btn sm" data-act="cattrick">Surprise me</button>') +
     row('Time format', 'Used for Tonight start and end times.', so('clock', s.clock, [['auto', 'Device'], ['12', '12-hour'], ['24', '24-hour']]));
   const lib = row('Watch goals', 'Set a yearly or monthly target, in films or hours.', '<button type="button" class="btn sm" data-act="gdopen">Set goals</button>') +
-    row('Shelf view', 'What the Shelf opens with.', so('view', u.view, [['spines', 'Spines'], ['posters', 'Posters'], ['carousel', 'Carousel'], ['list', 'List']])) +
+    row('Shelf view', 'What the Shelf opens with.', so('view', u.view, [['spines', 'Spines'], ['posters', 'Posters'], ['carousel', 'Carousel'], ['tapes', 'Tapes'], ['list', 'List']])) +
     row('Poster size', 'Applies to the Posters view.', so('psz', ['s', 'm', 'l'].includes(u.psz) ? u.psz : 'm', [['s', 'Small'], ['m', 'Medium'], ['l', 'Large']])) +
     row('Marking seen adds a diary entry', 'Dated today. Turn off if you would rather log watches yourself.', sw('stog', 'autoLog', s.autoLog, 'Marking seen adds a diary entry')) +
     row('Keyboard shortcuts', 'Single-key shortcuts such as n, g then s, and /. Ctrl K always works.', sw('stog', 'keys', s.keys, 'Keyboard shortcuts') + '<button type="button" class="btn sm" data-act="stkeys">See list</button>') +
