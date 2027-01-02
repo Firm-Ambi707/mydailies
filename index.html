@@ -3192,6 +3192,17 @@ html.rm .tx-hero.anim *{animation:none!important}
 .kt-rain i.s{width:14px;height:14px;background:#FFD766;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 @media (max-width:760px){#kt .kt-say{max-width:250px}#kt .kt-pair img{height:108px}#kt.at-side{bottom:38%}#kt .kt-peek{width:92px;height:92px}#kt .kt-po{width:54px;height:81px}}
 @media print{.kt-fx{display:none}}
+/* ===== Mochi: questions ===== */
+#kt.ask .kt-say{max-width:300px}
+#kt.ask .kt-acts button:not(.kt-bye){display:none}
+#kt .kt-type{display:flex;gap:6px}
+#kt .kt-in{flex:1;min-width:0;border:2px solid #4B2E27;border-radius:12px;background:#fff;color:#4B2E27;padding:7px 10px;font:600 13px/1.3 var(--f-u);outline:none}
+#kt .kt-in:focus{box-shadow:0 0 0 3px #FFD766}
+#kt .kt-in::placeholder{color:#A8897E}
+#kt .kt-type button{border:2px solid #4B2E27;border-radius:12px;background:#D9474B;color:#fff;padding:0 12px;font-weight:800;font-size:12px}
+#kt .kt-stars{display:flex;justify-content:center;margin:6px 0 2px;font-size:28px;color:#E8A317}
+#kt .kt-stars button{color:inherit}
+@media (max-width:760px){#kt.ask .kt-say{max-width:258px}#kt .kt-in{font-size:16px}}
 /* ===== Shelf: tapes (cassette rack) ===== */
 .fbar .seg [data-v=tapes]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm4 4.7a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6Zm8 0a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6Z'/%3E%3C/svg%3E")}
 #view[data-sv=tapes] .fbar .psz{display:none!important}
@@ -5412,6 +5423,8 @@ function openSettings() {
     row('Motion effects', 'Cards that light up under the pointer, posters that tilt, big cards that rise as you scroll and small sparks on click.', sw('stog', 'fx', s.fx !== false, 'Motion effects')) +
     row('Back to top and scroll line', 'The round button and thin progress line while you scroll.', sw('stog', 'scrollAid', s.scrollAid, 'Back to top and scroll line')) +
     row('Usher cat', 'A small cat who pops up now and then. She only reads the journal saved in this browser.', sw('stog', 'cat', s.cat !== false, 'Usher cat')) +
+    row('Her questions', 'She asks for stars or a line after you log a film without them.', sw('stog', 'catAsk', s.catAsk !== false, 'Her questions')) +
+    row('Rate the unrated', 'A quick round: five seen films with no stars.', '<button type="button" class="btn sm" data-act="catrate">Start a round</button>') +
     row('How often she visits', 'Rarely is once each time you open the app.', so('catFreq', s.catFreq || 'some', [['rare', 'Rarely'], ['some', 'Sometimes'], ['often', 'Often']])) +
     row('Her name', 'What she calls herself.', '<input class="inp" data-ctl="catname" maxlength="14" autocomplete="off" aria-label="Cat name" placeholder="Mochi" value="' + E(s.catName || '') + '" style="width:130px"><button type="button" class="btn sm" data-act="cathi">Say hi</button>') +
     row('Play with her', 'Try a trick right now.', '<button type="button" class="btn sm" data-act="cattrick" data-t="suggest">Pick a film</button><button type="button" class="btn sm" data-act="cattrick" data-t="game">Quiz me</button><button type="button" class="btn sm" data-act="cattrick" data-t="steal">Steal a letter</button><button type="button" class="btn sm" data-act="cattrick">Surprise me</button>') +
@@ -5496,7 +5509,7 @@ ACT.testkey = async () => {
   catch (e) { S.set.key = old; m.textContent = errMsg(e); }
 };
 function exportData() {
-  const o = { app: 'dailies', v: 1, at: new Date().toISOString(), films: S.films, entries: S.entries, lists: S.lists, progs: S.progs, series: S.series, slog: S.slog, badges: S.badges || {}, badgeV: S.badgeV || 0, ui: S.ui, set: { bdPins: S.set.bdPins, theme: S.set.theme, region: S.set.region, tint: S.set.tint, rm: S.set.rm, dq: S.set.dq, clock: S.set.clock, keys: S.set.keys, cat: S.set.cat, catFreq: S.set.catFreq, catName: S.set.catName, autoLog: S.set.autoLog, bk: S.set.bk, svc: S.set.svc } };
+  const o = { app: 'dailies', v: 1, at: new Date().toISOString(), films: S.films, entries: S.entries, lists: S.lists, progs: S.progs, series: S.series, slog: S.slog, badges: S.badges || {}, badgeV: S.badgeV || 0, ui: S.ui, set: { bdPins: S.set.bdPins, theme: S.set.theme, region: S.set.region, tint: S.set.tint, rm: S.set.rm, dq: S.set.dq, clock: S.set.clock, keys: S.set.keys, cat: S.set.cat, catAsk: S.set.catAsk, catFreq: S.set.catFreq, catName: S.set.catName, autoLog: S.set.autoLog, bk: S.set.bk, svc: S.set.svc } };
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(o, null, 1)], { type: 'application/json' })); a.download = 'dailies-' + today() + '.json';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); S.set.lastBackup = Date.now(); S.set.nudgeAt = Date.now() + 21 * 864e5; save(); toast('Library exported');
 }
@@ -14223,9 +14236,9 @@ Oopsie. The answer was {a}.`
     return Date.now() - lastScroll < 900;
   }
 
-  function arm(ms) { clearTimeout(hideT); if (!hovering) hideT = setTimeout(leave, ms); }
+  function arm(ms) { clearTimeout(hideT); const a = document.activeElement; if (!hovering && !(a && a.tagName === 'INPUT' && el && el.contains(a))) hideT = setTimeout(leave, ms); }
   function show(mood, text, o = {}) {
-    if (!o.force && (!on() || busy(o.over))) return false;
+    if (!o.force && (!on() || busy(o.over) || (el && !el.hidden && el.classList.contains('ask')))) return false;
     if (!el) build();
     if (loot && !o.keep) restore();
     const tb = document.querySelector('.tabbar');
@@ -14343,7 +14356,8 @@ Oopsie. The answer was {a}.`
     if (!on()) return;
     if (napping()) { schedule(); return; }
     if ((el && !el.hidden) || document.querySelector('.kt-fx') || busy()) { next = setTimeout(visit, 12000); return; }
-    const done = mem_.met && films().length && Math.random() < .55 ? trick() : speak(chatter());
+    const r_ = Math.random();
+    const done = mem_.met && films().length ? (r_ < .3 && invite()) || (r_ < .65 ? trick() : speak(chatter())) : speak(chatter());
     if (!done) { next = setTimeout(visit, 12000); return; }
     visits++; schedule();
   }
@@ -14352,6 +14366,7 @@ Oopsie. The answer was {a}.`
   let pets = 0;
   function pet() {
     if (loot) { giveBack(); return; }
+    if (el.classList.contains('ask')) { face.classList.remove('boing'); void face.offsetWidth; face.classList.add('boing'); return; }
     pets++;
     const k = pets === 25 ? 'pet25' : pets === 10 ? 'pet10' : pets === 5 ? 'pet5' : 'pet';
     face.classList.remove('boing'); void face.offsetWidth; face.classList.add('boing');
@@ -14376,11 +14391,11 @@ Oopsie. The answer was {a}.`
 
   let snap = null;
   function take() {
-    const s = { e: snap ? snap.e : new Set(), l: snap ? snap.l : new Set(), r: new Map(), fav: new Set(), wish: new Set(), ids: new Set() };
+    const s = { e: snap ? snap.e : new Set(), l: snap ? snap.l : new Set(), r: new Map(), fav: new Set(), wish: new Set(), ids: new Set(), seen: new Set(), rv: new Map(), bk: S.set.lastBackup || 0, th: String(S.set.theme || '') + '|' + String(S.set.skin || ''), view: S.ui.view };
     const fresh = { e: [], l: [] };
     for (const e of S.entries) if (!s.e.has(e.id)) { s.e.add(e.id); fresh.e.push(e); }
     for (const l of S.slog) { const k = l.id || (l.sid + ':' + l.s + ':' + l.e + ':' + (l.ts || l.date)); if (!s.l.has(k)) { s.l.add(k); fresh.l.push(l); } }
-    for (const f of S.films) { const k = String(f.id); s.ids.add(k); if (f.rating) s.r.set(k, f.rating); if (f.fav) s.fav.add(k); if (f.wish && !f.seen) s.wish.add(k); }
+    for (const f of S.films) { const k = String(f.id); s.ids.add(k); if (f.rating) s.r.set(k, f.rating); if (f.fav) s.fav.add(k); if (f.wish && !f.seen) s.wish.add(k); if (f.seen) s.seen.add(k); if (f.review) s.rv.set(k, f.review.length); }
     return { s, fresh };
   }
   function notice() {
@@ -14392,6 +14407,7 @@ Oopsie. The answer was {a}.`
     const favs = diff(s.fav, old.fav), wished = diff(s.wish, old.wish), added = diff(s.ids, old.ids);
     const line = k => () => pick(L(k));
     if (ents.length > 3 || added.length > 3 || rated.length > 3) return react('star', line('bulk'));
+    try { if (moments(old, s, fresh, ents, rated, favs, wished, added)) return; } catch (e) { console.warn(e); }
     if (rated.length) { const v = rated[0][1]; if (v >= 5) rain(); return v >= 5 ? react('star', line('r5')) : v >= 4 ? react('love', line('r4')) : v >= 3 ? react('wink', line('r3')) : react('teary', line('rlow')); }
     if (ents.length) {
       const e = ents[ents.length - 1], f = byId(e.fid), g = genreOf(f);
@@ -14739,6 +14755,453 @@ Oopsie. The answer was {a}.`
   }
   const manual = name => { if (el && !el.hidden) leave(true); if (!trick(name, { force: true })) show('happy', pick(L('idle')), { force: true }); schedule(); };
 
+  /* ===================== moments: she notices what you just did ===================== */
+  const M = {};
+  const say_ = (k, txt) => { M[k] = txt.trim().split('\n').map(x => x.trim()).filter(Boolean); };
+
+  /* ---- asking for a few words ---- */
+  say_('ask_note', `
+    Psst. You logged {f} and said nothing. Nothing!
+    {f} happened, and you have no comments? I have ears. Two of them.
+    So... {f}. What did you think? One line. I can wait.
+    You can't just drop {f} in the diary and walk away. Tell me something.
+    The page for {f} looks very blank. Blank pages make me sneeze.
+    I wasn't allowed in. Tell me what {f} was like?
+    Quick, before you forget: what stayed with you from {f}?
+    If {f} was a snack, what did it taste like?
+    Describe {f} to a small cat who has never seen it.
+    One sentence about {f}. I'll guard it with my life. Or a nap.
+    Future you will ask what {f} was like. Help them out.
+    I'm holding a tiny pencil. Go on. {f} was...`);
+  say_('ask_love', `
+    {n} stars and not one word about {f}? Spill.
+    You clearly liked {f}. Which bit got you?
+    {f} got {n} stars. What earned them? I'm taking notes.
+    That's high praise for {f}. Say why, before the feeling fades.
+    Your stars are shouting, but your note is silent. What was so good?`);
+  say_('ask_low', `
+    {n} stars. Oh no. What did {f} do to you?
+    That rough, huh? Tell me what went wrong in {f}.
+    Let it out. What annoyed you about {f}?
+    I can hiss at {f} for you. Just tell me why.`);
+  say_('ask_rewatch', `
+    Back to {f} again. What pulled you in this time?
+    You rewatched {f}. Did you catch something new?
+    {f}, again! Is it still as good? Tell me.
+    Second helpings of {f}. Better or worse than you remembered?`);
+  say_('ask_Horror', `
+    Did you sleep after {f}? Tell me the worst bit. Quietly.
+    I hid for all of {f}. What did I miss?
+    How scary was {f}, from one to "lights stay on"?`);
+  say_('ask_Comedy', `
+    Did {f} make you laugh? Which bit?
+    I heard giggling. What was so funny in {f}?`);
+  say_('ask_Romance', `
+    Soooo, {f}. Did your heart do the thing?
+    Did you root for them in {f}? Be honest.`);
+  say_('ask_Drama', `
+    Did {f} make you cry? I won't tell anyone.
+    {f} looked heavy. How are you holding up?`);
+  say_('ask_Animation', `
+    Cartoons! Who was your favourite in {f}?
+    If {f} had a cat in it, I need a full report.`);
+  say_('ask_night', `
+    It's so late. One sleepy sentence about {f}, then bed?
+    Night owl. What's your midnight verdict on {f}?`);
+  say_('ask_long', `
+    {t} of {f} and no notes? Your legs must be asleep. What was it like?
+    That was a long one. Was {f} worth every minute?`);
+
+  /* ---- openers: something she noticed first ---- */
+  say_('o_mile', `
+    Film number {n}! I made confetti out of a receipt.
+    {n} films seen. I can't count that high, but I'm thrilled.
+    That's {n}! Somebody give this human a tiny trophy.`);
+  say_('o_first', `
+    The first film of {y}! Good one to start on, or no?
+    {y} is officially open for business.
+    First entry of {y}. I'm getting emotional.`);
+  say_('o_marathon', `
+    That's {n} films today. Stretch your legs, drink water.
+    Number {n} today. Your sofa has your shape now.
+    {n} in one day! Are you okay? Are you a projector?`);
+  say_('o_finally', `
+    FINALLY. {f} can come off the waiting bench.
+    You actually watched it! Your wishlist is crying happy tears.
+    {f} waited so patiently. Good of you.`);
+  say_('o_finallyd', `
+    FINALLY. {f} waited {n} days on that wishlist.
+    {n} days later, {f} gets its night.`);
+  say_('o_times', `
+    That's {n} times with {f}. You could do the lines by now.
+    {f}, visit number {n}. Just marry it.`);
+  say_('o_director', `
+    {who} again. That's {n}. Should I be jealous?
+    {n} films by {who} now. Do you two talk?
+    Another {who}. I'm starting a fan club, you're president.`);
+  say_('o_genre', `
+    Three {g} films in a row. Is everything alright at home?
+    {g}, {g}, {g}. I'm sensing a theme.
+    A {g} streak! I support your phase.`);
+  say_('o_streak', `
+    {n} days in a row! Your streak has a streak.
+    That's {n} nights running. Don't break it. No pressure. Some pressure.`);
+  say_('o_old', `
+    {y}! Older than both of my whiskers combined.
+    A {y} film. Very distinguished of you.`);
+  say_('o_new', `
+    Fresh from {y}. Still warm.
+    A brand new one. Look at you, being current.`);
+  say_('o_back', `
+    Digging up old memories? I'll get the tiny shovel.
+    Filling in the past. Very tidy. I knock things off tables instead.`);
+
+  /* ---- stars, favourites ---- */
+  say_('ask_stars', `
+    And how many stars for {f}? Don't be shy.
+    {f} has no stars yet. It looks nervous.
+    Rate {f}? I promise not to argue. Much.
+    How was {f}, in stars? I only count to five anyway.`);
+  say_('ask_fav', `
+    Five stars! Does {f} go in favourites?
+    {f} got the full five. Keep it in the favourites?
+    That's top marks. Give {f} a heart too?`);
+  say_('ask_why', `
+    {n} stars for {f}. Want to say why?
+    A rating with no words. Mysterious. One line about {f}?`);
+
+  /* ---- answers ---- */
+  say_('got_love', `Aww. I felt that. Saved.
+    That's so sweet I need to lie down. Saved.
+    Saved. You really loved it, huh.`);
+  say_('got_bad', `Noted. I'll hiss at it for you.
+    Saved. We don't speak of it again.
+    Saved. Next one will be better, I can smell it.`);
+  say_('got_cry', `Saved. Here, borrow my tail as a tissue.
+    Oh, you. Saved. Come here.`);
+  say_('got_scary', `Saved. I'll be under the sofa.
+    Saved. Lights stay on tonight.`);
+  say_('got_funny', `Hehe. Saved.
+    Saved. I'm giggling and I don't even know why.`);
+  say_('got_long', `So many words! I read every one. Slowly. With my paw.
+    A whole essay. Saved, and framed.`);
+  say_('got_any', `Saved. Thank you, that's lovely.
+    Got it. Future you says thanks.
+    Written down in my very best paw writing.
+    Saved. I'll keep it warm.`);
+  say_('later', `Okay. I'll pretend I didn't ask. *stares*
+    Fine. Keep your secrets.
+    Later then. I'm very patient. I'm not.`);
+  say_('never', `Okay, no more questions after logging. You can turn them back on in Settings.`);
+  say_('fav_yes', `In it goes. Very good taste.
+    Favourited. It's blushing.`);
+  say_('fav_no', `Just good friends, then.
+    Okay. A strong like.`);
+
+  /* ---- other things you do ---- */
+  say_('unfav', `Oh. Did you two break up?
+    Out of favourites. It's taking it well. It isn't.`);
+  say_('rate_up', `Growing on you, is it?
+    Extra stars! {f} is so proud.`);
+  say_('rate_down', `Losing its shine?
+    Hmm. {f} pretends it didn't see that.`);
+  say_('removed', `Bye, little film.
+    Gone from the shelf. I'll sniff the empty spot.
+    Off it goes. I didn't push it, I promise. This time.`);
+  say_('wishbig', `{n} films waiting now. I'm not judging. (I am.)
+    Your wishlist has {n}. It needs its own shelf. And a snack.
+    {n} in the queue. Shall we actually watch one?`);
+  say_('wrote', `Look at you writing! I love a thoughtful human.
+    Ooh, words. I shall sit on them to keep them warm.`);
+  say_('binge', `Episode {n} today. Still watching?
+    That's {n} episodes. Blink twice if you need rescuing.
+    {n} episodes! Just one more, right? Sure.`);
+  say_('binge_yes', `Knew it. One more, then one more.
+    Respect. I'll fetch a blanket.`);
+  say_('binge_no', `Proud of you. Goodnight, episodes.
+    Bedtime! Look at that self control.`);
+  say_('backup', `A backup! Good human. I feel safe now.
+    Saved a copy. Put it somewhere warm.`);
+  say_('theme', `New paint! Do I match?
+    Ooh, redecorating. I approve. Where's my corner?`);
+  say_('tapes', `Tapes! I chewed one once. Sorry in advance.
+    Ooh, cassettes. Be kind, rewind.
+    I like this shelf. Very knock-off-able.`);
+  say_('peek', `That's the third time you've peeked at {f}. Just saying.
+    You keep coming back to {f}. Tonight, maybe?`);
+  say_('dither', `Still deciding? I can pick. I'm very unbiased. Mostly.
+    So many choices. Want me to point a paw?`);
+  say_('bottom', `You reached the bottom! That's all {n} of them.
+    The end. All {n}. I counted twice and lost count once.`);
+  say_('zoomy', `Looking for something? You're faster than me.
+    Flip flip flip. I'm getting dizzy.`);
+  say_('idle', `Zzz... I'm guarding the seats... zzz
+    Did you fall asleep? Because I might.
+    *yawn* Wake me at the good part.`);
+  say_('woke', `Oh! You're back. I was not sleeping.
+    There you are. I kept your seat warm.`);
+
+  /* ---- invitations, when she visits on her own ---- */
+  say_('i_rate', `{n} films you've seen have no stars. Quick round? Five films, tap tap.
+    Some films are waiting for stars. {n} of them. Help a cat out?`);
+  say_('i_why', `You gave {f} {n} stars and never said why. I think about it nightly.
+    {f} is one of your best and its page is empty. Why do you love it?`);
+  say_('i_anniv', `One year ago today you watched {f}. Still thinking about it?
+    A year since {f}. Happy little anniversary.`);
+  say_('i_miss', `{n} days without a film. I've started watching the wall.
+    It's been {n} days. Movie night? I'll bring nothing.`);
+  say_('i_backup', `Your journal has no fresh backup. Let me keep a copy safe?
+    {n} films in here and no recent copy. That makes my tail nervous.`);
+  say_('i_old', `{f} misses you. It's been over a year.
+    You loved {f}, then never came back. Again sometime?`);
+  say_('i_done', `All done! Look how tidy. You may pet the cat.
+    Round over. Your shelf feels seen.`);
+
+  const Q = (k, v) => fill(pick(M[k]), v || {});
+  const askOn = () => S.set.catAsk !== false;
+  let skipped = 0, sinceAsk = 0;
+  /* two "not now"s in a row and she only asks every third time */
+  const mayAsk = () => { if (!askOn()) return false; if (skipped < 2) return true; return ++sinceAsk % 3 === 0; };
+  const asking = () => !!(el && !el.hidden && el.classList.contains('ask'));
+  const hasWords = (f, e) => !!((e && e.note || '').trim() || (f.review || '').trim());
+  const quiet_ = () => { snap = take().s; }; /* her own edits are not news to her */
+  const mood_ = m => { el.className = el.className.replace(/\be-\w+/, (MOOD[m] || MOOD.happy).split(' ')[0]).replace(/\bm-\w+/, (MOOD[m] || MOOD.happy).split(' ')[1]); };
+  const done_ = (mood, text, ms) => { el.classList.remove('ask'); if (document.activeElement && el.contains(document.activeElement)) document.activeElement.blur(); mood_(mood); words(text); shelf(''); hovering = false; arm(ms || 4200); };
+
+  /* one bubble, opened for a question; opts: { over } */
+  function open_(mood, text, o) {
+    if (!show(mood, text, Object.assign({ ms: 45000, over: true }, o))) return false;
+    el.classList.add('ask'); return true;
+  }
+
+  function askStars(f, e, text, o, then) {
+    if (!open_('wink', text, o)) return false;
+    shelf('<div class="kt-stars">' + stars(0, {}) + '</div>' + btns([['later', 'Not now']]), { later: () => { skipped++; done_('wink', Q('later')); } });
+    const box_ = el.querySelector('.kt-stars');
+    box_.addEventListener('click', ev => {
+      const b = ev.target.closest('button[data-v]'); if (!b) return; ev.stopPropagation(); skipped = 0;
+      touch(f); f.rating = +b.dataset.v; commit(); quiet_();
+      if (f.rating >= 5) rain();
+      if (then) then(); else done_(f.rating >= 4 ? 'love' : 'happy', pick(L(f.rating >= 5 ? 'r5' : f.rating >= 4 ? 'r4' : f.rating >= 3 ? 'r3' : 'rlow')));
+    });
+    return true;
+  }
+
+  function askFav(f, text, o) {
+    const ui = () => shelf(btns([['yes', 'Yes, favourite'], ['no', 'Not quite']]), {
+      yes: () => { touch(f); f.fav = true; commit(); quiet_(); rain(); done_('love', Q('fav_yes')); },
+      no: () => done_('wink', Q('fav_no'))
+    });
+    if (asking()) { mood_('love'); words(text); ui(); arm(30000); return true; }
+    if (!open_('love', text, o)) return false; ui(); return true;
+  }
+
+  const CHIPS = { love: ['Loved it', 'So good', 'Beautiful'], low: ['Boring', 'Too slow', 'Not for me'], Horror: ['Terrifying', 'Not that scary', 'Good tension'], Comedy: ['Very funny', 'A few laughs', 'Not funny'], any: ['Loved it', 'It was fine', 'Not for me'] };
+  function reply(text) {
+    const t = text.toLowerCase();
+    if (t.split(/\s+/).length >= 25) return ['star', 'got_long'];
+    if (/\b(cry|cried|crying|tears?|sad|kanna)\b/.test(t)) return ['teary', 'got_cry'];
+    if (/\b(scary|scared|terrifying|creepy|horror)\b/.test(t) && !/not/.test(t)) return ['scared', 'got_scary'];
+    if (/\b(boring|bad|worst|slow|waste|awful|not for me|not funny)\b/.test(t)) return ['teary', 'got_bad'];
+    if (/\b(funny|laugh|laughed|haha|hilarious)\b/.test(t)) return ['happy', 'got_funny'];
+    if (/\b(love|loved|amazing|best|great|beautiful|masterpiece|brilliant|perfect|so good|darun|joss)\b/.test(t)) return ['love', 'got_love'];
+    return ['happy', 'got_any'];
+  }
+  /* first watch: the words go on the film's review; a rewatch: on that viewing's note */
+  function askNote(f, e, text, kind, o) {
+    const ui = () => {
+      const chips = CHIPS[kind] || CHIPS.any;
+      shelf('<div class="kt-type"><input class="kt-in" maxlength="280" autocomplete="off" placeholder="One line is plenty" aria-label="Your words about ' + E(f.title) + '"><button type="button" data-a="save">Save</button></div>' +
+        btns(chips.map((c, i) => ['c' + i, c]).concat([['later', 'Not now'], ['never', 'Stop asking']])), Object.assign({
+          save: () => put(el.querySelector('.kt-in').value),
+          later: () => { skipped++; done_('wink', Q('later')); },
+          never: () => { S.set.catAsk = false; save(); done_('teary', Q('never'), 6000); }
+        }, Object.fromEntries(chips.map((c, i) => ['c' + i, () => put(c)]))));
+      const inp = el.querySelector('.kt-in');
+      inp.addEventListener('focus', () => { clearTimeout(hideT); lift(); });
+      inp.addEventListener('input', () => clearTimeout(hideT));
+      inp.addEventListener('blur', () => { lift(); if (asking()) arm(30000); });
+      inp.addEventListener('keydown', ev => { ev.stopPropagation(); if (ev.key === 'Enter') { ev.preventDefault(); put(inp.value); } else if (ev.key === 'Escape') { inp.blur(); leave(); } });
+    };
+    function put(v) {
+      v = String(v || '').trim(); if (!v) { const i = el.querySelector('.kt-in'); if (i) i.focus(); return; }
+      skipped = 0; touch(f);
+      const toFilm = !(e && e.rewatch) && !(f.review || '').trim(), was = toFilm ? f.review : e ? e.note : f.review;
+      const set = x => { if (toFilm || !e) f.review = x; else e.note = x; commit(); quiet_(); };
+      set(v);
+      const [m, k] = reply(v);
+      const askToo = f.rating >= 5 && !f.fav;
+      done_(m, Q(k), 6500);
+      shelf(btns([['undo', 'Undo']].concat(askToo ? [['fav', 'Also favourite it']] : [])), {
+        undo: () => { set(was || ''); done_('wink', 'Rubbed out. Never happened.'); },
+        fav: () => { touch(f); f.fav = true; commit(); quiet_(); rain(); done_('love', Q('fav_yes')); }
+      });
+      arm(9000);
+    }
+    if (asking()) { mood_('wink'); words(text); ui(); arm(45000); return true; }
+    if (!open_('wink', text, o)) return false; ui(); return true;
+  }
+  /* keep her above a phone keyboard */
+  function lift() {
+    if (!el) return; const vv = window.visualViewport, tb = document.querySelector('.tabbar'), base = tb ? tb.offsetHeight : 0;
+    const typing = document.activeElement && el.contains(document.activeElement) && document.activeElement.tagName === 'INPUT';
+    const kb = typing && vv ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0;
+    el.style.setProperty('--kt-floor', Math.max(base, kb) + 'px');
+  }
+  if (window.visualViewport) visualViewport.addEventListener('resize', () => { if (el && !el.hidden) lift(); });
+
+  /* a question or a line, queued until she may appear */
+  function later_(run, ms) {
+    const until = Date.now() + 40000; clearTimeout(later_.t);
+    const go = () => { if (!on() || napping() || Date.now() > until) return; if (busy(true) || asking()) { later_.t = setTimeout(go, 1200); return; } if (run()) { lastReact = Date.now(); schedule(); } };
+    later_.t = setTimeout(go, ms || 900);
+  }
+
+  /* ---- a film was just logged ---- */
+  function opener(f, e, was) {
+    const F = films(), seen = F.filter(x => x.seen), t = today(), y = t.slice(0, 4), h = new Date().getHours();
+    const per = new Map(); S.entries.forEach(x => per.set(x.date, (per.get(x.date) || 0) + 1));
+    if (seen.length >= 50 && seen.length % 50 === 0 && !was.seen) return ['o_mile', { n: seen.length }, 1];
+    if (e.date === t && S.entries.filter(x => x.date.slice(0, 4) === y).length === 1) return ['o_first', { y }, 1];
+    if (e.date === t && per.get(t) >= 3 && per.get(t) < ST_BULK) return ['o_marathon', { n: per.get(t) }];
+    if (was.wish) { const d = Math.floor((Date.now() - (f.added || Date.now())) / 864e5); return d >= 7 ? ['o_finallyd', { f: f.title, n: d }] : ['o_finally', { f: f.title }]; }
+    const times = entriesOf(f.id).length; if (times >= 3) return ['o_times', { f: f.title, n: times }];
+    for (const d of (f.directors || []).slice(0, 2)) { const n = seen.filter(x => (x.directors || []).some(z => z.name === d.name)).length; if (n >= 3 && Math.random() < .5) return ['o_director', { who: d.name, n }]; }
+    const lastThree = S.entries.slice().sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 3).map(x => byId(x.fid));
+    if (lastThree.length === 3 && lastThree.every(Boolean)) { const g = (f.genres || []).find(n => lastThree.every(x => (x.genres || []).includes(n))); if (g && Math.random() < .5) return ['o_genre', { g }]; }
+    const days = new Set(S.entries.filter(x => per.get(x.date) < ST_BULK).map(x => x.date)); let run = 0, c = t; while (days.has(c)) { run++; c = addDays(c, -1); }
+    if (e.date === t && run >= 3) return ['o_streak', { n: run }];
+    if (e.date < addDays(t, -30)) return ['o_back', {}];
+    if (f.year && f.year < 1980) return ['o_old', { y: f.year }];
+    if (f.year === +y || (f.year === +y - 1 && t.slice(5, 7) === '01')) return Math.random() < .35 ? ['o_new', { y: f.year }] : null;
+    return null;
+  }
+  function logged(f, e, was) {
+    const op = opener(f, e, was), lead = op ? Q(op[0], op[1]) + ' ' : '';
+    if (op && op[2]) rain();
+    const words_ = hasWords(f, e), h = new Date().getHours();
+    const noteText = () => {
+      const v = { f: f.title, n: f.rating, t: fmtRt(f.runtime) }, g = (f.genres || []).find(x => M['ask_' + x]);
+      const k = e.rewatch ? 'ask_rewatch' : f.rating >= 4.5 ? 'ask_love' : f.rating && f.rating <= 2 ? 'ask_low' : h < 5 ? 'ask_night' : g && Math.random() < .6 ? 'ask_' + g : f.runtime >= 165 && Math.random() < .6 ? 'ask_long' : 'ask_note';
+      return [Q(k, v), f.rating >= 4 ? 'love' : f.rating && f.rating <= 2 ? 'low' : g === 'Horror' || g === 'Comedy' ? g : 'any'];
+    };
+    const after = lead_ => {
+      if (!hasWords(f, e)) { const [t, kind] = noteText(); return askNote(f, e, lead_ + t, kind); }
+      if (f.rating >= 5 && !f.fav) return askFav(f, lead_ + Q('ask_fav', { f: f.title }));
+      if (asking()) { done_('love', pick(L('logged'))); return true; }
+      return false;
+    };
+    const needs = !f.rating || !words_ || (f.rating >= 5 && !f.fav);
+    if (needs && mayAsk()) {
+      later_(() => {
+        if (!byId(f.id)) return false;
+        if (!f.rating) return askStars(f, e, lead + Q('ask_stars', { f: f.title }), null, () => { after(''); });
+        return after(lead);
+      });
+      return true;
+    }
+    if (op) { react(op[0] === 'o_marathon' ? 'scared' : 'clap', () => lead.trim()); return true; }
+    return false;
+  }
+
+  /* ---- everything else that changed since the last save ---- */
+  function moments(old, s, fresh, ents, rated, favs, wished, added) {
+    if (!old.rv) return false;
+    const gone = [...old.ids].filter(k => !s.ids.has(k)), unfav = [...old.fav].filter(k => !s.fav.has(k) && s.ids.has(k));
+    if (ents.length === 1 && (ents[0].date || '') <= today()) {
+      const e = ents[0], f = byId(e.fid), k = String(e.fid);
+      if (f && logged(f, e, { wish: old.wish.has(k), seen: old.seen.has(k) })) return true;
+      return false;
+    }
+    if (rated.length === 1 && !ents.length) {
+      const [k, v] = rated[0], f = byId(k), before = old.r.get(k);
+      if (f && before) { react(v > before ? 'love' : 'teary', () => Q(v > before ? 'rate_up' : 'rate_down', { f: f.title })); return true; }
+      if (f && askOn() && v >= 5 && !f.fav) { rain(); later_(() => askFav(f, Q('ask_fav', { f: f.title }))); return true; }
+      if (f && !(f.review || '').trim() && Math.random() < .45 && mayAsk()) { later_(() => askNote(f, null, Q('ask_why', { f: f.title, n: v }), v >= 4 ? 'love' : v <= 2 ? 'low' : 'any')); return true; }
+      return false;
+    }
+    if (gone.length === 1) { react('teary', () => Q('removed')); return true; }
+    if (unfav.length === 1) { react('teary', () => Q('unfav')); return true; }
+    if (wished.length === 1) { const n = s.wish.size; if (n >= 15 && Math.random() < .4) { later_(() => { if (!open_('wink', Q('wishbig', { n }), { ms: 14000 })) return false; shelf(btns([['pick', 'Pick one for me']]), { pick: () => { leave(true); trick('suggest', { force: true }); } }); return true; }); return true; } return false; }
+    const wrote = [...s.rv].find(([k, n]) => n - (old.rv.get(k) || 0) > 60);
+    if (wrote) { react('love', () => Q('wrote')); return true; }
+    if (fresh.l.length) {
+      const n = S.slog.filter(l => l.date === today()).length;
+      if (n >= 4 && n < 16) { later_(() => { if (!open_('scared', Q('binge', { n }), { ms: 16000 })) return false; shelf(btns([['yes', 'Obviously'], ['no', 'Bedtime']]), { yes: () => done_('happy', Q('binge_yes')), no: () => done_('sleepy', Q('binge_no')) }); return true; }); return true; }
+      return false;
+    }
+    if (s.bk !== old.bk && s.bk) { react('love', () => Q('backup')); return true; }
+    if (s.th !== old.th) { react('star', () => Q('theme')); return true; }
+    if (s.view !== old.view && s.view === 'tapes' && !mem_.sawTapes) { mem_.sawTapes = 1; keep(); react('star', () => Q('tapes')); return true; }
+    return false;
+  }
+
+  /* ---- invitations: things she would love you to do ---- */
+  const invited = new Set();
+  function quickRate(o) {
+    const pool = shuffle(films().filter(f => f.seen && !f.rating && !unrel(f))).slice(0, 5);
+    if (!pool.length) return false;
+    let i = 0;
+    const deal = () => {
+      const f = pool[i];
+      shelf('<div class="kt-card"><span class="kt-po">' + poster(f) + '</span><div class="kt-inf"><b>' + E(f.title) + '</b><span>' + (f.year || '') + '</span></div></div><div class="kt-stars">' + stars(0, {}) + '</div>' + btns([['skip', 'Skip'], ['stop', 'Stop']]), { skip: () => next_(), stop: () => done_('happy', Q('i_done')) });
+      el.querySelector('.kt-stars').addEventListener('click', ev => { const b = ev.target.closest('button[data-v]'); if (!b) return; ev.stopPropagation(); touch(f); f.rating = +b.dataset.v; commit(); quiet_(); if (f.rating >= 5) rain(); next_(); });
+    };
+    const next_ = () => { i++; if (i >= pool.length) { rain(); done_('star', Q('i_done')); return; } words('Next one! ' + (pool.length - i) + ' to go.'); deal(); arm(45000); };
+    if (!open_('star', 'How many stars for this one?', o)) return false; deal(); return true;
+  }
+  function invite(o = {}, only) {
+    const F = films(), t = today(); if (F.length < 3) return false;
+    const seen = F.filter(f => f.seen), last = new Map(); S.entries.forEach(e => { const k = String(e.fid); if (!last.has(k) || e.date > last.get(k)) last.set(k, e.date); });
+    const offer = (mood, text, list, handlers) => { if (!open_(mood, text, Object.assign({ over: false, ms: 24000 }, o))) return false; shelf(btns(list), handlers); return true; };
+    const openIt = f => ({ go: () => { leave(true); openFilm(f.id); }, no: () => done_('wink', Q('later')) });
+    const all = {
+      rate: () => { const n = seen.filter(f => !f.rating).length; return n >= 1 && offer('star', Q('i_rate', { n }), [['go', 'Okay!'], ['no', 'Not now']], { go: () => { el.classList.remove('ask'); quickRate(Object.assign({ force: true }, o)); }, no: () => done_('teary', Q('later')) }); },
+      why: () => { if (!askOn()) return false; const l = seen.filter(f => f.rating >= 4.5 && !(f.review || '').trim()); if (!l.length) return false; const f = one(l); return askNote(f, null, Q('i_why', { f: f.title, n: f.rating }), 'love', Object.assign({ over: false }, o)); },
+      anniv: () => { const ya = (+t.slice(0, 4) - 1) + t.slice(4), es = S.entries.filter(e => e.date === ya), f = es.length && es.length < ST_BULK && byId(one(es).fid); return !!f && offer('love', Q('i_anniv', { f: f.title }), [['go', 'Open it'], ['no', 'Aww']], openIt(f)); },
+      miss: () => { const newest = [...last.values()].filter(d => d <= t).sort().pop(); if (!newest) return false; const n = Math.round((new Date(t + 'T12:00') - new Date(newest + 'T12:00')) / 864e5); return n >= 5 && n < 400 && offer('sleepy', Q('i_miss', { n }), [['go', 'Pick a film'], ['no', 'Not tonight']], { go: () => { leave(true); trick('suggest', { force: true }); }, no: () => done_('wink', Q('later')) }); },
+      backup: () => { const b = S.set.lastBackup || 0; if (F.length < 10 || Date.now() - b < 30 * 864e5) return false; return offer('scared', Q('i_backup', { n: F.length }), [['go', 'Back up now'], ['no', 'Later']], { go: () => { done_('love', Q('backup')); exportData(); quiet_(); }, no: () => done_('wink', Q('later')) }); },
+      old: () => { const l = seen.filter(f => (f.rating >= 4.5 || f.fav) && last.get(String(f.id)) && last.get(String(f.id)) < addDays(t, -365)); if (!l.length) return false; const f = one(l); return offer('love', Q('i_old', { f: f.title }), [['go', 'Open it'], ['no', 'Someday']], openIt(f)); }
+    };
+    if (only) return all[only] ? all[only]() : false;
+    for (const k of shuffle(Object.keys(all).filter(k => !invited.has(k)))) if (all[k]()) { invited.add(k); return k; }
+    return false;
+  }
+
+  /* ---- little things noticed while you browse ---- */
+  const once = new Set();
+  const offer1 = (key, mood, text, list, handlers) => { if (once.has(key)) return; once.add(key); later_(() => { if (!open_(mood, text, { ms: 16000 })) return false; shelf(btns(list), handlers); return true; }); };
+  const peeks = new Map(), openFilm_ = openFilm;
+  openFilm = function (x) {
+    const r = openFilm_.apply(this, arguments);
+    try {
+      const f = byId(x && typeof x === 'object' ? (x.tmdb ?? x.id) : x);
+      if (f && !f.seen && !f.sample && on()) { const k = String(f.id), n = (peeks.get(k) || 0) + 1; peeks.set(k, n); if (n === 3) offer1('peek' + k, 'wink', Q('peek', { f: f.title }), f.wish ? [['no', 'Maybe']] : [['go', 'Add to wishlist'], ['no', 'Just looking']], { go: () => { touch(f); f.wish = true; commit(); quiet_(); done_('love', pick(L('wish'))); }, no: () => done_('wink', Q('later')) }); }
+    } catch (e) { console.warn(e); }
+    return r;
+  };
+  let ditherT = 0; const hops = [];
+  function browsed() {
+    clearTimeout(ditherT);
+    const now = Date.now(); hops.push(now); while (hops.length && now - hops[0] > 14000) hops.shift();
+    if (hops.length >= 8 && on() && !once.has('zoomy')) { once.add('zoomy'); react('scared', () => Q('zoomy')); }
+    if (route === 'tonight' && on() && !once.has('dither')) ditherT = setTimeout(() => { if (route === 'tonight' && films().length > 3) offer1('dither', 'wink', Q('dither'), [['go', 'Pick for me'], ['no', "I've got this"]], { go: () => { leave(true); trick('suggest', { force: true }); }, no: () => done_('happy', Q('later')) }); }, 40000);
+  }
+  addEventListener('hashchange', () => setTimeout(browsed, 60));
+  addEventListener('scroll', () => {
+    if (route !== 'shelf' || once.has('bottom') || !on()) return;
+    const d = document.documentElement; if (d.scrollHeight < innerHeight * 3 || scrollY + innerHeight < d.scrollHeight - 6 || document.querySelector('#shelfBody .lz')) return;
+    once.add('bottom'); react('star', () => Q('bottom', { n: films().length }));
+  }, { passive: true });
+  let touched = Date.now(), dozed = false;
+  const stir = () => { touched = Date.now(); if (dozed) { dozed = false; if (el && !el.hidden) { mood_('happy'); words(Q('woke')); arm(4000); } } };
+  ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(n => addEventListener(n, stir, { passive: true }));
+  setInterval(() => {
+    if (dozed || !on() || napping() || document.hidden || Date.now() - touched < 4 * 60000 || once.has('idle') || busy() || (el && !el.hidden)) return;
+    if (show('sleepy', Q('idle'), { ms: 10 * 60000 })) { dozed = true; once.add('idle'); }
+  }, 20000);
+  ACT.catrate = () => { S.set.cat = true; mem_.nap = ''; keep(); closeDlg(); setTimeout(() => { if (!quickRate({ force: true })) show('happy', 'Every seen film has stars already. Tidy human.', { force: true }); }, 300); };
+
   /* ---------- wiring ---------- */
   let noteT = 0;
   const sv = save; save = function () { const r = sv.apply(this, arguments); clearTimeout(noteT); noteT = setTimeout(() => { if (!on()) { leave(true); clearTimeout(next); want = null; } notice(); }, 250); return r; };
@@ -14756,7 +15219,7 @@ Oopsie. The answer was {a}.`
     schedule();
   });
   snap = take().s; lastRoute = route;
-  window.CAT = { trick, calm, rain, loot: () => !!loot, show, pet, speak, chatter, facts, leave, busy, moods: Object.keys(MOOD), count: () => Object.values(CAT_L).reduce((a, b) => a + b.length, 0) };
+  window.CAT = { invite, quickRate, asking, ask: askNote, trick, calm, rain, loot: () => !!loot, show, pet, speak, chatter, facts, leave, busy, moods: Object.keys(MOOD), count: () => Object.values(CAT_L).reduce((a, b) => a + b.length, 0) };
   schedule(true);
 })();
 
